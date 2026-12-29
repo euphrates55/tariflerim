@@ -975,7 +975,10 @@
   <!-- YEDEKLEME -->
   <section id="tab-backup" class="tab">
     <div class="panel">
-      <h2>💾 Yedekleme &amp; Veri Yönetimi</h2>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V2</span>
+      </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-grid">
         <div class="backup-card">
@@ -1089,19 +1092,30 @@ const DENSITY = {
 };
 
 const SHOP_GROUP_ORDER = [
-  "🥬 Manav", "🥩 Kasap", "🐟 Balıkçı & Deniz Ürünleri", "🧀 Şarküteri & Süt Ürünleri",
-  "🥜 Kuruyemiş", "🫘 Bakliyat & Un", "🫒 Yağ, Sos & Baharat", "🛒 Diğer"
+  "🥬 Manav",
+  "🥩 Kasap",
+  "🐟 Balıkçı & Deniz Ürünleri",
+  "🧀 Şarküteri & Süt Ürünleri",
+  "🥜 Kuruyemiş",
+  "🥫 Konserve",
+  "🫘 Bakliyat & Un",
+  "🫒 Yağ, Sos & Baharat",
+  "🍷 Alkollü İçecek",
+  "🛒 Diğer"
 ];
 
 function getShopGroup(name) {
-  const n = (name || "").toLowerCase();
-  if (/kalamar|karides|balık|levrek|çupra/.test(n)) return "🐟 Balıkçı & Deniz Ürünleri";
-  if (/ciğer|incik|kuyruk|kıyma|antrikot|pastırma|sosis|tavuk\/et/.test(n)) return "🥩 Kasap";
-  if (/ceviz|fıstık|badem/.test(n)) return "🥜 Kuruyemiş";
-  if (/yoğurt|peynir|tereyağ|krema|yumurta|süt|labne|parmesan|rokfor|kaşar|ezine|tulum|lor/.test(n)) return "🧀 Şarküteri & Süt Ürünleri";
-  if (/soğan|sarımsak|patlıcan|biber|domates|havuç|kereviz|limon|mandalina|maydanoz|dereotu|fesleğen|patates/.test(n)) return "🥬 Manav";
-  if (/nohut|barbunya|bakla|un\b|galeta|nişasta|şeker/.test(n)) return "🫘 Bakliyat & Un";
-  if (/yağ|tahin|salça|nar ekşisi|kimyon|tuz|hardal|ketçap|pekmez|sirke|şarap|buz/.test(n)) return "🫒 Yağ, Sos & Baharat";
+  const n = (name || "").toLocaleLowerCase("tr-TR");
+  // Önce özel ve çakışabilecek eşleşmeler
+  if (/şarap|rakı|bira|viski|vodka|cin|tekila|likör|alkol/.test(n)) return "🍷 Alkollü İçecek";
+  if (/salça|et suyu|tavuk suyu|tavuk\/et|bulyon|konserve/.test(n)) return "🥫 Konserve";
+  if (/kalamar|karides|balık|levrek|çupra|somon|uskumru|mezgit|hamsi|ahtapot|midye/.test(n)) return "🐟 Balıkçı & Deniz Ürünleri";
+  if (/ciğer|incik|kuyruk|kıyma|antrikot|pastırma|sosis|dana|kuzu|biftek|bonfile|pirzola|kavurma|tavuk/.test(n)) return "🥩 Kasap";
+  if (/ceviz|fıstık|badem|fındık|kaju|leblebi|çekirdek|kuruyemiş/.test(n)) return "🥜 Kuruyemiş";
+  if (/yoğurt|peynir|tereyağ|krema|yumurta|süt|labne|parmesan|rokfor|kaşar|ezine|tulum|lor|kaymak|salam/.test(n)) return "🧀 Şarküteri & Süt Ürünleri";
+  if (/nohut|barbunya|bakla|mercimek|fasulye|pirinç|bulgur|un\b|galeta|nişasta|şeker/.test(n)) return "🫘 Bakliyat & Un";
+  if (/yağ|tahin|nar ekşisi|kimyon|tuz|hardal|ketçap|mayonez|pekmez|sirke|buz|baharat|karabiber|pul biber|toz biber|kekik|sumak|soya/.test(n)) return "🫒 Yağ, Sos & Baharat";
+  if (/soğan|sarımsak|patlıcan|biber|domates|havuç|kereviz|limon|mandalina|portakal|maydanoz|dereotu|fesleğen|nane|roka|patates|marul|salatalık|kabak|ıspanak|lahana|mantar/.test(n)) return "🥬 Manav";
   return "🛒 Diğer";
 }
 
