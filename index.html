@@ -1328,11 +1328,63 @@ function syncAllRecipeIngredientsToPrices() {
 
 let activeRecipeId = null, activeScale = 1, editMode = false, activeCategory = "Tümü";
 
+// --- INDEXEDDB (GENİŞ TARAYICI HAFIZASI) ---
+const IDB_NAME = "SofraMezeDB";
+const IDB_STORE = "appState";
+const IDB_KEY = "sofra_state_v5";
+
+function idbOpen() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("IndexedDB desteklenmiyor"));
+    const req = indexedDB.open(IDB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(IDB_STORE)) {
+        db.createObjectStore(IDB_STORE);
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function idbSave(data) {
+  try {
+    const db = await idbOpen();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(data, IDB_KEY);
+      tx.oncomplete = () => resolve(true);
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {
+    console.warn("IndexedDB kayıt hatası:", e);
+  }
+}
+
+async function idbLoad() {
+  try {
+    const db = await idbOpen();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).get(IDB_KEY);
+      req.onsuccess = () => resolve(req.result || null);
+      req.onerror = () => reject(req.error);
+    });
+  } catch (e) {
+    console.warn("IndexedDB okuma hatası:", e);
+    return null;
+  }
+}
+
 function saveState() {
+  // 1) Öncelikli olarak geniş kapasiteli IndexedDB'ye kaydet
+  idbSave(state);
+  // 2) Küçük veriler için localStorage yedeğini sessizce dene (kota aşarsa uyarı verme)
   try {
     localStorage.setItem("sofra_state_v5", JSON.stringify(state));
   } catch (e) {
-    alert("Fotoğraf veya veri boyutu tarayıcı hafıza sınırını aştı.");
+    // localStorage 5 MB sınırına ulaşılsa bile veriler IndexedDB'de güvende
   }
 }
 
@@ -2405,6 +2457,25 @@ async function checkRemoteVeriJson() {
 }
 
 checkRemoteVeriJson();
+
+// --- AÇILIŞTA INDEXEDDB'DEN VERİ YÜKLEME / TAŞIMA ---
+(async function initIndexedDB() {
+  const stored = await idbLoad();
+  if (stored && stored.recipes && stored.prices) {
+    state = stored;
+    syncAllRecipeIngredientsToPrices();
+    renderCatFilters();
+    renderCatalog();
+    if (document.getElementById("tab-menu").classList.contains("active")) renderMenu();
+    if (document.getElementById("tab-prices").classList.contains("active")) renderPrices();
+    if (document.getElementById("tab-shopping").classList.contains("active")) renderShopping();
+    if (document.getElementById("tab-timeline").classList.contains("active")) renderTimeline();
+  } else {
+    // İlk açılışta mevcut localStorage/varsayılan veriyi IndexedDB'ye taşı
+    idbSave(state);
+  }
+})();
+
 
 </script>
 
