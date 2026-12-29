@@ -773,12 +773,13 @@
   #tab-prices tr.kat7 td { background: hsl(85 55% 95%); } #tab-prices tr.kat7.koyu td { background: hsl(85 50% 88%); } #tab-prices tr.group-header-row.kat7 td { background: hsl(85 45% 76%); color: #2b2521; }
   #tab-prices tr.kat8 td { background: hsl(330 55% 95%); } #tab-prices tr.kat8.koyu td { background: hsl(330 50% 88%); } #tab-prices tr.group-header-row.kat8 td { background: hsl(330 45% 76%); color: #2b2521; }
   #tab-prices tr.kat9 td { background: hsl(265 55% 95%); } #tab-prices tr.kat9.koyu td { background: hsl(265 50% 88%); } #tab-prices tr.group-header-row.kat9 td { background: hsl(265 45% 76%); color: #2b2521; }
+  .grup-sec { display: block; width: 100%; margin-top: 3px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Sofra &amp; Meze <small class="surum">V.Cl-002</small></h1>
+  <h1>Sofra &amp; Meze <small class="surum">V.Cl-003</small></h1>
   <nav>
     <button class="active" data-tab="recipes" id="navHome">Ana Sayfa</button>
     <button data-tab="menu">Davet Menüsü</button>
@@ -935,13 +936,13 @@
             <tr>
               <th style="width:44px;">Foto</th>
               <th>Ürün</th>
-              <th>1. Tercih Marka</th>
-              <th>2. Tercih Marka</th>
+              <th class="right">Birim Fiyat (₺)</th>
               <th>Birim</th>
               <th>İç Miktar</th>
               <th title="Ürün kg/L iken tarifte adet/demet kullanılıyorsa 1 adet/demetin yaklaşık gramı">Adet≈(g)</th>
+              <th>1. Tercih Marka</th>
+              <th>2. Tercih Marka</th>
               <th>Ürün Linki / Arama</th>
-              <th class="right">Birim Fiyat (₺)</th>
               <th style="width:42px;text-align:center;">Sil</th>
             </tr>
           </thead>
@@ -1004,7 +1005,7 @@
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-002</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-003</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-grid">
@@ -1132,6 +1133,8 @@ const SHOP_GROUP_ORDER = [
 ];
 
 function getShopGroup(name) {
+  const elle = typeof state !== "undefined" && state.prices[name] && state.prices[name].grup;
+  if (elle) return elle;
   const n = (name || "").toLocaleLowerCase("tr-TR");
   // Önce özel ve çakışabilecek eşleşmeler
   if (/şarap|rakı|bira|viski|vodka|cin|tekila|likör|alkol/.test(n)) return "🍷 Alkollü İçecek";
@@ -2080,6 +2083,9 @@ window.fetchAllLinkedPrices = async function() {
   for (const k of linkedKeys) { if (await fetchPriceFromLink(k, false)) okCount++; }
   document.getElementById("priceFetchStatus").textContent = `Tamamlandı: ${linkedKeys.length} linkten ${okCount} ürünün fiyatı güncellendi.`;
 };
+window.kategoriDegistir = function(ad, grup) {
+  state.prices[ad].grup = grup; saveState(); renderPrices();
+};
 window.renamePriceItem = function(oldKey, newKeyRaw) {
   const newKey = (newKeyRaw || "").trim();
   if (!newKey) { alert("Ürün adı boş bırakılamaz."); renderPrices(); return; }
@@ -2155,12 +2161,13 @@ function renderPrices() {
     return `${baslik}
     <tr class="${zebra} ${rowCls}">
       <td style="text-align:center;">${thumbHtml}</td>
-      <td><input type="text" class="brand-pref-input" style="font-weight:600;min-width:140px;" value="${safeKey}" onchange="renamePriceItem('${safeKey}', this.value)">${usageHtml}${statusPill}</td>
-      <td><input type="text" class="brand-pref-input" placeholder="1. tercih..." value="${safeB1}" onchange="state.prices['${safeKey}'].brand1=this.value.trim();state.prices['${safeKey}'].brand=this.value.trim();saveState();"></td>
-      <td><input type="text" class="brand-pref-input" placeholder="2. tercih..." value="${safeB2}" onchange="state.prices['${safeKey}'].brand2=this.value.trim();saveState();"></td>
+      <td><input type="text" class="brand-pref-input" style="font-weight:600;min-width:140px;" value="${safeKey}" onchange="renamePriceItem('${safeKey}', this.value)"><select class="grup-sec" aria-label="Kategori" onchange="kategoriDegistir('${safeKey}', this.value)">${SHOP_GROUP_ORDER.map(g => `<option value="${g}" ${g === grup ? "selected" : ""}>${g}</option>`).join("")}</select>${usageHtml}${statusPill}</td>
+      <td class="right"><input type="number" step="0.5" class="scale-input" value="${p.price}" onchange="state.prices['${safeKey}'].price=parseFloat(this.value)||0;saveState();"></td>
       <td><select class="brand-pref-input" style="min-width:74px;" onchange="state.prices['${safeKey}'].unit=this.value;saveState();">${optsHtml}</select></td>
       <td><input type="number" step="any" min="0" class="scale-input" style="width:68px;" placeholder="500" title="Paket/bağ/dizi içindeki adet veya g/ml" value="${packVal}" onchange="state.prices['${safeKey}'].packQty=parseFloat(this.value)||0;saveState();"></td>
       <td><input type="number" step="1" min="1" class="scale-input" style="width:64px;" title="1 adet/demet için yaklaşık gram (düzeltmek için değiştir)" value="${avgG}" onchange="state.prices['${safeKey}'].pieceGrams=parseFloat(this.value)||0;saveState();"></td>
+      <td><input type="text" class="brand-pref-input" placeholder="1. tercih..." value="${safeB1}" onchange="state.prices['${safeKey}'].brand1=this.value.trim();state.prices['${safeKey}'].brand=this.value.trim();saveState();"></td>
+      <td><input type="text" class="brand-pref-input" placeholder="2. tercih..." value="${safeB2}" onchange="state.prices['${safeKey}'].brand2=this.value.trim();saveState();"></td>
       <td>
         <div style="display:flex;gap:4px;align-items:center;min-width:155px;">
           <input type="text" class="brand-pref-input" style="min-width:85px;" placeholder="https://..." value="${safeUrl}" onchange="state.prices['${safeKey}'].url=this.value.trim();saveState();">
@@ -2168,7 +2175,6 @@ function renderPrices() {
           <button type="button" class="btn btn-olive btn-sm" style="padding:4px 7px;" title="Marketlerden canlı fiyat ara" onclick="openMarketSearchModal('${safeKey}')">🔍</button>
         </div>
       </td>
-      <td class="right"><input type="number" step="0.5" class="scale-input" value="${p.price}" onchange="state.prices['${safeKey}'].price=parseFloat(this.value)||0;saveState();"></td>
       <td style="text-align:center;"><button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;color:#b03a2e;border-color:#e6b0aa;" title="Ürünü sil" onclick="deletePriceItem('${safeKey}')">×</button></td>
     </tr>`;
   }).join("");
