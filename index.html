@@ -783,12 +783,22 @@
   #tab-prices table.sabit td, #tab-prices table.sabit th { overflow: hidden; }
   #tab-prices table.sabit input, #tab-prices table.sabit select, #tab-prices table.sabit td > div { min-width: 0 !important; max-width: 100%; }
   @media print { .tutamac { display: none; } }
+  .menu-ayar { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .menu-ayar label { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; font-size: 0.78rem; font-weight: 700; color: #6b625b; }
+  .menu-ayar input, input.saat { width: 100%; min-width: 0; height: 40px; padding: 4px 8px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 1rem; background: #fff; }
+  input.saat { min-width: 90px; }
+  .menu-ozet { display: grid; grid-template-columns: repeat(3, 1fr); background: #f6f2ec; border-radius: 10px; padding: 10px 4px; text-align: center; }
+  .menu-ozet span { display: block; font-size: 0.72rem; color: #6b625b; }
+  .menu-ozet b { font-size: 1.05rem; }
+  .menu-eylem { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
+  @media (min-width: 700px) { .menu-eylem { grid-template-columns: repeat(4, 1fr); } }
+  @media print { .menu-eylem { display: none; } }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Sofra &amp; Meze <small class="surum">V.Cl-005</small></h1>
+  <h1>Sofra &amp; Meze <small class="surum">V.Cl-007</small></h1>
   <nav>
     <button class="active" data-tab="recipes" id="navHome">Ana Sayfa</button>
     <button data-tab="menu">Davet Menüsü</button>
@@ -827,26 +837,22 @@
   <!-- DAVET MENÜSÜ -->
   <section id="tab-menu" class="tab">
     <div class="panel">
-      <div class="toolbar">
-        <h2>Davet Menüsü</h2>
-        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-          <label class="muted">Kişi:
-            <input type="number" id="guestCount" value="6" min="1" class="scale-input" style="width:60px;">
-          </label>
-          <label class="muted">Tarih:
-            <input type="date" id="eventDate" class="ing-row-input" style="width:auto;">
-          </label>
-        </div>
+      <h2>Davet Menüsü</h2>
+      <div class="menu-ayar">
+        <label>Davet tarihi<input type="date" id="eventDate"></label>
+        <label>Misafir sayısı<input type="number" id="guestCount" value="6" min="1" inputmode="numeric"></label>
+        <label>Tarif kaç kişilik<input type="number" id="tarifKisi" value="6" min="1" inputmode="numeric"></label>
       </div>
-      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
-        <label class="muted">Tarifler kaç kişilik: <input type="number" id="tarifKisi" min="1" value="6" class="scale-input" style="width:60px;"></label>
-        <button class="btn btn-sm" onclick="kisiyeOlcekle()">Miktarları kişi sayısına göre ayarla</button>
-        <button class="btn btn-outline btn-sm" onclick="menuKarti()">Menü kartı oluştur</button>
+      <div class="menu-ozet">
+        <div><span>Seçili tarif</span><b id="kpiMenuCount">0</b></div>
+        <div><span>Toplam maliyet</span><b id="kpiMenuTotal">0,00 ₺</b></div>
+        <div><span>Kişi başı</span><b id="kpiMenuPerGuest">0,00 ₺</b></div>
       </div>
-      <div class="kpi-row">
-        <div class="kpi"><div class="lbl">Seçili Tarif</div><div class="val" id="kpiMenuCount">0</div></div>
-        <div class="kpi"><div class="lbl">Toplam Maliyet</div><div class="val" id="kpiMenuTotal">0,00 ₺</div></div>
-        <div class="kpi"><div class="lbl">Kişi Başı</div><div class="val" id="kpiMenuPerGuest">0,00 ₺</div></div>
+      <div class="menu-eylem">
+        <button class="btn btn-sm" onclick="kisiyeOlcekle()">Kişiye göre ölçekle</button>
+        <button class="btn btn-outline btn-sm" onclick="menuKarti()">Menü kartı</button>
+        <button class="btn btn-olive btn-sm" onclick="showTab('shopping')">Alışveriş listesi</button>
+        <button class="btn btn-outline btn-sm" onclick="showTab('timeline')">Zamanlama</button>
       </div>
       <div class="table-scroll">
         <table>
@@ -872,6 +878,11 @@
         <h2>Alışveriş Listesi</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-olive btn-sm" onclick="whatsappListe()">WhatsApp ile gönder</button><button class="btn btn-outline btn-sm" onclick="window.print()">Yazdır</button><button class="btn btn-olive btn-sm" id="btnExportCsv">CSV İndir</button></div>
       </div>
+      <div class="kpi-row">
+        <div class="kpi"><div class="lbl">Miktara göre</div><div id="ustMiktar" style="font-size:1.3rem;font-weight:800;">0,00 ₺</div></div>
+        <div class="kpi"><div class="lbl">Paket alarak</div><div id="ustPaket" style="font-size:1.3rem;font-weight:800;">0,00 ₺</div></div>
+      </div>
+      <p class="muted" id="ustFark"></p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -902,7 +913,7 @@
     <div class="panel">
       <div class="toolbar">
         <h2>Hazırlık Zamanlaması</h2>
-        <button class="btn btn-sm" id="btnAddTask">+ Görev Ekle</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-sm" id="btnAddTask">+ Görev Ekle</button><button class="btn btn-olive btn-sm" onclick="hatirlatmaEkle()">🔔 Telefona hatırlatma ekle</button></div>
       </div>
       <div class="table-scroll">
         <p id="geriSayim" style="font-weight:800;color:var(--accent);"></p>
@@ -911,7 +922,7 @@
             <tr>
               <th style="width:36px;">Bitti</th>
               <th>Tarih</th>
-              <th>Zaman</th>
+              <th>Saat</th>
               <th>Görev</th>
               <th style="width:44px;"></th>
             </tr>
@@ -1015,7 +1026,7 @@
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-005</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-007</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-grid">
@@ -1938,6 +1949,7 @@ function buildShoppingAgg() {
     r.ingredients.forEach(ing => {
       const g = toGrams(ing.name, ing.qty * mult, ing.unit);
       if (!agg[ing.name]) agg[ing.name] = { name: ing.name, group: getShopGroup(ing.name), grams: 0, adet: 0, hasGrams: false };
+      agg[ing.name].tutar = (agg[ing.name].tutar || 0) + getIngredientCost(ing, mult);
       if (g !== null) { agg[ing.name].grams += g; agg[ing.name].hasGrams = true; }
       else { agg[ing.name].adet += ing.qty * mult; }
     });
@@ -1948,38 +1960,24 @@ function buildShoppingAgg() {
   });
 }
 
-// kullanim: kullanılan miktarın bedeli; alim: tam paket/kavanoz/adet alınırsa ödenecek tutar
+// kullanim: menüdeki hesabın aynısı; alim: tam paket/kavanoz/adet alınırsa ödenecek tutar
 function alisMaliyet(it) {
-  const sonuc = { kullanim: 0, alim: 0, adet: "", not: "" };
+  const sonuc = { kullanim: it.tutar || 0, alim: 0, adet: "", not: "" };
   const p = state.prices[it.name];
-  if (!p || !p.price) return sonuc;
+  if (!p || !p.price || !sonuc.kullanim) return sonuc;
   const pu = (p.unit || "kg").toLocaleLowerCase("tr-TR").trim(), ic = parseFloat(p.packQty) || 0;
-  const agirlik = ["kg", "l", "lt", "litre"].includes(pu), gram = ["g", "gr", "gram", "ml"].includes(pu);
-  const parca = getAvgPieceGrams(it.name);
-  const g = it.hasGrams ? it.grams + (it.adet || 0) * parca : it.adet * parca;
-  const tane = it.hasGrams ? g / parca : it.adet;
-  const tam = n => Math.ceil(n - 1e-9);
-  let n;
-  if (ic > 0) { // fiyat bir paketin fiyatı
-    n = ic <= 50 ? tane / ic : g / ic;
-    sonuc.alim = tam(n) * p.price; sonuc.adet = tam(n) + " paket" + (ic > 50 ? " (" + ic + " g/ml)" : " (" + ic + " adet)");
-  } else if (gram) {
-    n = g; sonuc.alim = n * p.price;
-  } else if (agirlik) {
-    n = g / 1000;
-    const acik = /Manav|Kasap|Balıkçı/.test(getShopGroup(it.name)); // tartıyla alınanlar
-    sonuc.alim = (acik ? n : tam(n)) * p.price;
-    if (!acik) sonuc.adet = tam(n) + " × 1 " + (pu === "kg" ? "kg" : "L") + " (iç miktar girilmemiş)";
-  } else {
-    n = tane; sonuc.alim = tam(n) * p.price; sonuc.adet = tam(n) + " " + pu;
-  }
-  sonuc.kullanim = n * p.price;
+  const n = sonuc.kullanim / p.price; // kaç paket / kg / adet kullanılıyor
+  const tam = Math.ceil(n - 1e-9);
+  const tartili = !ic && (["g", "gr", "gram", "ml"].includes(pu) || /Manav|Kasap|Balıkçı/.test(getShopGroup(it.name)) && ["kg", "l"].includes(pu));
+  if (tartili) { sonuc.alim = sonuc.kullanim; return sonuc; }
+  sonuc.alim = tam * p.price;
+  sonuc.adet = ic ? tam + " paket (" + ic + (ic > 50 ? " g/ml)" : " adet)") : ["kg", "l", "lt", "litre"].includes(pu) ? tam + " × 1 " + (pu === "kg" ? "kg" : "L") + " (iç miktar girilmemiş)" : tam + " " + pu;
   return sonuc;
 }
 
 function renderShopping() {
   const items = buildShoppingAgg();
-  let total = 0, totalPaket = 0, lastGroup = "";
+  let total = 0, totalPaket = 0, evdeTutar = 0, lastGroup = "";
   const rows = [];
   items.forEach(it => {
     if (it.group !== lastGroup) { lastGroup = it.group; rows.push(`<tr class="group-header-row"><td colspan="6">${it.group}</td></tr>`); }
@@ -1989,6 +1987,7 @@ function renderShopping() {
     const evde = !!(state.evde || {})[it.name];
     const cost = evde ? 0 : h.kullanim, paket = evde ? 0 : h.alim;
     total += cost; totalPaket += paket;
+    if (evde) evdeTutar += h.kullanim;
     const chk = !!state.checkedShop[it.name];
     const brandNote = (p && (p.brand1 || p.brand)) ? ` <span class="muted">(${p.brand1 || p.brand})</span>` : "";
     const marketNote = (p && p.market) ? ` <span class="market-badge">${p.market}</span>` : "";
@@ -2004,6 +2003,9 @@ function renderShopping() {
   document.getElementById("shoppingTableBody").innerHTML = rows.join("") || '<tr><td colspan="6" class="muted">Davet Menüsü\'nde seçili tarif yok.</td></tr>';
   document.getElementById("shoppingTotal").textContent = fmtTL(total);
   document.getElementById("shoppingTotalPaket").textContent = fmtTL(totalPaket);
+  document.getElementById("ustMiktar").textContent = fmtTL(total);
+  document.getElementById("ustPaket").textContent = fmtTL(totalPaket);
+  document.getElementById("ustFark").textContent = evdeTutar ? "Menü maliyeti " + fmtTL(total + evdeTutar) + " − evde olanlar " + fmtTL(evdeTutar) + " = " + fmtTL(total) : "";
 }
 
 document.getElementById("btnExportCsv").addEventListener("click", () => {
@@ -2016,6 +2018,32 @@ document.getElementById("btnExportCsv").addEventListener("click", () => {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "alisveris_listesi.csv"; a.click();
 });
 
+function gorevSaati(t) {
+  if (t.saat) return t.saat;
+  const z = (t.time || "").toLocaleLowerCase("tr-TR");
+  return z.includes("sabah") ? "09:00" : z.includes("öğle") ? "12:00" : z.includes("akşam") ? "18:00" : "10:00";
+}
+window.hatirlatmaEkle = function() {
+  if (!state.eventDate) return alert("Önce Davet Menüsü'nden davet tarihini seçin.");
+  const iki = n => String(n).padStart(2, "0");
+  const yerel = d => d.getFullYear() + iki(d.getMonth() + 1) + iki(d.getDate()) + "T" + iki(d.getHours()) + iki(d.getMinutes()) + "00";
+  const temiz = v => String(v).replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, " ");
+  const damga = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
+  const olaylar = [];
+  state.timeline.forEach(t => {
+    const gun = new Date(new Date(state.eventDate).getTime() + t.offsetDays * 86400000).toISOString().slice(0, 10);
+    const bas = new Date(gun + "T" + gorevSaati(t) + ":00");
+    if (t.done || bas < new Date()) return;
+    olaylar.push("BEGIN:VEVENT", "UID:" + t.id + "@sofra-meze", "DTSTAMP:" + damga, "DTSTART:" + yerel(bas), "DURATION:PT30M",
+      "SUMMARY:" + temiz("Davet hazırlığı: " + t.task), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + temiz(t.task), "TRIGGER:PT0S", "END:VALARM", "END:VEVENT");
+  });
+  if (!olaylar.length) return alert("İleri tarihli, bitmemiş görev yok.");
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Sofra Meze//TR", ...olaylar, "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  a.download = "davet-hatirlatmalari.ics";
+  document.body.appendChild(a); a.click(); a.remove();
+};
 function renderTimeline() {
   const base = new Date(state.eventDate || Date.now());
   const bugun = new Date(); const kalan = Math.round((base - new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate()).getTime()) / 86400000);
@@ -2025,7 +2053,7 @@ function renderTimeline() {
     const ds = new Date(base.getTime() + t.offsetDays * 86400000).toLocaleDateString("tr-TR");
     return `<tr class="${t.done ? "task-done" : ""}">
       <td><input type="checkbox" ${t.done ? "checked" : ""} onchange="state.timeline[${i}].done=this.checked;saveState();renderTimeline();"></td>
-      <td>${ds}</td><td>${t.time}</td><td>${esc(t.task)}</td>
+      <td>${ds}</td><td><input type="time" class="saat" value="${gorevSaati(t)}" onchange="state.timeline[${i}].saat=this.value;saveState();"><div class="muted">${esc(t.time || "")}</div></td><td>${esc(t.task)}</td>
       <td><button class="btn btn-outline btn-sm" onclick="state.timeline.splice(${i},1);saveState();renderTimeline();">×</button></td>
     </tr>`;
   }).join("");
@@ -2033,7 +2061,8 @@ function renderTimeline() {
 document.getElementById("btnAddTask").addEventListener("click", () => {
   const task = prompt("Yeni hazırlık görevi:"); if (!task) return;
   const off = parseInt(prompt("Davet gününe göre kaç gün önce? (Örn: -1, 0)", "0")) || 0;
-  state.timeline.push({ id: "t" + Date.now(), offsetDays: off, time: "Gün İçi", task, done: false });
+  const saat = prompt("Saat (örn: 14:30)", "10:00") || "";
+  state.timeline.push({ id: "t" + Date.now(), offsetDays: off, time: "", saat: /^([01]?\d|2[0-3]):[0-5]\d$/.test(saat.trim()) ? saat.trim().padStart(5, "0") : "10:00", task, done: false });
   saveState(); renderTimeline();
 });
 
