@@ -760,21 +760,25 @@
   #tab-prices td, #tab-prices th { padding: 4px 6px; font-size: 0.8rem; vertical-align: middle; }
   #tab-prices tbody input, #tab-prices tbody select { padding: 4px 6px; font-size: 0.8rem; }
   #tab-prices .prod-thumb, #tab-prices .prod-thumb-wrap { width: 34px; height: 34px; }
-  @media screen and (max-width: 700px) {
-    #tab-prices table, #tab-prices tbody, #tab-prices .group-header-row, #tab-prices .group-header-row td { display: block; width: 100%; min-width: 0; }
-    #tab-prices thead { display: none; }
-    #tab-prices tbody tr:not(.group-header-row) { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
-    #tab-prices tbody tr:not(.group-header-row) td { display: block; min-width: 0; border: 0; text-align: left !important; }
-    #tab-prices tbody td[data-ad^="Ürün Linki"] { grid-column: 1 / -1; }
-    #tab-prices tbody td::before { content: attr(data-ad); display: block; font-size: 0.68rem; color: #6b625b; }
-    #tab-prices tbody td input, #tab-prices tbody td select { max-width: 100%; min-width: 0 !important; }
-  }
+  #tab-prices table { min-width: 1100px; }
+  #tab-prices .table-scroll { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
+  #tab-prices .group-header-row td { position: static; }
+  #tab-prices tr.kat0 td { background: hsl(105 55% 95%); } #tab-prices tr.kat0.koyu td { background: hsl(105 50% 88%); } #tab-prices tr.group-header-row.kat0 td { background: hsl(105 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat1 td { background: hsl(5 55% 95%); } #tab-prices tr.kat1.koyu td { background: hsl(5 50% 88%); } #tab-prices tr.group-header-row.kat1 td { background: hsl(5 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat2 td { background: hsl(205 55% 95%); } #tab-prices tr.kat2.koyu td { background: hsl(205 50% 88%); } #tab-prices tr.group-header-row.kat2 td { background: hsl(205 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat3 td { background: hsl(45 55% 95%); } #tab-prices tr.kat3.koyu td { background: hsl(45 50% 88%); } #tab-prices tr.group-header-row.kat3 td { background: hsl(45 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat4 td { background: hsl(30 55% 95%); } #tab-prices tr.kat4.koyu td { background: hsl(30 50% 88%); } #tab-prices tr.group-header-row.kat4 td { background: hsl(30 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat5 td { background: hsl(185 55% 95%); } #tab-prices tr.kat5.koyu td { background: hsl(185 50% 88%); } #tab-prices tr.group-header-row.kat5 td { background: hsl(185 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat6 td { background: hsl(60 55% 95%); } #tab-prices tr.kat6.koyu td { background: hsl(60 50% 88%); } #tab-prices tr.group-header-row.kat6 td { background: hsl(60 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat7 td { background: hsl(85 55% 95%); } #tab-prices tr.kat7.koyu td { background: hsl(85 50% 88%); } #tab-prices tr.group-header-row.kat7 td { background: hsl(85 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat8 td { background: hsl(330 55% 95%); } #tab-prices tr.kat8.koyu td { background: hsl(330 50% 88%); } #tab-prices tr.group-header-row.kat8 td { background: hsl(330 45% 76%); color: #2b2521; }
+  #tab-prices tr.kat9 td { background: hsl(265 55% 95%); } #tab-prices tr.kat9.koyu td { background: hsl(265 50% 88%); } #tab-prices tr.group-header-row.kat9 td { background: hsl(265 45% 76%); color: #2b2521; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Sofra &amp; Meze <small class="surum">V.Cl-001</small></h1>
+  <h1>Sofra &amp; Meze <small class="surum">V.Cl-002</small></h1>
   <nav>
     <button class="active" data-tab="recipes" id="navHome">Ana Sayfa</button>
     <button data-tab="menu">Davet Menüsü</button>
@@ -921,11 +925,10 @@
           <button class="btn btn-olive btn-sm" id="btnUpdateAllProducts" onclick="updateAllProducts()">↻ Tüm Ürünleri Güncelle</button>
           <button class="btn btn-outline btn-sm" id="btnFetchAllLinks" onclick="fetchAllLinkedPrices()">Linklerden Çek</button>
           <button class="btn btn-outline btn-sm" id="btnFilterFailed" style="display:none;border-color:#e6b0aa;color:#922b21;" onclick="toggleOnlyFailedFilter()">Sadece Güncellenmeyenler</button>
-          <button class="btn btn-outline btn-sm" id="btnFetchPricesHelp" onclick="showAutoPriceInfo()">Bilgi</button>
         </div>
       </div>
       <div id="updateProgressBar" class="update-progress-bar"></div>
-      <p class="muted" id="priceFetchStatus">Tariflerde geçen <strong>tüm ürünler</strong> bu listeye otomatik eklenir. 🔍 butonuyla <strong>marketfiyati.org.tr</strong> üzerinden canlı arama yapıp ürünü seçtiğinizde <strong>fiyat, birim, iç miktar, marka ve ürün fotoğrafı</strong> otomatik doldurulur. Küçük fotoğrafların üzerine gelince büyür.</p>
+      <p class="muted" id="priceFetchStatus"></p>
       <div class="table-scroll" style="overflow-y:visible;">
         <table>
           <thead>
@@ -1001,7 +1004,7 @@
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-001</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-002</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-grid">
@@ -2117,10 +2120,12 @@ function renderPrices() {
   });
   document.getElementById("priceCount").textContent = keys.length;
   const unitOptions = ["kg", "g", "L", "ml", "adet", "dizi", "demet", "bağ", "paket", "kavanoz"];
-  let sonGrup = "";
+  let sonGrup = "", sira = 0;
   document.getElementById("priceTableBody").innerHTML = keys.map(k => {
-    const grup = getShopGroup(k), baslik = grup === sonGrup ? "" : `<tr class="group-header-row"><td colspan="20">${grup}</td></tr>`;
+    const grup = getShopGroup(k), baslik = grup === sonGrup ? "" : `<tr class="group-header-row kat${Math.max(0, SHOP_GROUP_ORDER.indexOf(grup))}"><td colspan="20">${grup}</td></tr>`;
+    sira = baslik ? 0 : sira + 1;
     sonGrup = grup;
+    const zebra = "kat" + Math.max(0, SHOP_GROUP_ORDER.indexOf(grup)) + (sira % 2 ? " koyu" : "");
     const p = state.prices[k];
     const b1 = p.brand1 || p.brand || "", b2 = p.brand2 || "";
     const safeKey = k.replace(/'/g, "\\'").replace(/"/g, "&quot;");
@@ -2148,7 +2153,7 @@ function renderPrices() {
       statusPill = `<div class="status-pill status-skip">! Elle kontrol</div>`;
     }
     return `${baslik}
-    <tr class="${rowCls}">
+    <tr class="${zebra} ${rowCls}">
       <td style="text-align:center;">${thumbHtml}</td>
       <td><input type="text" class="brand-pref-input" style="font-weight:600;min-width:140px;" value="${safeKey}" onchange="renamePriceItem('${safeKey}', this.value)">${usageHtml}${statusPill}</td>
       <td><input type="text" class="brand-pref-input" placeholder="1. tercih..." value="${safeB1}" onchange="state.prices['${safeKey}'].brand1=this.value.trim();state.prices['${safeKey}'].brand=this.value.trim();saveState();"></td>
@@ -2167,8 +2172,6 @@ function renderPrices() {
       <td style="text-align:center;"><button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;color:#b03a2e;border-color:#e6b0aa;" title="Ürünü sil" onclick="deletePriceItem('${safeKey}')">×</button></td>
     </tr>`;
   }).join("");
-  const tb = document.getElementById("priceTableBody"), bas = [...tb.closest("table").querySelectorAll("thead th")].map(t => t.textContent.trim());
-  tb.querySelectorAll("tr:not(.group-header-row)").forEach(tr => [...tr.children].forEach((td, i) => td.dataset.ad = bas[i] || ""));
 }
 document.getElementById("priceSearch").addEventListener("input", renderPrices);
 
