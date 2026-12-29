@@ -26,12 +26,12 @@
           "unit": "g"
         },
         {
-          "name": "Limon Suyu",
+          "name": "Taze Sıkılmış Limon",
           "qty": 10,
           "unit": "ml"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 55,
           "unit": "g"
         },
@@ -76,7 +76,7 @@
           "unit": "adet"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 50,
           "unit": "g"
         },
@@ -116,7 +116,7 @@
           "unit": "adet"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 50,
           "unit": "g"
         },
@@ -145,7 +145,7 @@
           "unit": "adet"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 40,
           "unit": "g"
         },
@@ -184,7 +184,7 @@
           "unit": "g"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 50,
           "unit": "g"
         },
@@ -238,7 +238,7 @@
           "unit": "g"
         },
         {
-          "name": "Badem",
+          "name": "Kavrulmuş Badem",
           "qty": 60,
           "unit": "g"
         },
@@ -253,7 +253,7 @@
           "unit": "g"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 20,
           "unit": "g"
         }
@@ -267,7 +267,7 @@
       "category": "Meze",
       "ingredients": [
         {
-          "name": "Kuru İç Bakla",
+          "name": "İç Bakla",
           "qty": 150,
           "unit": "g"
         },
@@ -287,7 +287,7 @@
           "unit": "adet"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 80,
           "unit": "g"
         },
@@ -306,7 +306,7 @@
       "category": "Ara Sıcak",
       "ingredients": [
         {
-          "name": "Kuru Kale Biberi",
+          "name": "Kale Biberi",
           "qty": 8,
           "unit": "adet"
         },
@@ -355,7 +355,7 @@
           "unit": "g"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 150,
           "unit": "g"
         }
@@ -384,7 +384,7 @@
           "unit": "diş"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 50,
           "unit": "g"
         }
@@ -437,7 +437,7 @@
           "unit": "diş"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 20,
           "unit": "g"
         }
@@ -496,7 +496,7 @@
           "unit": "g"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 30,
           "unit": "g"
         }
@@ -584,7 +584,7 @@
           "unit": "g"
         },
         {
-          "name": "Tavuk/Et Suyu",
+          "name": "Tavuk Suyu",
           "qty": 2,
           "unit": "su bardağı"
         },
@@ -638,7 +638,7 @@
           "unit": "g"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 30,
           "unit": "g"
         },
@@ -707,8 +707,8 @@
       "ingredients": [
         {
           "name": "Patates",
-          "qty": 1000,
-          "unit": "g"
+          "qty": 4,
+          "unit": "Adet"
         },
         {
           "name": "Tereyağı",
@@ -721,7 +721,7 @@
           "unit": "g"
         },
         {
-          "name": "Sosis",
+          "name": "Dana Sosis",
           "qty": 250,
           "unit": "g"
         },
@@ -863,7 +863,7 @@
           "unit": "g"
         },
         {
-          "name": "Zeytinyağı",
+          "name": "Sızma Zeytinyağı",
           "qty": 600,
           "unit": "ml"
         },
@@ -933,108 +933,120 @@
   ],
   "prices": {
     "Nohut": {
-      "price": 194.95,
+      "price": 41.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Bizim Vatan",
+      "brand1": "Bizim Vatan",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/sokimages/53495.png",
+      "market": "sok",
+      "packQty": 800
     },
     "Tahin": {
-      "price": 749,
+      "price": 125,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Migros",
+      "brand1": "Migros",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migrosimages/7080167.png",
+      "market": "migros",
+      "packQty": 600
     },
     "Pastırma": {
-      "price": 275,
+      "price": 249.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Başyazıcı",
+      "brand1": "Başyazıcı",
       "brand2": "",
-      "img": ""
-    },
-    "Zeytinyağı": {
-      "price": 1099.95,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
-      "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefour/30512228.jpg",
+      "market": "carrefour",
+      "packQty": 100
     },
     "Ayçiçek Yağı": {
-      "price": 499.95,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "price": 209.95,
+      "unit": "L",
+      "brand": "Komili",
+      "brand1": "Komili",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30035907.png",
+      "market": "migros"
     },
     "Tereyağı": {
-      "price": 499.95,
+      "price": 415,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Kaanlar",
+      "brand1": "Kaanlar",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/a101images/12003186.png",
+      "market": "a101",
+      "packQty": 500
     },
     "Sade Tereyağı": {
-      "price": 519.95,
+      "price": 366.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Tire Süt Kooperatifi",
+      "brand1": "Tire Süt Kooperatifi",
       "brand2": "",
-      "img": ""
+      "img": "https://images.migrosone.com/sanalmarket/product/12017015/12017015-0c50f4-105x105.jpg",
+      "market": "migros",
+      "packQty": 225
     },
     "Süzme Yoğurt": {
-      "price": 139.95,
+      "price": 124.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "İçim",
+      "brand1": "İçim",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migros/12501126.jpg",
+      "market": "migros",
+      "packQty": 500
     },
     "Sarımsak": {
-      "price": 49.95,
+      "price": 49.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "",
+      "market": "a101",
+      "packQty": 200
     },
     "Soğan": {
-      "price": 219.95,
+      "price": 29.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migros/28420000.jpg",
+      "market": "tarim_kredi"
     },
     "Kırmızı Soğan": {
       "price": 62.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Reyondan",
+      "brand1": "Reyondan",
       "brand2": "",
-      "img": ""
+      "img": "https://images.migrosone.com/sanalmarket/product/28410000/28410000_1-2090ff-105x105.jpg",
+      "market": "migros"
     },
     "Arpacık Soğan": {
-      "price": 199.5,
+      "price": 59.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/sok/27121000.jpg",
+      "market": "sok",
+      "packQty": 500
     },
     "Patlıcan": {
-      "price": 90.97,
+      "price": 79.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migros/28309026.jpg",
+      "market": "sok"
     },
     "Sivri Biber": {
       "price": 94.5,
@@ -1045,12 +1057,13 @@
       "img": ""
     },
     "Kapya Biber": {
-      "price": 99.95,
+      "price": 149,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/bimimages/1000417.png",
+      "market": "bim"
     },
     "Arnavut Biberi": {
       "price": 188.95,
@@ -1060,29 +1073,23 @@
       "brand2": "",
       "img": ""
     },
-    "Kuru Kale Biberi": {
-      "price": 188.95,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
-      "brand2": "",
-      "img": ""
-    },
     "Domates": {
-      "price": 83.95,
+      "price": 119,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/a101images/20000762.png",
+      "market": "bim"
     },
     "Havuç": {
-      "price": 169,
+      "price": 39.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/sokimages/28120001.png",
+      "market": "carrefour"
     },
     "Kereviz Sapı": {
       "price": 108.5,
@@ -1092,45 +1099,34 @@
       "brand2": "",
       "img": ""
     },
-    "Limon": {
-      "price": 52.5,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
-      "brand2": "",
-      "img": ""
-    },
-    "Limon Suyu": {
-      "price": 71.47,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
-      "brand2": "",
-      "img": ""
-    },
     "Mandalina": {
-      "price": 49.95,
+      "price": 29,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/a101images/20000820.png",
+      "market": "bim"
     },
     "Maydanoz": {
-      "price": 47.5,
-      "unit": "demet",
-      "brand": "",
-      "brand1": "",
+      "price": 29.95,
+      "unit": "adet",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migros/28265010.jpg",
+      "market": "carrefour",
+      "packQty": 1
     },
     "Dereotu": {
-      "price": 52.5,
-      "unit": "demet",
-      "brand": "",
-      "brand1": "",
+      "price": 29.95,
+      "unit": "adet",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/hakmar/1000833.jpg",
+      "market": "hakmar",
+      "packQty": 1
     },
     "Fesleğen": {
       "price": 78.95,
@@ -1143,298 +1139,345 @@
     "Barbunya Fasulye": {
       "price": 224.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "SuperFresh",
+      "brand1": "SuperFresh",
       "brand2": "",
-      "img": ""
-    },
-    "Kuru İç Bakla": {
-      "price": 190.95,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
-      "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefour/30007367.jpg",
+      "market": "carrefour",
+      "packQty": 450
     },
     "Ceviz İçi": {
-      "price": 149.9,
+      "price": 79.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Tadım",
+      "brand1": "Tadım",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30132462.png",
+      "market": "carrefour",
+      "packQty": 70
     },
     "Antep Fıstığı İçi": {
-      "price": 1999.9,
+      "price": 299,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Üstad",
+      "brand1": "Üstad",
       "brand2": "",
-      "img": ""
-    },
-    "Badem": {
-      "price": 149.9,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
-      "brand2": "",
-      "img": ""
+      "img": "",
+      "market": "a101",
+      "packQty": 120
     },
     "Biber Salçası": {
-      "price": 99.95,
+      "price": 89,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Burcu",
+      "brand1": "Burcu",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/a101images/18001772.png",
+      "market": "hakmar",
+      "packQty": 600
     },
     "Domates Salçası": {
       "price": 39.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Tat",
+      "brand1": "Tat",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30078772.png",
+      "market": "carrefour",
+      "packQty": 170
     },
     "Nar Ekşisi": {
-      "price": 177.42,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "price": 98.5,
+      "unit": "L",
+      "brand": "Fıçı",
+      "brand1": "Fıçı",
       "brand2": "",
-      "img": ""
+      "img": "",
+      "market": "bim",
+      "packQty": 250
     },
     "Kimyon": {
-      "price": 67.46,
+      "price": 40,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Destan",
+      "brand1": "Destan",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/bimimages/800223.png",
+      "market": "bim",
+      "packQty": 75
     },
     "Tuz": {
-      "price": 259.95,
+      "price": 7.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Anadolu Mutfağı",
+      "brand1": "Anadolu Mutfağı",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/sokimages/104478.png",
+      "market": "sok",
+      "packQty": 125
     },
     "Buz": {
-      "price": 107.95,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "price": 69,
+      "unit": "L",
+      "brand": "Hamidiye",
+      "brand1": "Hamidiye",
       "brand2": "",
-      "img": ""
+      "img": "",
+      "market": "a101",
+      "packQty": 720
     },
     "Bütün Kalamar": {
       "price": 599.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Reyondan",
+      "brand1": "Reyondan",
       "brand2": "",
-      "img": ""
+      "img": "https://images.migrosone.com/sanalmarket/product/46050683/46050683-34f630-105x105.jpg",
+      "market": "migros"
     },
     "Jumbo Karides": {
-      "price": 1299.9,
+      "price": 349.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Migros",
+      "brand1": "Migros",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migrosimages/18992575.png",
+      "market": "migros",
+      "packQty": 200
     },
     "Dana Ciğer": {
       "price": 899.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Reyondan",
+      "brand1": "Reyondan",
       "brand2": "",
-      "img": ""
+      "img": "https://images.migrosone.com/sanalmarket/product/26010009/26010009_1-6c1972-105x105.jpg",
+      "market": "migros"
     },
     "Dana İncik (Ossobuco)": {
-      "price": 959.95,
+      "price": 999,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Haket",
+      "brand1": "Haket",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/hakmar/1032032.jpg",
+      "market": "hakmar"
     },
     "Kuzu İncik (Kuşbaşı)": {
-      "price": 995.95,
+      "price": 999,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Haket",
+      "brand1": "Haket",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/hakmar/1032032.jpg",
+      "market": "hakmar"
     },
     "Kuyruk Yağı": {
-      "price": 389.95,
+      "price": 144.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Uzman Kasap",
+      "brand1": "Uzman Kasap",
       "brand2": "",
-      "img": ""
+      "img": "https://images.migrosone.com/sanalmarket/product/26500089/26500089_1-2e6256-105x105.jpg",
+      "market": "migros",
+      "packQty": 250
     },
     "Kıyma (Dana Ön Göğüs)": {
-      "price": 899.95,
+      "price": 223.2,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Uzman Kasap",
+      "brand1": "Uzman Kasap",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migrosimages/25030352.png",
+      "market": "migros",
+      "packQty": 400
     },
     "Antrikot": {
-      "price": 2499,
+      "price": 1490,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Haket",
+      "brand1": "Haket",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/hakmarimages/1010249.png",
+      "market": "hakmar"
     },
     "Ezine Peyniri": {
-      "price": 991.9,
+      "price": 499.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Tahsildaroğlu",
+      "brand1": "Tahsildaroğlu",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migros/10019241.jpg",
+      "market": "migros",
+      "packQty": 450
     },
     "Tulum Peyniri": {
-      "price": 329.9,
+      "price": 190,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Tarabya",
+      "brand1": "Tarabya",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/a101images/12002647.png",
+      "market": "a101",
+      "packQty": 250
     },
     "Lor Peyniri": {
-      "price": 109.9,
+      "price": 76.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Onur",
+      "brand1": "Onur",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/tarim_kredi/134027.jpg",
+      "market": "tarim_kredi",
+      "packQty": 500
     },
     "Parmesan Peyniri": {
-      "price": 679.9,
+      "price": 402.9,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Castelli",
+      "brand1": "Castelli",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migrosimages/10401646.png",
+      "market": "migros",
+      "packQty": 200
     },
     "Rokfor Peyniri": {
-      "price": 555,
+      "price": 304.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Castello",
+      "brand1": "Castello",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30025696.png",
+      "market": "carrefour",
+      "packQty": 100
     },
     "Kaşar Peyniri": {
-      "price": 194.95,
+      "price": 125,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Tarabya",
+      "brand1": "Tarabya",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/a101images/12002665.png",
+      "market": "a101",
+      "packQty": 225
     },
     "Labne Peyniri": {
-      "price": 81.95,
+      "price": 89,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Milkten",
+      "brand1": "Milkten",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/a101images/12002650.png",
+      "market": "a101",
+      "packQty": 300
     },
     "Krema": {
-      "price": 209.4,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "price": 44.5,
+      "unit": "L",
+      "brand": "Pınar",
+      "brand1": "Pınar",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30282949.png",
+      "market": "bim",
+      "packQty": 200
     },
     "Yumurta": {
-      "price": 109.95,
+      "price": 95,
       "unit": "adet",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "",
+      "market": "bim",
+      "packQty": 10
     },
     "Yumurta Sarısı": {
-      "price": 109.95,
-      "unit": "adet",
-      "brand": "",
-      "brand1": "",
+      "price": 59.95,
+      "unit": "kg",
+      "brand": "Keskinoğlu",
+      "brand1": "Keskinoğlu",
       "brand2": "",
-      "img": ""
+      "img": "https://images.migrosone.com/sanalmarket/product/20000021/20000021_1-5b4229-105x105.jpg",
+      "market": "migros",
+      "packQty": 62
     },
     "Un": {
-      "price": 62.95,
+      "price": 61.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Sinangil",
+      "brand1": "Sinangil",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30083640.png",
+      "market": "carrefour"
     },
     "Galeta Unu": {
-      "price": 26.75,
+      "price": 17.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Carrefour",
+      "brand1": "Carrefour",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefour/30323003.jpg",
+      "market": "carrefour",
+      "packQty": 250
     },
     "Toz Şeker": {
-      "price": 54.95,
+      "price": 52.5,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Safi Beyaz",
+      "brand1": "Safi Beyaz",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/bimimages/402177.png",
+      "market": "bim"
     },
     "Mısır Nişastası": {
-      "price": 28.5,
+      "price": 18.45,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Migros",
+      "brand1": "Migros",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/migros/5041800.jpg",
+      "market": "migros",
+      "packQty": 250
     },
     "Hardal": {
       "price": 69.97,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Kühne",
+      "brand1": "Kühne",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/tarim_kredi/128466.jpg",
+      "market": "migros",
+      "packQty": 255
     },
     "Ketçap": {
-      "price": 75.95,
+      "price": 90,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Heinz",
+      "brand1": "Heinz",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30455671.png",
+      "market": "carrefour",
+      "packQty": 570
     },
     "Üzüm Pekmezi": {
-      "price": 199,
+      "price": 75,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Carrefour",
+      "brand1": "Carrefour",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30096388.png",
+      "market": "carrefour",
+      "packQty": 390
     },
     "Üzüm Sirkesi": {
-      "price": 220.97,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "price": 27.5,
+      "unit": "L",
+      "brand": "Fıçı",
+      "brand1": "Fıçı",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/bim/801630.jpg",
+      "market": "bim",
+      "packQty": 750
     },
     "Beyaz Şarap": {
       "price": 220.25,
@@ -1444,37 +1487,113 @@
       "brand2": "",
       "img": ""
     },
-    "Tavuk/Et Suyu": {
-      "price": 19.95,
-      "unit": "kg",
-      "brand": "",
-      "brand1": "",
-      "brand2": "",
-      "img": ""
-    },
     "Balık (Levrek/Çupra)": {
-      "price": 439.9,
+      "price": 399.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Markasız",
+      "brand1": "Markasız",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.marketfiyati.org.tr/carrefour/30171655.jpg",
+      "market": "carrefour",
+      "packQty": 700
     },
     "Patates": {
-      "price": 319.95,
+      "price": 49.95,
       "unit": "kg",
-      "brand": "",
-      "brand1": "",
+      "brand": "Reyondan",
+      "brand1": "Reyondan",
       "brand2": "",
-      "img": ""
+      "img": "https://images.migrosone.com/sanalmarket/product/28290000/28290000_1-2e2447-105x105.jpg",
+      "market": "migros"
     },
-    "Sosis": {
-      "price": 132.5,
-      "unit": "kg",
+    "Kale Biberi": {
+      "price": 375,
+      "unit": "adet",
       "brand": "",
       "brand1": "",
       "brand2": "",
-      "img": ""
+      "img": "https://cdn.myikas.com/images/32db8058-f40e-476e-b1fe-bc0e09981643/8a1cbe62-d3ee-478c-abab-267db956d13c/1080/biber4.jpg",
+      "url": "https://sofyaninarkabahcesi.com/kale-biberi?srsltid=AY6E963n-pjKsfEoGmKx_FWjZ_R1wsgZeZCq1cPe2mWPzMEm4yd3lhch",
+      "pieceGrams": 0,
+      "packQty": 10
+    },
+    "Limon": {
+      "price": 29.5,
+      "unit": "kg",
+      "brand": "Markasız",
+      "brand1": "Markasız",
+      "brand2": "",
+      "img": "https://cdn.marketfiyati.org.tr/a101images/20000800.png",
+      "market": "a101"
+    },
+    "Taze Sıkılmış Limon": {
+      "price": 36.95,
+      "unit": "kg",
+      "brand": "Reyondan",
+      "brand1": "Reyondan",
+      "brand2": "",
+      "img": "https://images.migrosone.com/sanalmarket/product/27268008/27268008_1-51756f-105x105.jpg",
+      "market": "migros"
+    },
+    "Dana Sosis": {
+      "price": 149,
+      "unit": "kg",
+      "brand": "Namet",
+      "brand1": "Namet",
+      "brand2": "",
+      "img": "https://cdn.marketfiyati.org.tr/bim/101640.jpg",
+      "market": "bim",
+      "packQty": 210
+    },
+    "Tavuk Suyu": {
+      "price": 19.95,
+      "unit": "L",
+      "brand": "Kemsan",
+      "brand1": "Kemsan",
+      "brand2": "",
+      "img": "https://cdn.marketfiyati.org.tr/migrosimages/13500059.png",
+      "market": "migros",
+      "packQty": 105
+    },
+    "Et Suyu": {
+      "price": 15,
+      "unit": "kg",
+      "packQty": 120,
+      "brand": "Knorr",
+      "brand1": "Knorr",
+      "brand2": "",
+      "url": "",
+      "img": "https://cdn.marketfiyati.org.tr/tarimkrediimages/111321.png",
+      "market": "bim"
+    },
+    "Kavrulmuş Badem": {
+      "price": 65,
+      "unit": "kg",
+      "brand": "Tadım",
+      "brand1": "Tadım",
+      "brand2": "",
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30054378.png",
+      "market": "carrefour",
+      "packQty": 90
+    },
+    "İç Bakla": {
+      "price": 110,
+      "unit": "kg",
+      "brand": "Reis",
+      "brand1": "Reis",
+      "brand2": "",
+      "img": "https://cdn.marketfiyati.org.tr/carrefourimages/30457095.png",
+      "market": "carrefour",
+      "packQty": 500
+    },
+    "Sızma Zeytinyağı": {
+      "price": 409.95,
+      "unit": "L",
+      "brand": "Kristal",
+      "brand1": "Kristal",
+      "brand2": "",
+      "img": "https://cdn.marketfiyati.org.tr/migros/4130119.jpg",
+      "market": "migros"
     }
   },
   "menu": {
