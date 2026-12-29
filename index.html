@@ -760,7 +760,7 @@
   #tab-prices td, #tab-prices th { padding: 4px 6px; font-size: 0.8rem; vertical-align: middle; }
   #tab-prices tbody input, #tab-prices tbody select { padding: 4px 6px; font-size: 0.8rem; }
   #tab-prices .prod-thumb, #tab-prices .prod-thumb-wrap { width: 34px; height: 34px; }
-  #tab-prices table { min-width: 1100px; }
+  #tab-prices table { min-width: 880px; }
   #tab-prices .table-scroll { overflow-x: auto !important; -webkit-overflow-scrolling: touch; }
   #tab-prices .group-header-row td { position: static; }
   #tab-prices tr.kat0 td { background: hsl(105 55% 95%); } #tab-prices tr.kat0.koyu td { background: hsl(105 50% 88%); } #tab-prices tr.group-header-row.kat0 td { background: hsl(105 45% 76%); color: #2b2521; }
@@ -774,12 +774,15 @@
   #tab-prices tr.kat8 td { background: hsl(330 55% 95%); } #tab-prices tr.kat8.koyu td { background: hsl(330 50% 88%); } #tab-prices tr.group-header-row.kat8 td { background: hsl(330 45% 76%); color: #2b2521; }
   #tab-prices tr.kat9 td { background: hsl(265 55% 95%); } #tab-prices tr.kat9.koyu td { background: hsl(265 50% 88%); } #tab-prices tr.group-header-row.kat9 td { background: hsl(265 45% 76%); color: #2b2521; }
   .grup-sec { display: block; width: 100%; margin-top: 3px; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+  #tab-prices:not(.duzen) .sadece-duzen, #tab-prices:not(.duzen) .grup-sec { display: none; }
+  #tab-prices:not(.duzen) thead th:last-child, #tab-prices:not(.duzen) tbody tr:not(.group-header-row) td:last-child { display: none; }
+  #tab-prices tbody input:disabled, #tab-prices tbody select:disabled { background: transparent; border-color: transparent; color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; appearance: none; -webkit-appearance: none; }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Sofra &amp; Meze <small class="surum">V.Cl-003</small></h1>
+  <h1>Sofra &amp; Meze <small class="surum">V.Cl-004</small></h1>
   <nav>
     <button class="active" data-tab="recipes" id="navHome">Ana Sayfa</button>
     <button data-tab="menu">Davet Menüsü</button>
@@ -922,7 +925,8 @@
             <input type="text" id="priceSearch" class="search-input" style="width:100%;margin:0;" placeholder="Ürün veya marka ara...">
             <button type="button" class="search-clear-btn" id="clearPriceSearch" title="Temizle" onclick="clearSearchInput('priceSearch','clearPriceSearch',renderPrices)">×</button>
           </div>
-          <button class="btn btn-sm" onclick="addNewPriceProduct()">+ Ürün Ekle</button>
+          <button class="btn btn-sm" id="btnFiyatDuzen" onclick="fiyatDuzenle()">Düzenle</button>
+          <button class="btn btn-sm sadece-duzen" onclick="addNewPriceProduct()">+ Ürün Ekle</button>
           <button class="btn btn-olive btn-sm" id="btnUpdateAllProducts" onclick="updateAllProducts()">↻ Tüm Ürünleri Güncelle</button>
           <button class="btn btn-outline btn-sm" id="btnFetchAllLinks" onclick="fetchAllLinkedPrices()">Linklerden Çek</button>
           <button class="btn btn-outline btn-sm" id="btnFilterFailed" style="display:none;border-color:#e6b0aa;color:#922b21;" onclick="toggleOnlyFailedFilter()">Sadece Güncellenmeyenler</button>
@@ -941,7 +945,6 @@
               <th>İç Miktar</th>
               <th title="Ürün kg/L iken tarifte adet/demet kullanılıyorsa 1 adet/demetin yaklaşık gramı">Adet≈(g)</th>
               <th>1. Tercih Marka</th>
-              <th>2. Tercih Marka</th>
               <th>Ürün Linki / Arama</th>
               <th style="width:42px;text-align:center;">Sil</th>
             </tr>
@@ -1005,7 +1008,7 @@
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-003</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-004</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-grid">
@@ -2110,6 +2113,8 @@ window.toggleOnlyFailedFilter = function() {
   renderPrices();
 };
 
+let fiyatDuzen = false;
+window.fiyatDuzenle = function() { fiyatDuzen = !fiyatDuzen; renderPrices(); };
 function renderPrices() {
   syncAllRecipeIngredientsToPrices();
   const q = document.getElementById("priceSearch").value.trim().toLocaleLowerCase("tr-TR");
@@ -2167,7 +2172,6 @@ function renderPrices() {
       <td><input type="number" step="any" min="0" class="scale-input" style="width:68px;" placeholder="500" title="Paket/bağ/dizi içindeki adet veya g/ml" value="${packVal}" onchange="state.prices['${safeKey}'].packQty=parseFloat(this.value)||0;saveState();"></td>
       <td><input type="number" step="1" min="1" class="scale-input" style="width:64px;" title="1 adet/demet için yaklaşık gram (düzeltmek için değiştir)" value="${avgG}" onchange="state.prices['${safeKey}'].pieceGrams=parseFloat(this.value)||0;saveState();"></td>
       <td><input type="text" class="brand-pref-input" placeholder="1. tercih..." value="${safeB1}" onchange="state.prices['${safeKey}'].brand1=this.value.trim();state.prices['${safeKey}'].brand=this.value.trim();saveState();"></td>
-      <td><input type="text" class="brand-pref-input" placeholder="2. tercih..." value="${safeB2}" onchange="state.prices['${safeKey}'].brand2=this.value.trim();saveState();"></td>
       <td>
         <div style="display:flex;gap:4px;align-items:center;min-width:155px;">
           <input type="text" class="brand-pref-input" style="min-width:85px;" placeholder="https://..." value="${safeUrl}" onchange="state.prices['${safeKey}'].url=this.value.trim();saveState();">
@@ -2178,6 +2182,9 @@ function renderPrices() {
       <td style="text-align:center;"><button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;color:#b03a2e;border-color:#e6b0aa;" title="Ürünü sil" onclick="deletePriceItem('${safeKey}')">×</button></td>
     </tr>`;
   }).join("");
+  document.getElementById("tab-prices").classList.toggle("duzen", fiyatDuzen);
+  document.getElementById("btnFiyatDuzen").textContent = fiyatDuzen ? "✓ Bitti" : "Düzenle";
+  document.querySelectorAll("#priceTableBody input, #priceTableBody select").forEach(el => el.disabled = !fiyatDuzen);
 }
 document.getElementById("priceSearch").addEventListener("input", renderPrices);
 
@@ -2242,8 +2249,18 @@ window.shutdownServer = function() {
   }).catch(() => {});
 };
 
+window.aramadanAdDegistir = function() {
+  const eski = activeMarketSearchKey, yeni = document.getElementById("marketUrunAdi").value.trim();
+  if (!eski || !yeni || yeni === eski) return;
+  renamePriceItem(eski, yeni);
+  if (state.prices[eski] || !state.prices[yeni]) return; // vazgeçildi
+  if (state.evde && state.evde[eski]) { state.evde[yeni] = true; delete state.evde[eski]; saveState(); }
+  renderPrices();
+  openMarketSearchModal(yeni);
+};
 window.openMarketSearchModal = function(key) {
   activeMarketSearchKey = key;
+  document.getElementById("marketUrunAdi").value = key;
   const p = state.prices[key] || {};
   const b1 = (p.brand1 || p.brand || "").trim();
   document.getElementById("marketSearchInput").value = (b1 ? b1 + " " : "") + key;
@@ -2616,6 +2633,10 @@ window.whatsappListe = function() {
   <div class="modal-box" style="max-width:780px;">
     <h3>🛒 Marketten Fiyat Ara &amp; Seç</h3>
     <p class="muted" style="margin:0 0 10px;">Aranan kelimeye en alakalı sonuçlar üstte sıralanır. <strong>Seç</strong> dediğinizde fiyat, birim, iç miktar, marka ve ürün fotoğrafı otomatik doldurulur. Küçük fotoğrafların üzerine gelince büyür.</p>
+    <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
+      <input type="text" id="marketUrunAdi" class="search-input" style="margin:0;flex:1;min-width:0;" aria-label="Ürün adı">
+      <button class="btn btn-olive btn-sm" onclick="aramadanAdDegistir()">Adı değiştir</button>
+    </div>
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <input type="text" id="marketSearchInput" class="search-input" style="margin:0;flex:1;" placeholder="Örn: tahin 300 g, zeytinyağı 1 lt..." onkeydown="if(event.key==='Enter') runMarketPriceSearch()">
       <button class="btn btn-sm" onclick="runMarketPriceSearch()">Ara</button>
