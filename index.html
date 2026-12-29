@@ -777,12 +777,18 @@
   #tab-prices:not(.duzen) .sadece-duzen, #tab-prices:not(.duzen) .grup-sec { display: none; }
   #tab-prices:not(.duzen) thead th:last-child, #tab-prices:not(.duzen) tbody tr:not(.group-header-row) td:last-child { display: none; }
   #tab-prices tbody input:disabled, #tab-prices tbody select:disabled { background: transparent; border-color: transparent; color: var(--ink); -webkit-text-fill-color: var(--ink); opacity: 1; appearance: none; -webkit-appearance: none; }
+  #tab-prices thead th { position: relative; }
+  .tutamac { position: absolute; top: 0; right: 0; width: 16px; height: 100%; cursor: col-resize; touch-action: none; border-right: 3px solid #a89d93; }
+  #tab-prices table.sabit { table-layout: fixed; min-width: 0; }
+  #tab-prices table.sabit td, #tab-prices table.sabit th { overflow: hidden; }
+  #tab-prices table.sabit input, #tab-prices table.sabit select, #tab-prices table.sabit td > div { min-width: 0 !important; max-width: 100%; }
+  @media print { .tutamac { display: none; } }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Sofra &amp; Meze <small class="surum">V.Cl-004</small></h1>
+  <h1>Sofra &amp; Meze <small class="surum">V.Cl-005</small></h1>
   <nav>
     <button class="active" data-tab="recipes" id="navHome">Ana Sayfa</button>
     <button data-tab="menu">Davet Menüsü</button>
@@ -866,7 +872,6 @@
         <h2>Alışveriş Listesi</h2>
         <div style="display:flex;gap:8px;flex-wrap:wrap;"><button class="btn btn-olive btn-sm" onclick="whatsappListe()">WhatsApp ile gönder</button><button class="btn btn-outline btn-sm" onclick="window.print()">Yazdır</button><button class="btn btn-olive btn-sm" id="btnExportCsv">CSV İndir</button></div>
       </div>
-      <p class="muted">Yalnızca <strong>Davet Menüsü</strong>'ne eklediğiniz tariflerin toplam malzemeleri <strong>Manav, Kasap, Balıkçı, Şarküteri, Kuruyemiş, Bakliyat &amp; Yağ</strong> gibi kategorilere ayrılarak listelenir.</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -875,7 +880,8 @@
               <th>Malzeme &amp; Marka</th>
               <th>Toplam</th>
               <th>Birim Fiyat / Market</th>
-              <th class="right">Tutar</th>
+              <th class="right">Miktara göre</th>
+              <th class="right">Paket alarak</th>
             </tr>
           </thead>
           <tbody id="shoppingTableBody"></tbody>
@@ -883,6 +889,7 @@
             <tr>
               <th colspan="4" class="right">Toplam Alışveriş Tutarı</th>
               <th class="right" id="shoppingTotal">0,00 ₺</th>
+              <th class="right" id="shoppingTotalPaket">0,00 ₺</th>
             </tr>
           </tfoot>
         </table>
@@ -1008,7 +1015,7 @@
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-004</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-005</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-grid">
@@ -1941,46 +1948,47 @@ function buildShoppingAgg() {
   });
 }
 
+// kullanim: kullanılan miktarın bedeli; alim: tam paket/kavanoz/adet alınırsa ödenecek tutar
+function alisMaliyet(it) {
+  const sonuc = { kullanim: 0, alim: 0, adet: "", not: "" };
+  const p = state.prices[it.name];
+  if (!p || !p.price) return sonuc;
+  const pu = (p.unit || "kg").toLocaleLowerCase("tr-TR").trim(), ic = parseFloat(p.packQty) || 0;
+  const agirlik = ["kg", "l", "lt", "litre"].includes(pu), gram = ["g", "gr", "gram", "ml"].includes(pu);
+  const parca = getAvgPieceGrams(it.name);
+  const g = it.hasGrams ? it.grams + (it.adet || 0) * parca : it.adet * parca;
+  const tane = it.hasGrams ? g / parca : it.adet;
+  const tam = n => Math.ceil(n - 1e-9);
+  let n;
+  if (ic > 0) { // fiyat bir paketin fiyatı
+    n = ic <= 50 ? tane / ic : g / ic;
+    sonuc.alim = tam(n) * p.price; sonuc.adet = tam(n) + " paket" + (ic > 50 ? " (" + ic + " g/ml)" : " (" + ic + " adet)");
+  } else if (gram) {
+    n = g; sonuc.alim = n * p.price;
+  } else if (agirlik) {
+    n = g / 1000;
+    const acik = /Manav|Kasap|Balıkçı/.test(getShopGroup(it.name)); // tartıyla alınanlar
+    sonuc.alim = (acik ? n : tam(n)) * p.price;
+    if (!acik) sonuc.adet = tam(n) + " × 1 " + (pu === "kg" ? "kg" : "L") + " (iç miktar girilmemiş)";
+  } else {
+    n = tane; sonuc.alim = tam(n) * p.price; sonuc.adet = tam(n) + " " + pu;
+  }
+  sonuc.kullanim = n * p.price;
+  return sonuc;
+}
+
 function renderShopping() {
   const items = buildShoppingAgg();
-  let total = 0, lastGroup = "";
+  let total = 0, totalPaket = 0, lastGroup = "";
   const rows = [];
   items.forEach(it => {
-    if (it.group !== lastGroup) { lastGroup = it.group; rows.push(`<tr class="group-header-row"><td colspan="5">${it.group}</td></tr>`); }
+    if (it.group !== lastGroup) { lastGroup = it.group; rows.push(`<tr class="group-header-row"><td colspan="6">${it.group}</td></tr>`); }
     const p = state.prices[it.name];
     const amtText = it.hasGrams ? Math.round(it.grams) + " g" : smartRound(it.adet, "adet", it.name) + " adet";
-    let cost = 0;
-    let convNote = "";
-    if (p && p.price) {
-      const pu = (p.unit || "kg").toLocaleLowerCase("tr-TR").trim(), packQty = parseFloat(p.packQty) || 0;
-      if (it.hasGrams) {
-        if (pu === "kg" || pu === "l" || pu === "lt" || pu === "litre") cost = (it.grams / 1000) * p.price;
-        else if (pu === "g" || pu === "gr" || pu === "gram" || pu === "ml") cost = it.grams * p.price;
-        else if (packQty > 0) cost = (it.grams / packQty) * p.price;
-        else if (pu === "adet" || pu === "demet" || pu === "bağ") {
-          const avgG = getAvgPieceGrams(it.name);
-          cost = (it.grams / avgG) * p.price;
-          convNote = ` <span class="muted">(~${(it.grams / avgG).toFixed(1)} ${pu})</span>`;
-        } else cost = (it.grams / 1000) * p.price;
-      } else {
-        if (packQty > 0 && packQty <= 50) {
-          cost = (it.adet / packQty) * p.price;
-        } else if (pu === "kg" || pu === "l" || pu === "lt" || pu === "litre") {
-          const estG = it.adet * getAvgPieceGrams(it.name);
-          cost = (estG / 1000) * p.price;
-          convNote = ` <span class="muted">(~${Math.round(estG)} g)</span>`;
-        } else if (pu === "g" || pu === "gr" || pu === "gram" || pu === "ml") {
-          const estG = it.adet * getAvgPieceGrams(it.name);
-          cost = estG * p.price;
-          convNote = ` <span class="muted">(~${Math.round(estG)} g)</span>`;
-        } else {
-          cost = it.adet * p.price;
-        }
-      }
-    }
+    const h = alisMaliyet(it), convNote = h.not;
     const evde = !!(state.evde || {})[it.name];
-    if (evde) cost = 0;
-    total += cost;
+    const cost = evde ? 0 : h.kullanim, paket = evde ? 0 : h.alim;
+    total += cost; totalPaket += paket;
     const chk = !!state.checkedShop[it.name];
     const brandNote = (p && (p.brand1 || p.brand)) ? ` <span class="muted">(${p.brand1 || p.brand})</span>` : "";
     const marketNote = (p && p.market) ? ` <span class="market-badge">${p.market}</span>` : "";
@@ -1990,10 +1998,12 @@ function renderShopping() {
       <td>${amtText}${convNote}</td>
       <td>${p && p.price ? fmtTL(p.price) + " / " + p.unit : "Fiyat girilmedi"}${marketNote}</td>
       <td class="right">${fmtTL(cost)}</td>
+      <td class="right"><strong>${fmtTL(paket)}</strong>${h.adet && !evde ? `<div class="muted">${h.adet}</div>` : ""}</td>
     </tr>`);
   });
-  document.getElementById("shoppingTableBody").innerHTML = rows.join("") || '<tr><td colspan="5" class="muted">Davet Menüsü\'nde seçili tarif yok.</td></tr>';
+  document.getElementById("shoppingTableBody").innerHTML = rows.join("") || '<tr><td colspan="6" class="muted">Davet Menüsü\'nde seçili tarif yok.</td></tr>';
   document.getElementById("shoppingTotal").textContent = fmtTL(total);
+  document.getElementById("shoppingTotalPaket").textContent = fmtTL(totalPaket);
 }
 
 document.getElementById("btnExportCsv").addEventListener("click", () => {
@@ -2114,6 +2124,30 @@ window.toggleOnlyFailedFilter = function() {
 };
 
 let fiyatDuzen = false;
+const SUTUN_KEY = "sofra_fiyat_sutun";
+let sutunlar = null;
+try { sutunlar = JSON.parse(localStorage.getItem(SUTUN_KEY) || "null"); } catch (e) {}
+function sutunUygula() {
+  const tablo = document.getElementById("priceTableBody").closest("table");
+  const ths = [...tablo.querySelectorAll("thead th")];
+  ths.forEach((th, i) => {
+    if (th.querySelector(".tutamac")) return;
+    const t = document.createElement("span"); t.className = "tutamac"; t.title = "Sürükle: genişlet/daralt. Çift tıkla: sıfırla";
+    t.ondblclick = () => { sutunlar = null; try { localStorage.removeItem(SUTUN_KEY); } catch (e) {} sutunUygula(); };
+    t.onpointerdown = e => {
+      e.preventDefault();
+      if (!sutunlar) sutunlar = ths.map(x => x.offsetWidth || 50);
+      const x0 = e.clientX, w0 = sutunlar[i];
+      t.setPointerCapture(e.pointerId);
+      t.onpointermove = m => { sutunlar[i] = Math.max(36, w0 + m.clientX - x0); sutunUygula(); };
+      t.onpointerup = t.onpointercancel = () => { t.onpointermove = null; try { localStorage.setItem(SUTUN_KEY, JSON.stringify(sutunlar)); } catch (e) {} };
+    };
+    th.appendChild(t);
+  });
+  tablo.classList.toggle("sabit", !!sutunlar);
+  ths.forEach((th, i) => th.style.width = sutunlar ? sutunlar[i] + "px" : "");
+  tablo.style.width = sutunlar ? ths.reduce((t, th, i) => t + (getComputedStyle(th).display === "none" ? 0 : sutunlar[i]), 0) + "px" : "";
+}
 window.fiyatDuzenle = function() { fiyatDuzen = !fiyatDuzen; renderPrices(); };
 function renderPrices() {
   syncAllRecipeIngredientsToPrices();
@@ -2185,6 +2219,7 @@ function renderPrices() {
   document.getElementById("tab-prices").classList.toggle("duzen", fiyatDuzen);
   document.getElementById("btnFiyatDuzen").textContent = fiyatDuzen ? "✓ Bitti" : "Düzenle";
   document.querySelectorAll("#priceTableBody input, #priceTableBody select").forEach(el => el.disabled = !fiyatDuzen);
+  sutunUygula();
 }
 document.getElementById("priceSearch").addEventListener("input", renderPrices);
 
