@@ -754,12 +754,27 @@
   nav { min-width: 0; max-width: 100%; flex-wrap: wrap; }
   button:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   @media print { header, .toolbar button, .sync-banner { display: none !important; } .table-scroll { overflow: visible !important; } }
+  .surum { font-size: 0.65rem; font-weight: 700; color: #6b625b; }
+  .foto-duzen { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .foto-duzen img { width: 140px; height: 100px; object-fit: cover; border-radius: 8px; cursor: pointer; }
+  #tab-prices td, #tab-prices th { padding: 4px 6px; font-size: 0.8rem; vertical-align: middle; }
+  #tab-prices tbody input, #tab-prices tbody select { padding: 4px 6px; font-size: 0.8rem; }
+  #tab-prices .prod-thumb, #tab-prices .prod-thumb-wrap { width: 34px; height: 34px; }
+  @media screen and (max-width: 700px) {
+    #tab-prices table, #tab-prices tbody, #tab-prices .group-header-row, #tab-prices .group-header-row td { display: block; width: 100%; min-width: 0; }
+    #tab-prices thead { display: none; }
+    #tab-prices tbody tr:not(.group-header-row) { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+    #tab-prices tbody tr:not(.group-header-row) td { display: block; min-width: 0; border: 0; text-align: left !important; }
+    #tab-prices tbody td[data-ad^="Ürün Linki"] { grid-column: 1 / -1; }
+    #tab-prices tbody td::before { content: attr(data-ad); display: block; font-size: 0.68rem; color: #6b625b; }
+    #tab-prices tbody td input, #tab-prices tbody td select { max-width: 100%; min-width: 0 !important; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>Sofra &amp; Meze</h1>
+  <h1>Sofra &amp; Meze <small class="surum">V.Cl-001</small></h1>
   <nav>
     <button class="active" data-tab="recipes" id="navHome">Ana Sayfa</button>
     <button data-tab="menu">Davet Menüsü</button>
@@ -917,7 +932,6 @@
             <tr>
               <th style="width:44px;">Foto</th>
               <th>Ürün</th>
-              <th>Kategori</th>
               <th>1. Tercih Marka</th>
               <th>2. Tercih Marka</th>
               <th>Birim</th>
@@ -987,7 +1001,7 @@
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V2</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm: V.Cl-001</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-grid">
@@ -1120,6 +1134,7 @@ function getShopGroup(name) {
   if (/şarap|rakı|bira|viski|vodka|cin|tekila|likör|alkol/.test(n)) return "🍷 Alkollü İçecek";
   if (/salça|et suyu|tavuk suyu|tavuk\/et|bulyon|konserve/.test(n)) return "🥫 Konserve";
   if (/kalamar|karides|balık|levrek|çupra|somon|uskumru|mezgit|hamsi|ahtapot|midye/.test(n)) return "🐟 Balıkçı & Deniz Ürünleri";
+  if (/sosis|salam(?!ura)|pastırma|sucuk|jambon/.test(n)) return "🧀 Şarküteri & Süt Ürünleri";
   if (/ciğer|incik|kuyruk|kıyma|antrikot|pastırma|sosis|dana|kuzu|biftek|bonfile|pirzola|kavurma|tavuk/.test(n)) return "🥩 Kasap";
   if (/ceviz|fıstık|badem|fındık|kaju|leblebi|çekirdek|kuruyemiş/.test(n)) return "🥜 Kuruyemiş";
   if (/yoğurt|peynir|tereyağ|krema|yumurta|süt|labne|parmesan|rokfor|kaşar|ezine|tulum|lor|kaymak|salam/.test(n)) return "🧀 Şarküteri & Süt Ürünleri";
@@ -1684,15 +1699,13 @@ function renderRecipeDetail() {
       : `<div class="recipe-hero-placeholder" onclick="document.getElementById('photoInput').click()" title="Cihazdan fotoğraf eklemek için tıklayın">
            <div class="ph-emoji">${getCatEmoji(r.category)}</div>
            <div style="font-size:0.85rem;font-weight:700;">Fotoğraf eklemek için tıklayın</div>
-           <div class="muted" style="font-size:0.75rem;">veya sağ üstten İnternetten seçin</div>
+           <div class="muted" style="font-size:0.75rem;">internetten seçmek için Düzenle</div>
          </div>`;
 
     panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
         <button class="back-btn" style="margin:0;" onclick="showTab('recipes')">← Tariflere Dön</button>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
-          <button class="btn btn-outline btn-sm" onclick="document.getElementById('photoInput').click()">📷 Cihazdan</button>
-          <button class="btn btn-outline btn-sm" onclick="openWebPhotoModal()">🌐 İnternetten</button>
           <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
           <button class="btn btn-sm" onclick="editMode=true;renderRecipeDetail();">Düzenle</button>
           <button class="btn btn-olive btn-sm" onclick="toggleInMenu('${r.id}')">${state.menu[r.id] ? "Menüde ✓" : "+ Menüye Ekle"}</button>
@@ -1742,12 +1755,16 @@ function renderRecipeDetail() {
       <div class="toolbar">
         <h2 style="margin:0;">Düzenle: ${r.name}</h2>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="document.getElementById('photoInputEdit').click()">📷 Cihazdan</button>
-          <button class="btn btn-outline btn-sm" onclick="openWebPhotoModal()">🌐 İnternetten</button>
-          <input type="file" id="photoInputEdit" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
           <button class="btn btn-outline btn-sm" onclick="editMode=false;renderRecipeDetail();">İptal</button>
           <button class="btn btn-sm" onclick="saveRecipeEdit()">Kaydet</button>
         </div>
+      </div>
+      <div class="foto-duzen">
+        <img id="fotoOnizleme" src="${r.photo || ""}" alt="Tarif fotoğrafı" title="Değiştirmek için tıklayın" ${r.photo ? "" : "hidden"} onclick="document.getElementById('photoInputEdit').click()">
+        <button class="btn btn-outline btn-sm" onclick="document.getElementById('photoInputEdit').click()">📷 Cihazdan</button>
+        <button class="btn btn-outline btn-sm" onclick="openWebPhotoModal()">🌐 İnternetten</button>
+        <button class="btn btn-outline btn-sm" onclick="fotoKaldir()">Fotoğrafı kaldır</button>
+        <input type="file" id="photoInputEdit" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
       </div>
       <div style="display:grid;grid-template-columns:1fr 160px;gap:8px;margin-bottom:10px;">
         <input id="editName" class="ing-row-input" value="${r.name}" placeholder="Tarif Adı">
@@ -1805,9 +1822,19 @@ window.runWebPhotoSearch = async function() {
     grid.innerHTML = imgs.slice(0, 20).map(url => `<div class="photo-option" onclick="selectWebPhoto('${url}')"><img src="${url}" loading="lazy" alt="${rawQ}"></div>`).join("");
   } catch { status.textContent = "Arama sırasında bağlantı hatası oluştu."; }
 };
+// Düzenlerken formu yeniden çizme: yazılanlar kaybolmasın
+function fotoYenile(r) {
+  const on = document.getElementById("fotoOnizleme");
+  if (editMode && on) { on.src = r.photo || ""; on.hidden = !r.photo; } else renderRecipeDetail();
+}
+window.fotoKaldir = function() {
+  const r = state.recipes.find(x => x.id === activeRecipeId);
+  if (!r || !r.photo || !confirm("Fotoğraf kaldırılsın mı?")) return;
+  r.photo = ""; saveState(); fotoYenile(r);
+};
 window.selectWebPhoto = function(url) {
   const r = state.recipes.find(x => x.id === activeRecipeId);
-  if (!r) return; r.photo = url; saveState(); closeWebPhotoModal(); renderRecipeDetail();
+  if (!r) return; r.photo = url; saveState(); closeWebPhotoModal(); fotoYenile(r);
 };
 window.applyWebPhotoUrl = function() {
   const url = document.getElementById("webPhotoUrlInput").value.trim();
@@ -1826,7 +1853,7 @@ window.handlePhotoUpload = function(e) {
       if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
       canvas.width = w; canvas.height = h;
       canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-      r.photo = canvas.toDataURL("image/jpeg", 0.78); saveState(); renderRecipeDetail();
+      r.photo = canvas.toDataURL("image/jpeg", 0.78); e.target.value = ""; saveState(); fotoYenile(r);
     };
     img.src = ev.target.result;
   };
@@ -2090,7 +2117,10 @@ function renderPrices() {
   });
   document.getElementById("priceCount").textContent = keys.length;
   const unitOptions = ["kg", "g", "L", "ml", "adet", "dizi", "demet", "bağ", "paket", "kavanoz"];
+  let sonGrup = "";
   document.getElementById("priceTableBody").innerHTML = keys.map(k => {
+    const grup = getShopGroup(k), baslik = grup === sonGrup ? "" : `<tr class="group-header-row"><td colspan="20">${grup}</td></tr>`;
+    sonGrup = grup;
     const p = state.prices[k];
     const b1 = p.brand1 || p.brand || "", b2 = p.brand2 || "";
     const safeKey = k.replace(/'/g, "\\'").replace(/"/g, "&quot;");
@@ -2117,11 +2147,10 @@ function renderPrices() {
       rowCls = "row-update-skip";
       statusPill = `<div class="status-pill status-skip">! Elle kontrol</div>`;
     }
-    return `
+    return `${baslik}
     <tr class="${rowCls}">
       <td style="text-align:center;">${thumbHtml}</td>
       <td><input type="text" class="brand-pref-input" style="font-weight:600;min-width:140px;" value="${safeKey}" onchange="renamePriceItem('${safeKey}', this.value)">${usageHtml}${statusPill}</td>
-      <td class="muted">${getShopGroup(k)}</td>
       <td><input type="text" class="brand-pref-input" placeholder="1. tercih..." value="${safeB1}" onchange="state.prices['${safeKey}'].brand1=this.value.trim();state.prices['${safeKey}'].brand=this.value.trim();saveState();"></td>
       <td><input type="text" class="brand-pref-input" placeholder="2. tercih..." value="${safeB2}" onchange="state.prices['${safeKey}'].brand2=this.value.trim();saveState();"></td>
       <td><select class="brand-pref-input" style="min-width:74px;" onchange="state.prices['${safeKey}'].unit=this.value;saveState();">${optsHtml}</select></td>
@@ -2138,6 +2167,8 @@ function renderPrices() {
       <td style="text-align:center;"><button type="button" class="btn btn-outline btn-sm" style="padding:4px 8px;color:#b03a2e;border-color:#e6b0aa;" title="Ürünü sil" onclick="deletePriceItem('${safeKey}')">×</button></td>
     </tr>`;
   }).join("");
+  const tb = document.getElementById("priceTableBody"), bas = [...tb.closest("table").querySelectorAll("thead th")].map(t => t.textContent.trim());
+  tb.querySelectorAll("tr:not(.group-header-row)").forEach(tr => [...tr.children].forEach((td, i) => td.dataset.ad = bas[i] || ""));
 }
 document.getElementById("priceSearch").addEventListener("input", renderPrices);
 
