@@ -1089,7 +1089,7 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekle/Paylaş</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-016 · Yapım 29.12.2026 · Son değişiklik 31.12.2026</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-017 · Yapım 29.12.2026 · Son değişiklik 31.12.2026</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-card" style="margin-bottom:12px;">
@@ -2114,10 +2114,12 @@ window.linkPaylas = () => {
   alan.addEventListener("input", () => { try { localStorage.setItem("sofra_paylas", alan.value.trim()); } catch (e) {} goster(); });
   goster();
 })();
+// Ana Sayfa her zaman tüm tarifleri gösterir
+document.querySelector('[data-tab="recipes"]').addEventListener("click", () => { activeCategory = "Tümü"; renderCatFilters(); renderCatalog(); });
 // Ziyaretçi için görünür Defterim
 if (IZLE) {
   const d = document.createElement("button"); d.type = "button"; d.id = "navDefter"; d.textContent = "📒 Defterim";
-  d.onclick = () => { activeCategory = "Defterim"; showTab("recipes"); renderCatFilters(); renderCatalog(); document.getElementById("tarifEkle").scrollIntoView(); };
+  d.onclick = () => { activeCategory = "Tümü"; showTab("recipes"); renderCatFilters(); renderCatalog(); document.getElementById("tarifEkle").scrollIntoView(); };
   document.querySelector('[data-tab="backup"]').after(d);
   document.querySelector("#tarifEkle h3 span").textContent = "📒 Defterim — kendi tarifinizi ekleyin";
   document.querySelector("#tarifEkle h3").insertAdjacentHTML("afterend", '<p class="muted">Eklediğiniz tarifler yalnızca bu cihazda, bu tarayıcıda saklanır; ana tariflere karışmaz.</p>');
@@ -3459,6 +3461,11 @@ async function checkRemoteVeriJson() {
       banner.textContent = "🔄 Yeni veri.json bulundu, veriler güncelleniyor...";
     }
 
+    if (IZLE && kayitVar) {
+      const uzak = new Set(remoteData.recipes.map(r => r.id));
+      remoteData.recipes = remoteData.recipes.concat(state.recipes.filter(r => !uzak.has(r.id)));
+      remoteData.prices = Object.assign({}, state.prices, remoteData.prices);
+    }
     state = remoteData;
     syncAllRecipeIngredientsToPrices();
     _origSaveState();
