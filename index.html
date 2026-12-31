@@ -888,6 +888,11 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
   body.izle [data-tab="prices"], body.izle [data-tab="backup"] { display: none !important; }
   body.izle.salt #tab-detail .ing-qty-input, body.izle.salt #tab-detail .recipe-hero-photo, body.izle.salt #tab-detail .recipe-hero-placeholder { pointer-events: none; }
   body.izle #tab-detail .ing-name a { pointer-events: none; }
+  #bilgiKarti { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
+  #bilgiKarti label { display: flex; flex-direction: column; font-size: .75rem; font-weight: 700; color: #6b625b; }
+  #bilgiKarti input { min-width: 0; padding: 6px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+  .alerjen, .olagan { color: #a12a1a; font-weight: 700; font-size: .8rem; }
+  #kisiGram { text-align: center; font-weight: 700; font-size: .85rem; }
 </style>
 </head>
 <body>
@@ -1089,7 +1094,7 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekle/Paylaş</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-017 · Yapım 29.12.2026 · Son değişiklik 31.12.2026</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-018 · Yapım 29.12.2026 · Son değişiklik 31.12.2026</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-card" style="margin-bottom:12px;">
@@ -1226,21 +1231,22 @@ const DENSITY = {
   "köri": { sb: 120, yk: 7.5, tk: 2.5 }, "zerdeçal": { sb: 144, yk: 9, tk: 3 }, "karbonat": { sb: 240, yk: 15, tk: 5 }
 };
 
-const SHOP_GROUP_ORDER = [
-  "🥬 Manav",
-  "🥩 Kasap",
-  "🐟 Balıkçı & Deniz Ürünleri",
-  "🧀 Şarküteri & Süt Ürünleri",
-  "🥜 Kuruyemiş",
-  "🥫 Konserve",
-  "🫘 Bakliyat & Un",
-  "🫒 Yağ, Sos & Baharat",
-  "🥤 Alkolsüz İçecek",
-  "🍷 Alkollü İçecek",
-  "🛒 Diğer"
-];
+const SHOP_GROUP_ORDER = ["🥬 Manav","🥩 Kasap","🐟 Balıkçı & Deniz Ürünleri","🥓 Şarküteri","🧀 Süt Ürünleri","🥜 Kuruyemiş","🥫 Konserve","🫘 Bakliyat","🌾 Un & Unlu Mamul","🌿 Baharat","🫒 Yağ & Sos","🥤 Alkolsüz İçecek","🍷 Alkollü İçecek","🛒 Diğer"];
 
 function getShopGroup(name) {
+  const p = typeof state !== "undefined" && state.prices[name], n = (name || "").toLocaleLowerCase("tr-TR");
+  if (!(p && p.grup)) {
+    if (!/salça|suyu|turşu|közlen|karamelize/.test(n)) {
+      if (/^tuz$|deniz tuzu|karabiber|kimyon|kekik|pul biber|toz biber|sumak|zerdeçal|köri|defne|karbonat|vanil|^biberiye|tarçın/.test(n)) return "🌿 Baharat";
+      if (/nohut|barbunya|bakla|mercimek|fasulye|pirinç|bulgur/.test(n)) return "🫘 Bakliyat";
+      if (/^un$|galeta|nişasta|ekme|makarna|irmik/.test(n)) return "🌾 Un & Unlu Mamul";
+      if (/sosis|salam(?!ura)|pastırma|sucuk|jambon/.test(n)) return "🥓 Şarküteri";
+    }
+  }
+  const g = eskiGrup(name);
+  return { "🧀 Şarküteri & Süt Ürünleri": "🧀 Süt Ürünleri", "🫒 Yağ, Sos & Baharat": "🫒 Yağ & Sos", "🫘 Bakliyat & Un": "🫘 Bakliyat" }[g] || g;
+}
+function eskiGrup(name) {
   if (typeof state !== "undefined") (state.gruplar || []).forEach(g => { if (!/^\s*[iİ]çecek/i.test(g) && !SHOP_GROUP_ORDER.includes(g)) SHOP_GROUP_ORDER.push(g); });
   const elle = typeof state !== "undefined" && state.prices[name] && state.prices[name].grup;
   if (elle) return /^\s*[iİ]çecek/i.test(elle) ? "🥤 Alkolsüz İçecek" : elle;
@@ -1283,6 +1289,9 @@ function birimSirali(kullanim) { // en çok kullanılan üstte
 
 function toGrams(name, qty, unit) {
   const u = (unit || "").toLowerCase().trim(), n = (name || "").toLocaleLowerCase("tr-TR").trim();
+  if (u === "dilim") return qty * 20;
+  const bardak = { "ceviz içi": 100, "ceviz": 100, "badem çiğ": 140, "kavrulmuş badem": 140 }[n];
+  if (bardak && u.includes("bardağı")) return qty * bardak;
   if (u === "g" || u === "gr" || u === "gram" || u === "ml") return qty;
   if (u === "kg" || u === "l" || u === "lt" || u === "litre") return qty * 1000;
   let d = DENSITY[n];
@@ -2737,7 +2746,7 @@ window.hatirlatmaEkle = function() {
   state.timeline.forEach(t => {
     const gun = new Date(new Date(state.eventDate).getTime() + t.offsetDays * 86400000).toISOString().slice(0, 10);
     const bas = new Date(gun + "T" + gorevSaati(t) + ":00");
-    if (t.done || bas < new Date()) return;
+    if (t.done || bas < new Date() || !gorevAktif(t)) return;
     olaylar.push("BEGIN:VEVENT", "UID:" + t.id + "@sofra-meze", "DTSTAMP:" + damga, "DTSTART:" + yerel(bas), "DURATION:PT30M",
       "SUMMARY:" + temiz("Davet hazırlığı: " + t.task), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + temiz(t.task), "TRIGGER:PT0S", "END:VALARM", "END:VEVENT");
   });
@@ -2753,11 +2762,11 @@ function renderTimeline() {
   const bugun = new Date(); const kalan = Math.round((base - new Date(bugun.getFullYear(), bugun.getMonth(), bugun.getDate()).getTime()) / 86400000);
   document.getElementById("geriSayim").textContent = !state.eventDate ? "Davet tarihini Davet Menüsü'nden seçin." : kalan > 0 ? "Davete " + kalan + " gün kaldı" : kalan === 0 ? "Davet bugün" : "Davet tarihi geçti";
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  document.getElementById("timelineBody").innerHTML = state.timeline.map((t, i) => [t, i]).sort((x, y) => x[0].offsetDays - y[0].offsetDays).map(([t, i]) => {
+  document.getElementById("timelineBody").innerHTML = state.timeline.map((t, i) => [t, i]).filter(([t]) => gorevAktif(t)).sort((x, y) => x[0].offsetDays - y[0].offsetDays).map(([t, i]) => {
     const ds = new Date(base.getTime() + t.offsetDays * 86400000).toLocaleDateString("tr-TR");
     return `<tr class="${t.done ? "task-done" : ""}">
       <td><input type="checkbox" ${t.done ? "checked" : ""} onchange="state.timeline[${i}].done=this.checked;saveState();renderTimeline();"></td>
-      <td>${ds}</td><td><input type="time" class="saat" value="${gorevSaati(t)}" onchange="state.timeline[${i}].saat=this.value;saveState();"><div class="muted">${esc(t.time || "")}</div></td><td>${esc(t.task)}</td>
+      <td>${ds}</td><td><input type="time" class="saat" value="${gorevSaati(t)}" onchange="state.timeline[${i}].saat=this.value;saveState();"><div class="muted">${esc(t.time || "")}</div></td><td>${esc(t.task)}<div class="muted">${(t.tarif || []).map(id => (state.recipes.find(r => r.id === id) || {}).name || "").filter(Boolean).map(esc).join(", ")}</div></td>
       <td><button class="btn btn-outline btn-sm" onclick="state.timeline.splice(${i},1);saveState();renderTimeline();">×</button></td>
     </tr>`;
   }).join("");
@@ -2766,7 +2775,7 @@ document.getElementById("btnAddTask").addEventListener("click", () => {
   const task = prompt("Yeni hazırlık görevi:"); if (!task) return;
   const off = parseInt(prompt("Davet gününe göre kaç gün önce? (Örn: -1, 0)", "0")) || 0;
   const saat = prompt("Saat (örn: 14:30)", "10:00") || "";
-  state.timeline.push({ id: "t" + Date.now(), offsetDays: off, time: "", saat: /^([01]?\d|2[0-3]):[0-5]\d$/.test(saat.trim()) ? saat.trim().padStart(5, "0") : "10:00", task, done: false });
+  state.timeline.push({ id: "t" + Date.now(), offsetDays: off, tarif: tarifSor(), time: "", saat: /^([01]?\d|2[0-3]):[0-5]\d$/.test(saat.trim()) ? saat.trim().padStart(5, "0") : "10:00", task, done: false });
   saveState(); renderTimeline();
 });
 
@@ -3562,6 +3571,7 @@ function hepsiniCiz() {
     linkleriEkle();
     paketDuzelt();
     gremolataAyir();
+    surum18();
     syncAllRecipeIngredientsToPrices();
     saveState();
     hepsiniCiz();
@@ -3578,7 +3588,7 @@ window.kisiyeOlcekle = function() {
   if (!secili.length) return alert("Önce menüye tarif seçin.");
   state.tarifKisi = Math.max(1, parseInt(document.getElementById("tarifKisi").value) || 6);
   const carpan = Math.max(0.5, Math.ceil(state.guestCount / state.tarifKisi * 2) / 2);
-  secili.forEach(id => state.menu[id] = carpan);
+  secili.forEach(id => { const k = (state.recipes.find(r => r.id === id) || {}).kisi || state.tarifKisi; state.menu[id] = k === 1 ? state.guestCount : Math.max(0.5, Math.ceil(state.guestCount / k * 2) / 2); });
   saveState(); renderMenu();
 };
 window.menuKarti = function() {
@@ -3670,6 +3680,112 @@ window.pdfAktar = async function(tumu) {
   document.body.classList.add("pdf-mod");
   window.addEventListener("afterprint", () => { document.body.classList.remove("pdf-mod"); kutu.remove(); }, { once: true });
   window.print();
+};
+
+// ---- V.Cl-018 ekleri ----
+function gorevAktif(t) { return !t.tarif || !t.tarif.length || t.tarif.some(id => state.menu[id]); }
+function tarifSor() {
+  const a = (prompt("Hangi tarifin görevi? Adından bir parça yazın (genel görevse boş bırakın):") || "").trim().toLocaleLowerCase("tr-TR");
+  return a ? state.recipes.filter(r => r.name.toLocaleLowerCase("tr-TR").includes(a)).map(r => r.id) : [];
+}
+// kişi, hazırlık dk, pişirme dk, fırın (tahmini başlangıç değerleri, tarif sayfasından değiştirilir)
+const BILGI = { cafe_de_paris: [6,10,5,""], humus: [6,20,5,""], atom: [6,15,5,""], kopoglu: [6,30,30,""], karamelize_sogan: [6,10,25,""], pilaki: [6,20,60,""], muhammara: [6,30,25,"220 °C (biber közleme)"], kuru_biber: [6,5,10,""], istanbul_salata: [6,15,0,""], karides: [6,15,8,""], girit_ezmesi: [6,20,0,""], arnavut_cigeri: [6,20,10,""], ossobuco: [4,30,150,""], kumpir: [4,30,90,"200 °C"], hamburger: [1,20,6,""], pesto: [20,20,10,""], cheesecake: [10,45,40,"180 °C (taban)"] };
+// kcal / 100 g (yaklaşık)
+const KCAL = [[/zeytinyağ|ayçiçek|sıvı yağ/,884],[/tereyağ|kuyruk/,750],[/mayonez/,680],[/ceviz|badem|fıstı/,620],[/tahin/,595],[/parmesan|kaşar|cheddar|rokfor|tulum|ezine/,370],[/labne|krema|kaymak/,250],[/süzme|lor|yoğurt/,100],[/yumurta sarı/,320],[/yumurta/,150],[/pastırma|sucuk|sosis|salam/,300],[/antrikot|kıyma|incik/,240],[/ciğer/,135],[/karides|kalamar|balık|levrek/,100],[/şeker|pekmez/,370],[/^un$|galeta|nişasta/,360],[/ekme/,270],[/nohut|barbunya|bakla/,120],[/zeytin/,200],[/patates/,77],[/şarap/,80],[/salça|nar ekşisi|ketçap/,120],[/su$|buz|maden|tuz|karbonat/,0]];
+const ALERJEN = [["Süt",/yoğurt|peynir|tereyağ|krema|labne|parmesan|rokfor|kaşar|ezine|tulum|lor|cheddar|mayonezli|rus salata/],["Gluten",/^un$|galeta|ekme|makarna|soya sosu|bulgur|kısır/],["Yumurta",/yumurta|mayonez/],["Kuruyemiş",/ceviz|fıstı|badem|fındık/],["Deniz ürünü",/karides|kalamar|balık|levrek|midye/],["Susam",/tahin|susam/],["Soya",/soya/],["Hardal",/hardal/]];
+const adlar = r => r.ingredients.map(i => i.name.toLocaleLowerCase("tr-TR"));
+const alerjenler = r => ALERJEN.filter(a => adlar(r).some(n => a[1].test(n))).map(a => a[0]);
+function agirlik(i) { const g = toGrams(i.name, i.qty, i.unit); return g !== null && g !== undefined ? g : i.qty * getAvgPieceGrams(i.name); }
+function besin(r) {
+  let kcal = 0, gram = 0;
+  r.ingredients.forEach(i => {
+    const n = i.name.toLocaleLowerCase("tr-TR"); let g = agirlik(i) || 0;
+    if (/ayçiçek/.test(n) && g >= 100) g *= 0.15; // kızartmada çekilen pay
+    const k = KCAL.find(x => x[0].test(n)); kcal += g * (k ? k[1] : 30) / 100;
+    if (!/^su$|sıcak su|buz|maden|karbonat|defne/.test(n)) gram += g;
+  });
+  return { kcal, gram };
+}
+function bilgiKarti() {
+  const r = state.recipes.find(x => x.id === activeRecipeId); if (!r) return;
+  document.getElementById("bilgiKarti")?.remove();
+  const d = document.createElement("div"); d.id = "bilgiKarti";
+  const alan = (ad, k, tip) => `<label>${ad}<input type="${tip}" value="${String(r[k] ?? "").replace(/"/g, "&quot;")}" ${duzenlenir(r) ? "" : "disabled"} onchange="bilgiYaz('${k}', this)"></label>`;
+  const a = alerjenler(r);
+  d.innerHTML = alan("Kaç porsiyon", "kisi", "number") + alan("Hazırlık (dk)", "hazirlikDk", "number") + alan("Pişirme (dk)", "pisirmeDk", "number") + alan("Fırın", "firin", "text") +
+    `<div><b>≈ ${Math.round(besin(r).kcal / (r.kisi || 6))} kcal</b> / porsiyon</div><div class="alerjen">${a.length ? "⚠️ Alerjen: " + a.join(", ") : "Belirgin alerjen yok"}</div>`;
+  document.getElementById("tab-detail").prepend(d);
+}
+window.bilgiYaz = function(k, el) {
+  const r = state.recipes.find(x => x.id === activeRecipeId);
+  r[k] = k === "firin" ? el.value.replace(/[<>]/g, "") : Math.max(k === "kisi" ? 1 : 0, parseInt(el.value) || 0);
+  saveState(); bilgiKarti();
+};
+const _detay = renderRecipeDetail; renderRecipeDetail = function() { _detay.apply(this, arguments); bilgiKarti(); };
+const _menu = renderMenu; renderMenu = function() {
+  _menu.apply(this, arguments);
+  let gram = 0; state.recipes.forEach(r => { if (state.menu[r.id]) gram += besin(r).gram * state.menu[r.id]; });
+  const kb = gram / (state.guestCount || 1);
+  let d = document.getElementById("kisiGram");
+  if (!d) { d = document.createElement("p"); d.id = "kisiGram"; document.querySelector("#tab-menu .menu-ozet").after(d); }
+  d.textContent = !gram ? "" : "Kişi başı yaklaşık " + Math.round(kb) + " g (çiğ malzeme)" + (kb < 500 ? " · ⚠️ az gelebilir" : kb > 1100 ? " · ⚠️ fazla olabilir" : "");
+};
+const siteAdi = u => { try { const h = new URL(u).hostname.replace(/^www\./, "").split(".")[0]; return h.charAt(0).toLocaleUpperCase("tr-TR") + h.slice(1); } catch (e) { return ""; } };
+function fiyatIzle() {
+  Object.values(state.prices).forEach(p => {
+    if (/^https?:/i.test(p.url || "") && p._urlIz !== p.url) { p.market = p.brand1 = p.brand = siteAdi(p.url); p._urlIz = p.url; }
+    if (p._iz === undefined) { p._iz = p.price; p.tarih = (p.kaynak && p.kaynak.tarih) || "30.12.2026"; }
+    else if (p._iz !== p.price) {
+      p.uyari = p._iz > 0 && (p.price / p._iz > 2 || p.price / p._iz < 0.5) ? "eski fiyat " + fmtTL(p._iz) : "";
+      p._iz = p.price; p.tarih = new Date().toLocaleDateString("tr-TR");
+    }
+  });
+}
+const _fiyat = renderPrices; renderPrices = function() {
+  fiyatIzle(); _fiyat.apply(this, arguments);
+  document.querySelectorAll("#priceTableBody tr:not(.group-header-row)").forEach(tr => {
+    const ad = tr.children[1]?.querySelector("input")?.value, p = state.prices[ad]; if (!p) return;
+    const kg = p.price && /^(kg|l)$/i.test(p.unit || "kg") ? p.price / ((p.packQty > 50 ? p.packQty : 1000) / 1000) : 0;
+    const u = !p.price ? "fiyat yok" : p.uyari || (kg > 3000 ? "kg fiyatı çok yüksek, kontrol edin" : "");
+    tr.children[1].insertAdjacentHTML("beforeend", `<div class="muted">Güncelleme: ${p.tarih || "-"}</div>` + (u ? `<div class="olagan">⚠️ ${u}</div>` : ""));
+  });
+};
+function surum18() {
+  // yeni kategorilere simge
+  (state.gruplar || []).forEach((g, i) => {
+    const e = /^meze/i.test(g) ? "🫙 " : /^pasta/i.test(g) ? "🧁 " : "";
+    if (!e) return;
+    state.gruplar[i] = e + g; Object.values(state.prices).forEach(p => { if (p.grup === g) p.grup = e + g; });
+  });
+  if (state.surum18) return;
+  Object.values(state.prices).forEach(p => { if (/Şarküteri & Süt|Yağ, Sos & Baharat|Bakliyat & Un/.test(p.grup || "")) delete p.grup; });
+  state.recipes.forEach(r => { delete r.grupSira; });
+  const f = (ad, o) => { if (state.prices[ad]) Object.assign(state.prices[ad], o); };
+  f("Kereviz Sap", { unit: "adet", packQty: 10 }); f("Jumbo Karides", { pieceGrams: 28 }); f("Hamburger Ekmeği", { pieceGrams: 54 });
+  state.recipes.forEach(r => { const b = BILGI[r.id]; if (b && !r.kisi) [r.kisi, r.hazirlikDk, r.pisirmeDk, r.firin] = b; });
+  const h = state.recipes.find(r => r.id === "hamburger");
+  if (h) {
+    const son = h.ingredients.findIndex(i => i.name === "Hamburger Ekmeği");
+    if (son > 0 && h.ingredients[0].qty >= 500) {
+      h.ingredients.slice(0, son).forEach(i => i.qty = Math.round(i.qty / 7.4 * 100) / 100); // 1264 g harç / 170 g
+      h.ingredients.forEach(i => { if (/cheddar/i.test(i.name)) Object.assign(i, { qty: 2, unit: "dilim" }); });
+      h.kisi = 1; if (state.menu[h.id]) state.menu[h.id] = state.guestCount;
+    }
+  }
+  const bul = re => state.recipes.filter(r => re.test(r.name.toLocaleLowerCase("tr-TR"))).map(r => r.id);
+  state.timeline = (state.timeline || []).filter(t => !/kurutulmuş domates/i.test(t.task));
+  state.timeline.forEach(t => {
+    const m = t.task.toLocaleLowerCase("tr-TR");
+    t.tarif = [[/kalamar/, /kalamar/], [/fava|bakla/, /fava/], [/barbunya/, /pilaki/], [/nohut/, /humus/], [/kapya/, /muhammara/], [/patlıcan/, /köpoğlu/]].filter(x => x[0].test(m)).flatMap(x => bul(x[1]));
+  });
+  state.surum18 = true;
+}
+const _alis = renderShopping; renderShopping = function() {
+  _alis.apply(this, arguments);
+  const it = buildShoppingAgg().find(x => x.name === "Jumbo Karides");
+  if (it && it.grams) document.querySelectorAll("#tab-shopping tr.alis").forEach(tr => {
+    if (tr.querySelector("b")?.textContent === it.name) tr.children[1].insertAdjacentHTML("beforeend", `<div class="muted">≈ ${Math.round(it.grams / 28)}–${Math.round(it.grams / 25)} iri karides</div>`);
+  });
 };
 
 window.whatsappListe = function() {
