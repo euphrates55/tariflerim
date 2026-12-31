@@ -865,6 +865,29 @@
   #kaynakKart { position: fixed; z-index: 1000; width: 224px; display: flex; flex-direction: column; gap: 4px; padding: 10px; background: #fff; border: 2px solid var(--accent); border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.2); font-size: .82rem; }
   #kaynakKart img { width: 100%; height: 120px; object-fit: contain; }
 header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;background:#fff}
+  :root { --ink: #14100d; --muted: #4b423b; }
+  body { font-family: "Segoe UI Variable Text", "Segoe UI", Roboto, Arial, sans-serif; font-weight: 500; }
+  .muted, .ing-sub, .recipe-card-meta { color: var(--muted); font-weight: 600; }
+  .ing-name { font-size: 0.98rem; }
+  .step-text, .note-box, .adim-kart li { color: var(--ink); font-weight: 600; font-size: 0.98rem; }
+  input, select, textarea, button { font-family: inherit; }
+  input, select, textarea { color: var(--ink); font-weight: 600; }
+  #recipeCatalog.liste .recipe-grid { grid-template-columns: 1fr; gap: 8px; }
+  #recipeCatalog.liste .recipe-card { flex-direction: row; align-items: center; }
+  #recipeCatalog.liste .card-img-wrap { width: 84px; height: 72px; aspect-ratio: auto; flex: none; }
+  #recipeCatalog.liste .card-img-placeholder { font-size: 1.8rem; }
+  #recipeCatalog.liste .card-cat-badge { display: none; }
+  #recipeCatalog.liste .card-price-badge { display: none; }
+  #recipeCatalog.liste .recipe-card-body { padding: 8px 12px; min-width: 0; }
+  #recipeCatalog.liste .liste-fiyat { display: inline; }
+  .liste-fiyat { display: none; }
+  .tut { cursor: grab; touch-action: none; user-select: none; padding: 2px 9px; font-size: 1.1rem; line-height: 1.4; border: 1px solid var(--border); border-radius: 6px; background: #fff; }
+  .suruklenen { opacity: 0.55; outline: 2px dashed var(--accent); }
+  header .marka img { cursor: zoom-in; }
+  .madde { display: flex; gap: 8px; margin-top: 4px; }
+  body.izle [data-tab="prices"], body.izle [data-tab="backup"] { display: none !important; }
+  body.izle.salt #tab-detail .ing-qty-input, body.izle.salt #tab-detail .recipe-hero-photo, body.izle.salt #tab-detail .recipe-hero-placeholder { pointer-events: none; }
+  body.izle #tab-detail .ing-name a { pointer-events: none; }
 </style>
 </head>
 <body>
@@ -878,7 +901,7 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
     <button data-tab="timeline">Zamanlama</button>
     <button data-tab="prices">Fiyatlar</button>
     <button data-tab="converter">Ölçüler</button>
-    <button data-tab="backup">Yedekleme</button>
+    <button data-tab="backup">Yedekle/Paylaş</button>
     <button id="btnShutdownServer" style="display:none;border-color:#e6b0aa;color:#b03a2e;" onclick="shutdownServer()" title="Yerel sunucuyu kapat">⏻ Kapat</button>
   </nav>
 </header>
@@ -890,7 +913,8 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
     <div class="panel">
       <div class="toolbar">
         <h2 style="margin:0;">Tarifler (<span id="recipeCount">0</span>)</h2>
-        <button class="btn btn-sm" id="btnNewRecipe">+ Yeni Tarif</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btnGorunum" onclick="state.tarifGorunum = state.tarifGorunum === 'liste' ? 'kart' : 'liste'; saveState(); renderCatalog();">☰ Liste</button>
+        
       </div>
       <div class="search-wrap" style="margin-bottom:12px;">
         <input type="text" id="recipeSearch" class="search-input" style="margin-bottom:0;" placeholder="Tarif veya malzeme ara...">
@@ -898,6 +922,14 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
       </div>
       <div class="cat-filters" id="catFilters"></div>
       <div id="recipeCatalog"></div>
+      <div class="recipe-section-card" id="tarifEkle" style="margin-top:16px;">
+        <h3><span>➕ Tarif Ekle</span></h3>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-sm" id="btnNewRecipe">+ Yeni Tarif</button>
+          <button class="btn btn-outline btn-sm" type="button" onclick="aktarAc()">📥 Belgeden Tarif Ekle</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="aktarAc(true)">🌐 Web'den Tarif Ekle</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1056,10 +1088,20 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
   <section id="tab-backup" class="tab">
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-        <h2 style="margin:0;">💾 Yedekleme &amp; Veri Yönetimi</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-013 · Yapım 29.12.2026 · Son değişiklik 30.12.2026</span>
+        <h2 style="margin:0;">💾 Yedekle/Paylaş</h2>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-016 · Yapım 29.12.2026 · Son değişiklik 31.12.2026</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
+      <div class="backup-card" style="margin-bottom:12px;">
+        <h3 style="margin:0;border:none;padding:0;">🔗 Görüntüleme Linki (salt okunur)</h3>
+        <p class="muted">Sitenizin adresini yazın. Paylaşılan linki açan kişi tarifleri görür, düzenleyemez; kendi tariflerini yalnızca kendi Defterim'ine ekler.</p>
+        <input type="url" id="paylasAdres" class="ing-row-input" style="width:100%;margin-bottom:6px;" placeholder="https://…">
+        <p class="muted" id="paylasBilgi" style="word-break:break-all;"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm" onclick="linkPaylas()">📤 Linki Paylaş</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="linkKopyala()">Linki Kopyala</button>
+        </div>
+      </div>
       <div class="backup-grid">
         <div class="backup-card">
           <h3 style="margin:0;border:none;padding:0;">⬇️ Yedek İndir (JSON)</h3>
@@ -1227,7 +1269,7 @@ function getCatEmoji(cat) {
 }
 
 // değer (hesapta kullanılan) → ekranda görünen ad
-const BIRIMLER = { "g": "Gram", "kg": "Kilogram", "ml": "Mililitre", "L": "Litre", "adet": "Adet", "diş": "Diş", "demet": "Demet", "bağ": "Bağ", "dal": "Dal", "tutam": "Tutam",
+const BIRIMLER = { "g": "Gram", "kg": "Kilogram", "ml": "Mililitre", "L": "Litre", "adet": "Adet", "diş": "Diş", "demet": "Demet", "bağ": "Bağ", "dal": "Dal", "tutam": "Tutam", "damla": "Damla",
   "yemek kaşığı": "Yemek Kaşığı", "tatlı kaşığı": "Tatlı Kaşığı", "çay kaşığı": "Çay Kaşığı", "su bardağı": "Su Bardağı", "çay bardağı": "Çay Bardağı", "kahve fincanı": "Kahve Fincanı",
   "paket": "Paket", "kavanoz": "Kavanoz", "dizi": "Dizi" };
 const BIRIM_ESLER = { "gr": "g", "gram": "g", "kilogram": "kg", "kilo": "kg", "mililitre": "ml", "l": "L", "lt": "L", "litre": "L", "yk": "yemek kaşığı", "tk": "tatlı kaşığı", "çk": "çay kaşığı", "sb": "su bardağı" };
@@ -1511,6 +1553,14 @@ async function idbLoad() {
 
 function saveState() {
   if (!hazir) return; // veriler yüklenmeden üzerine yazma
+  if (IZLE) { // ziyaretçi: yalnız kendi defteri saklanır, ana veriye yazılmaz
+    const tarifler = state.recipes.filter(r => r.defterim);
+    const urunler = {};
+    tarifler.forEach(r => r.ingredients.forEach(i => { if (state.prices[i.name]) urunler[i.name] = state.prices[i.name]; }));
+    try { localStorage.setItem("sofra_defterim", JSON.stringify({ tarifler, urunler })); }
+    catch (e) { alert("Defterim kaydedilemedi: tarayıcı depolaması dolu."); }
+    return;
+  }
   // 1) Öncelikli olarak geniş kapasiteli IndexedDB'ye kaydet
   idbSave(state);
   // 2) Küçük veriler için localStorage yedeğini sessizce dene (kota aşarsa uyarı verme)
@@ -1588,6 +1638,7 @@ function gramKarsiligi(name, qty, unit) {
   if (u === "adet" || u === "demet" || u === "bağ") return qty * getAvgPieceGrams(name);
   if (u === "diş") return qty * (n.includes("karanfil") ? 0.1 : 5);
   if (u === "tutam") return qty * (/tuz|şeker/.test(n) ? 1 : 0.5);
+  if (u === "damla") return qty * 0.05;
   if (u === "dal") { const k = Object.keys(DAL_GRAM).filter(k => n.includes(k)).sort((a, b) => b.length - a.length)[0]; return qty * (k ? DAL_GRAM[k] : 2); }
   return null;
 }
@@ -1624,13 +1675,17 @@ function getRecipeCost(r, mult = 1) {
   return r.ingredients.reduce((sum, ing) => sum + getIngredientCost(ing, mult), 0);
 }
 
+let listeKonum = 0;
 function showTab(tabName) {
+  if (IZLE && (tabName === "prices" || tabName === "backup")) return;
+  if (tabName === "recipes") taslakSil();
+  if (document.getElementById("tab-recipes")?.classList.contains("active")) listeKonum = window.scrollY;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
   document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
   const el = document.getElementById("tab-" + tabName);
   if (el) el.classList.add("active");
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  if (tabName === "recipes") renderCatalog();
+  if (tabName === "recipes") { renderCatalog(); window.scrollTo({ top: listeKonum, behavior: "instant" }); }
+  else window.scrollTo({ top: 0, behavior: "instant" });
   if (tabName === "menu") renderMenu();
   if (tabName === "shopping") renderShopping();
   if (tabName === "timeline") renderTimeline();
@@ -1639,7 +1694,7 @@ function showTab(tabName) {
 }
 
 document.querySelectorAll("nav button").forEach(btn => {
-  btn.addEventListener("click", () => showTab(btn.dataset.tab));
+  btn.addEventListener("click", () => { showTab(btn.dataset.tab); if (btn.dataset.tab === "recipes") window.scrollTo({ top: (listeKonum = 0), behavior: "instant" }); });
 });
 
 function renderCatFilters() {
@@ -1671,7 +1726,11 @@ function renderCatalog() {
     const ia = CAT_ORDER.indexOf(a), ib = CAT_ORDER.indexOf(b);
     return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
   });
+  window.katalogSira = cats.flatMap(c => grouped[c].map(r => r.id));
   const catalog = document.getElementById("recipeCatalog");
+  const listeMi = state.tarifGorunum === "liste";
+  catalog.classList.toggle("liste", listeMi);
+  document.getElementById("btnGorunum").textContent = listeMi ? "▦ Kart Görünümü" : "☰ Liste Görünümü";
   if (!cats.length) { catalog.innerHTML = '<p class="muted">Eşleşen tarif bulunamadı.</p>'; return; }
   const getCatBgClass = (cat) => {
     const c = (cat || "").toLocaleLowerCase("tr-TR");
@@ -1697,7 +1756,7 @@ function renderCatalog() {
             <div class="recipe-card-body">
               <div class="recipe-card-title">${r.name}</div>
               <div class="recipe-card-meta">
-                <span>${r.ingredients.length} malzeme</span>
+                <span>${r.ingredients.length} malzeme<b class="liste-fiyat"> · ${fmtTL(getRecipeCost(r, 1))}</b></span>
                 ${state.menu[r.id] ? `<span class="menu-pill">Menüde ✓</span>` : `<span>İncele →</span>`}
               </div>
             </div>
@@ -1708,7 +1767,16 @@ function renderCatalog() {
   `).join("");
 }
 
-window.openRecipe = function(id) { activeRecipeId = id; activeScale = 1; editMode = false; renderRecipeDetail(); showTab("detail"); };
+window.taslakSil = () => {
+  if (!window.taslak) return;
+  state.recipes = state.recipes.filter(r => r.id !== window.taslak); window.taslak = null;
+  saveState(); renderCatFilters(); renderCatalog();
+};
+window.duzenIptal = () => {
+  editMode = false;
+  if (window.taslak === activeRecipeId) showTab("recipes"); else renderRecipeDetail();
+};
+window.openRecipe = function(id) { if (window.taslak && window.taslak !== id) taslakSil(); activeRecipeId = id; activeScale = 1; editMode = false; renderRecipeDetail(); showTab("detail"); };
 
 let checkedSteps = {};
 
@@ -1765,25 +1833,27 @@ function tarifLinkle(metin, haricId) {
 }
 // Tarife eklenen belgeler (PDF, görsel, Word...)
 const belgeAdi = t => String(t).replace(/[<>&"']/g, "");
-function belgeKutusu(r) {
+function belgeKutusu(r, duzenle) {
+  if (!duzenle && !(r.belgeler || []).length) return "";
   return `<div class="recipe-section-card" style="margin-top:16px;">
     <h3><span>📎 Belgeler</span></h3>
     ${(r.belgeler || []).map((b, i) => `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;">
       <span style="flex:1 1 180px;word-break:break-word;">${belgeAdi(b.ad)}</span>
       <button type="button" class="btn btn-sm" onclick="belgeAc(${i})">Aç</button>
       <button type="button" class="btn btn-outline btn-sm" onclick="belgeAc(${i}, true)">İndir</button>
-      <button type="button" class="btn btn-outline btn-sm" onclick="belgeSil(${i})">Sil</button></div>`).join("")}
-    <input type="file" id="belgeInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,image/*" style="display:none;" onchange="belgeYukle(event)">
-    <button type="button" class="btn btn-olive btn-sm" onclick="document.getElementById('belgeInput').click()">+ Belge Yükle</button>
+      ${duzenle ? `<button type="button" class="btn btn-outline btn-sm" onclick="belgeSil(${i})">Sil</button>` : ""}</div>`).join("")}
+    ${duzenle ? `<input type="file" id="belgeInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,image/*" style="display:none;" onchange="belgeYukle(event)">
+    <button type="button" class="btn btn-olive btn-sm" onclick="document.getElementById('belgeInput').click()">+ Belge Yükle</button>` : ""}
   </div>`;
 }
+const belgeTazele = r => { const k = document.getElementById("belgeAlani"); if (k) k.innerHTML = belgeKutusu(r, true); };
 const acikTarif = () => state.recipes.find(x => x.id === activeRecipeId);
 window.belgeYukle = e => {
   const r = acikTarif(); if (!r) return;
   [...e.target.files].forEach(file => {
     if (file.size > 10 * 1024 * 1024) return alert(file.name + ": 10 MB'tan büyük dosya eklenemiyor.");
     const okur = new FileReader();
-    okur.onload = () => { (r.belgeler = r.belgeler || []).push({ ad: file.name, veri: okur.result }); saveState(); if (!editMode) renderRecipeDetail(); };
+    okur.onload = () => { (r.belgeler = r.belgeler || []).push({ ad: file.name, veri: okur.result }); saveState(); belgeTazele(r); };
     okur.readAsDataURL(file);
   });
 };
@@ -1801,7 +1871,7 @@ window.belgeAc = (i, indir) => {
 window.belgeSil = i => {
   const r = acikTarif();
   if (!confirm(`"${r.belgeler[i].ad}" silinsin mi?`)) return;
-  r.belgeler.splice(i, 1); saveState(); renderRecipeDetail();
+  r.belgeler.splice(i, 1); saveState(); belgeTazele(r);
 };
 
 const tirnaksiz = t => String(t || "").replace(/[<>"&]/g, "").trim();
@@ -1814,6 +1884,7 @@ window.bolumEkle = (b, ings) => {
       <button type="button" class="btn btn-outline btn-sm" onclick="if(confirm('Bu bölüm ve malzemeleri silinsin mi?'))this.closest('.bolum-blok').remove()">Bölümü Sil</button></div>
     <div class="bolum-satirlar">${(ings || []).map((x, i) => satirHtml(x, i)).join("")}</div>
     <button type="button" class="btn btn-outline btn-sm" onclick="bolumMalzeme(this)">+ Malzeme Ekle</button>
+    <label style="display:block;margin:4px 0;font-weight:700;"><input type="checkbox" class="b-once" ${b && b.once ? "checked" : ""}> Ana tariften önce yapılır (üstte görünsün)</label>
     <textarea class="edit-area b-steps" style="min-height:60px;margin-top:8px;" placeholder="Bu bölümün tarifi (her satır bir adım)">${b && b.steps || ""}</textarea>`;
   document.getElementById("editBolumler").appendChild(d);
 };
@@ -1825,14 +1896,14 @@ window.bolumMalzeme = btn => {
 function bolumOku() {
   const bolumler = [], ingredients = [];
   document.querySelectorAll("#editBolumler .bolum-blok").forEach((d, n) => {
-    const satirlar = [...d.querySelectorAll(".ing-satir")].map(row => ({ name: row.querySelector(".e-name").value.trim(), qty: parseFloat(row.querySelector(".e-qty").value) || 0, unit: row.querySelector(".e-unit").value || "g" })).filter(x => x.name);
+    const satirlar = [...d.querySelectorAll(".ing-satir")].map(row => ({ name: row.querySelector(".e-name").value.trim(), qty: parseFloat(row.querySelector(".e-qty").value) || 0, unit: row.querySelector(".e-unit").value || "g", hazirlik: row.querySelector(".e-not").value.trim() })).filter(x => x.name);
     const steps = d.querySelector(".b-steps").value;
     let ad = tirnaksiz(d.querySelector(".b-ad").value);
     if (!ad && !satirlar.length && !steps.trim()) return;
     ad = ad || "Sos";
     const temel = ad;
     for (let k = 2; bolumler.some(b => b.ad === ad); k++) ad = temel + " " + k;
-    bolumler.push({ ad, steps });
+    bolumler.push({ ad, steps, once: d.querySelector(".b-once").checked });
     satirlar.forEach(x => ingredients.push({ ...x, bolum: ad }));
   });
   return { bolumler, ingredients };
@@ -1852,6 +1923,221 @@ function gremolataAyir() {
   state.bolumSurum = 1;
 }
 
+// ---- Hazır belgeden / metinden tarif ----
+const trKucuk = t => String(t || "").toLocaleLowerCase("tr-TR").replace(/\s+/g, " ").trim();
+const trBas = t => t.replace(/(^|\s)(\S)/g, (m, a, c) => a + c.toLocaleUpperCase("tr-TR"));
+const AKTAR_BIRIM = [["yemek kaşığı", "yemek kaşığı"], ["tatlı kaşığı", "tatlı kaşığı"], ["çay kaşığı", "çay kaşığı"], ["su bardağı", "su bardağı"], ["çay bardağı", "çay bardağı"], ["kahve fincanı", "kahve fincanı"],
+  ["kilogram", "kg"], ["kilo", "kg"], ["kg", "kg"], ["mililitre", "ml"], ["ml", "ml"], ["litre", "L"], ["lt", "L"], ["gram", "g"], ["gr", "g"], ["g", "g"], ["yk", "yemek kaşığı"], ["tk", "tatlı kaşığı"], ["çk", "çay kaşığı"],
+  ["adet", "adet"], ["tane", "adet"], ["diş", "diş"], ["demet", "demet"], ["bağ", "bağ"], ["dal", "dal"], ["tutam", "tutam"], ["damla", "damla"], ["paket", "paket"], ["kavanoz", "kavanoz"]];
+function urunBul(ad) {
+  // yalnız ürünü değiştirmeyen sıfatlar atılır ("kuru domates" domatese çevrilmez)
+  let n = trKucuk(ad).replace(/(^| )(taze sıkılmış|iri|küçük|büyük|orta boy|ince doğranmış|doğranmış|rendelenmiş)(?= )/g, "").trim();
+  const bul = x => Object.keys(state.prices).find(k => trKucuk(k) === x);
+  return bul(trKucuk(ad)) || bul(n) || bul({ "kuru soğan": "soğan", "zeytinyağı": "sızma zeytinyağı" }[n]) || null;
+}
+function malzemeCoz(satir) {
+  const notlar = [...String(satir).matchAll(/\((.*?)\)/g)].map(x => x[1].trim());
+  let t = trKucuk(satir).replace(/\(.*?\)/g, " ").replace(/½/g, " 0.5").replace(/¼/g, " 0.25").replace(/¾/g, " 0.75")
+    .replace(/(\d),(\d)/g, "$1.$2").replace(/(\d+)\s*\/\s*(\d+)/g, (m, a, b) => +a / +b).replace(/^(yarım)\b/, "0.5").replace(/^çeyrek\b/, "0.25").replace(/^bir(?= )/, "1").trim();
+  let qty = null, unit = null;
+  const m = t.match(/^(\d+(?:\.\d+)?)(?:\s*-\s*\d+(?:\.\d+)?)?\s*/);
+  if (m) { qty = +m[1]; t = t.slice(m[0].length); const y = t.match(/^(0\.\d+)\s*/); if (y) { qty += +y[1]; t = t.slice(y[0].length); } }
+  for (const [yazi, kod] of AKTAR_BIRIM) {
+    if (t === yazi || t.startsWith(yazi + " ") || t.startsWith(yazi + ". ")) { unit = kod; t = t.slice(yazi.length).replace(/^\.?\s*/, ""); break; }
+  }
+  const [bas, ...ek] = t.split(/[,:;]/);
+  notlar.push(...ek.map(x => x.trim()));
+  t = (" " + bas.trim() + " ").replace(/ (kuşbaşı|sıkılmış|rendelenmiş|doğranmış|ince doğranmış|kıyılmış|dilimlenmiş|küp küp|halka halka|haşlanmış|ezilmiş|soyulmuş)(?= )/g, (m, k) => { notlar.push(k); return ""; }).trim();
+  if (!t) return null;
+  return { name: t, qty: qty === null ? 1 : qty, unit: unit || (qty === null ? "tutam" : "adet"), hazirlik: notlar.filter(Boolean).join(", ") };
+}
+function tarifCoz(metin) {
+  const s = { ad: "", malzeme: [], steps: [], garnish: [], note: [], bolum: "" };
+  let yer = "";
+  String(metin).split(/\r?\n/).forEach(ham => {
+    let t = ham.replace(/^\s*[•·▪●*\-–]+\s*/, "").trim();
+    if (!t) return;
+    const bas = trKucuk(t).match(/^(malzemeler|yapılışı|yapılış|hazırlanışı|hazırlanış|tarif|süsleme|servis önerisi|püf noktası|püf noktaları|püf|not)\s*(:|$)/);
+    if (bas) {
+      yer = /malzeme/.test(bas[1]) ? "malzeme" : /süsleme|servis/.test(bas[1]) ? "garnish" : /püf|not/.test(bas[1]) ? "note" : "steps";
+      t = t.slice(t.indexOf(":") >= 0 ? t.indexOf(":") + 1 : t.length).trim();
+      if (!t) return;
+    }
+    if (!yer) {
+      if (!s.ad) { s.ad = t; return; }
+      yer = "serbest";
+    }
+    if (yer === "serbest") (/^(\d|½|¼|yarım|bir )/i.test(t) && t.length < 60 && !/^\d+\s*[.)]\s/.test(t) ? s.malzeme : s.steps).push(t);
+    else if (yer === "steps") s.steps.push(t.replace(/^\d+\s*[.)]\s*/, ""));
+    else s[yer].push(t);
+  });
+  // miktarsız "tuz, karabiber" gibi satırları ayır
+  s.malzeme = s.malzeme.flatMap(x => /^\D+,/.test(x) ? x.split(",") : [x]).map(malzemeCoz).filter(Boolean);
+  return s;
+}
+async function docxMetin(buf) {
+  const v = new DataView(buf), u = new Uint8Array(buf), coz = new TextDecoder();
+  let e = u.length - 22;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--;
+  let p = v.getUint32(e + 16, true);
+  for (let i = 0; i < v.getUint16(e + 10, true); i++) {
+    const yontem = v.getUint16(p + 10, true), boy = v.getUint32(p + 20, true), adBoy = v.getUint16(p + 28, true), yerel = v.getUint32(p + 42, true);
+    if (coz.decode(u.subarray(p + 46, p + 46 + adBoy)) === "word/document.xml") {
+      const bas = yerel + 30 + v.getUint16(yerel + 26, true) + v.getUint16(yerel + 28, true);
+      let veri = u.subarray(bas, bas + boy);
+      if (yontem === 8) veri = new Uint8Array(await new Response(new Blob([veri]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+      const xml = coz.decode(veri).replace(/<\/w:p>|<w:br[^>]*\/>/g, "\n").replace(/<w:tab\/>/g, " ").replace(/<[^>]+>/g, "");
+      return xml.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+    }
+    p += 46 + adBoy + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+  }
+  throw new Error("Word dosyası okunamadı");
+}
+async function pdfMetin(buf) {
+  const kok = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/";
+  const lib = await import(kok + "pdf.min.mjs");
+  lib.GlobalWorkerOptions.workerSrc = kok + "pdf.worker.min.mjs";
+  const belge = await lib.getDocument({ data: buf }).promise;
+  let metin = "";
+  for (let n = 1; n <= belge.numPages; n++) {
+    let y = null;
+    (await (await belge.getPage(n)).getTextContent()).items.forEach(o => {
+      if (y !== null && Math.abs(o.transform[5] - y) > 3) metin += "\n";
+      y = o.transform[5]; metin += o.str;
+    });
+    metin += "\n";
+  }
+  return metin;
+}
+let aktarDosya = null;
+function webTarifMetni(html) {
+  const belge = new DOMParser().parseFromString(html, "text/html");
+  const duz = t => new DOMParser().parseFromString(String(t || ""), "text/html").body.textContent.replace(/\s+/g, " ").trim();
+  let tarif = null;
+  const ara = o => {
+    if (!o || typeof o !== "object" || tarif) return;
+    if ([].concat(o["@type"] || []).includes("Recipe")) { tarif = o; return; }
+    Object.values(o).forEach(ara);
+  };
+  belge.querySelectorAll('script[type="application/ld+json"]').forEach(x => { try { ara(JSON.parse(x.textContent)); } catch (e) {} });
+  if (!tarif || !(tarif.recipeIngredient || []).length) return "";
+  const adimlar = x => !x ? [] : Array.isArray(x) ? x.flatMap(adimlar) : typeof x === "string" ? x.split(/\n|<br\s*\/?>|<\/p>|<\/li>/) : x.itemListElement ? adimlar(x.itemListElement) : [x.text || x.name];
+  return [duz(tarif.name), "Malzemeler", ...[].concat(tarif.recipeIngredient).map(duz), "Yapılışı", ...adimlar(tarif.recipeInstructions).map(duz)].filter(Boolean).join("\n");
+}
+window.webGetir = async () => {
+  const url = document.getElementById("aktarUrl").value.trim(), durum = document.getElementById("aktarDurum");
+  if (!/^https?:\/\//i.test(url)) { durum.textContent = "Adres https:// ile başlamalı."; return; }
+  durum.textContent = "Sayfa okunuyor…";
+  for (const makeUrl of [u => u, u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u)]) {
+    try {
+      const yanit = await fetch(makeUrl(url), { signal: AbortSignal.timeout(20000) });
+      const metin = yanit.ok ? webTarifMetni(await yanit.text()) : "";
+      if (metin) { document.getElementById("aktarMetin").value = metin; aktarDosya = null; durum.textContent = "Metni kontrol edip Tarifi Oluştur'a basın."; return; }
+    } catch (e) {}
+  }
+  durum.textContent = "Bu sayfadan tarif okunamadı. Tarifi sayfadan kopyalayıp aşağıya yapıştırın.";
+};
+window.aktarAc = web => {
+  aktarDosya = null;
+  const d = document.createElement("div");
+  d.id = "aktarKutu";
+  d.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;";
+  d.innerHTML = `<div style="background:#fff;border-radius:14px;padding:16px;width:min(640px,100%);max-height:92vh;overflow:auto;">
+    <h3>${web ? "🌐 Web'den Tarif Ekle" : "📥 Belgeden Tarif Ekle"}</h3>
+    ${web ? `<div style="display:flex;gap:6px;margin-bottom:8px;"><input type="url" id="aktarUrl" class="ing-row-input" style="flex:1;" placeholder="https://… tarif sayfasının adresi"><button type="button" class="btn btn-sm" onclick="webGetir()">Getir</button></div>` : ""}
+    <p class="muted">Word (.docx), PDF veya .txt dosyası seçin ya da tarifi aşağıya yapıştırın. İlk satır tarifin adı; "Malzemeler" ve "Yapılışı" başlıkları olursa en iyi sonuç alınır.</p>
+    <input type="file" accept=".docx,.pdf,.txt" onchange="aktarDosyaSec(this)">
+    <p id="aktarDurum" class="muted"></p>
+    <textarea id="aktarMetin" class="edit-area" style="min-height:220px;" placeholder="Humus&#10;Malzemeler&#10;250 gr nohut&#10;3 yemek kaşığı tahin&#10;Yapılışı&#10;Nohutu haşla."></textarea>
+    <button type="button" class="btn btn-sm" onclick="aktarOlustur()">Tarifi Oluştur</button>
+    <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('aktarKutu').remove()">Vazgeç</button></div>`;
+  document.body.appendChild(d);
+};
+window.aktarDosyaSec = async inp => {
+  const file = inp.files[0], durum = document.getElementById("aktarDurum");
+  if (!file) return;
+  durum.textContent = "Okunuyor…";
+  try {
+    const metin = /\.docx$/i.test(file.name) ? await docxMetin(await file.arrayBuffer()) : /\.pdf$/i.test(file.name) ? await pdfMetin(await file.arrayBuffer()) : await file.text();
+    document.getElementById("aktarMetin").value = metin.trim();
+    aktarDosya = file;
+    durum.textContent = metin.trim() ? "Metni kontrol edip Tarifi Oluştur'a basın." : "Belgede yazı bulunamadı (taranmış/fotoğraf olabilir).";
+  } catch (e) {
+    durum.textContent = /\.pdf$/i.test(file.name) ? "PDF okunamadı (internet gerekir). Metni kopyalayıp aşağıya yapıştırın." : "Dosya okunamadı. Metni yapıştırın.";
+  }
+};
+window.aktarOlustur = () => {
+  const c = tarifCoz(document.getElementById("aktarMetin").value);
+  if (!c.ad || !c.malzeme.length) return alert('Tarif adı ve malzemeler bulunamadı. İlk satıra adını yazın, malzemelerin üstüne "Malzemeler" ekleyin.');
+  const yeni = [];
+  const ingredients = c.malzeme.map(m => {
+    let ad = urunBul(m.name);
+    if (!ad) { ad = trBas(m.name.replace(/[<>"'&]/g, "")); state.prices[ad] = { price: 0, unit: "kg" }; yeni.push(ad); }
+    return { name: ad, qty: m.qty, unit: m.unit, hazirlik: m.hazirlik };
+  });
+  const sade = l => l.join("\n").replace(/[<>]/g, "");
+  const r = { id: "r_" + Date.now(), name: c.ad.replace(/[<>"]/g, ""), category: "Meze", ingredients, steps: sade(c.steps), garnish: sade(c.garnish), note: sade(c.note) };
+  if (IZLE) Object.assign(r, { category: "Defterim", defterim: true });
+  state.recipes.unshift(r); window.taslak = r.id; saveState();
+  if (aktarDosya && aktarDosya.size <= 10 * 1024 * 1024) {
+    const okur = new FileReader(), ad = aktarDosya.name;
+    okur.onload = () => { r.belgeler = [{ ad, veri: okur.result }]; saveState(); };
+    okur.readAsDataURL(aktarDosya);
+  }
+  document.getElementById("aktarKutu").remove();
+  activeRecipeId = r.id; activeScale = 1; editMode = true; renderRecipeDetail(); showTab("detail");
+  alert(`${ingredients.length} malzeme alındı. Kontrol edip Kaydet'e basın.` + (yeni.length ? "\n\nFiyat listesinde olmayan yeni ürünler (fiyatlarını girin): " + yeni.join(", ") : ""));
+};
+
+const IZLE = /[?&#]izle\b/.test(location.search + location.hash);
+function duzenlenir(r) { return !IZLE || !!(r && r.defterim); }
+if (IZLE) document.body.classList.add("izle");
+window.paylasLinki = () => {
+  const adres = document.getElementById("paylasAdres").value.trim().split(/[?#]/)[0];
+  return /^https?:\/\/\S+$/i.test(adres) ? adres + "?izle" : "";
+};
+window.linkKopyala = () => {
+  const l = paylasLinki();
+  if (!l) return alert("Önce sitenizin adresini yazın (https:// ile).");
+  navigator.clipboard.writeText(l).then(() => alert("Link kopyalandı"), () => prompt("Linki kopyalayın:", l));
+};
+window.linkPaylas = () => {
+  const l = paylasLinki();
+  if (!l) return alert("Önce sitenizin adresini yazın (https:// ile).");
+  if (navigator.share) navigator.share({ title: "Fırat'ın Tarifleri", url: l }).catch(() => {});
+  else window.open("https://wa.me/?text=" + encodeURIComponent("Fırat'ın Tarifleri: " + l), "_blank");
+};
+(() => {
+  const alan = document.getElementById("paylasAdres"), goster = () => { document.getElementById("paylasBilgi").textContent = paylasLinki(); };
+  let kayitli = ""; try { kayitli = localStorage.getItem("sofra_paylas") || ""; } catch (e) {}
+  alan.value = kayitli || (/^https?:$/.test(location.protocol) && location.hostname !== "127.0.0.1" ? location.origin + location.pathname : "https://euphrates55.github.io/tariflerim/");
+  alan.addEventListener("input", () => { try { localStorage.setItem("sofra_paylas", alan.value.trim()); } catch (e) {} goster(); });
+  goster();
+})();
+// Ziyaretçi için görünür Defterim
+if (IZLE) {
+  const d = document.createElement("button"); d.type = "button"; d.id = "navDefter"; d.textContent = "📒 Defterim";
+  d.onclick = () => { activeCategory = "Defterim"; showTab("recipes"); renderCatFilters(); renderCatalog(); document.getElementById("tarifEkle").scrollIntoView(); };
+  document.querySelector('[data-tab="backup"]').after(d);
+  document.querySelector("#tarifEkle h3 span").textContent = "📒 Defterim — kendi tarifinizi ekleyin";
+  document.querySelector("#tarifEkle h3").insertAdjacentHTML("afterend", '<p class="muted">Eklediğiniz tarifler yalnızca bu cihazda, bu tarayıcıda saklanır; ana tariflere karışmaz.</p>');
+}
+const maddeler = (metin, isaret, id) => String(metin || "").split("\n").map(x => x.replace(/^\s*[•·▪*\-–]+\s*/, "").trim()).filter(Boolean)
+  .map(x => `<div class="madde"><span aria-hidden="true">${isaret}</span><span>${tarifLinkle(x, id)}</span></div>`).join("");
+window.komsuTarif = yon => {
+  renderCatalog();
+  let l = (window.katalogSira || []);
+  if (!l.includes(activeRecipeId)) l = state.recipes.map(r => r.id);
+  openRecipe(l[(l.indexOf(activeRecipeId) + yon + l.length) % l.length]);
+};
+// Logoya tıklayınca büyük göster
+document.querySelector("header .marka img").addEventListener("click", e => {
+  const d = document.createElement("div");
+  d.style.cssText = "position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:10000;display:flex;align-items:center;justify-content:center;cursor:zoom-out;";
+  const img = document.createElement("img"); img.src = e.target.src; img.alt = "Logo"; img.style.cssText = "width:min(92vw,92vh);border-radius:16px;";
+  d.appendChild(img); d.onclick = () => d.remove(); document.body.appendChild(d);
+});
+
 function renderRecipeDetail() {
   const panel = document.getElementById("recipeDetailPanel");
   const r = state.recipes.find(x => x.id === activeRecipeId);
@@ -1860,6 +2146,8 @@ function renderRecipeDetail() {
   const scaleVal = Math.round(activeScale * 100) / 100;
   const scaleLabel = Math.abs(activeScale - 1) < 0.01 ? "1x (Orijinal)" : scaleVal + "x";
 
+  if (!duzenlenir(r)) editMode = false;
+  document.body.classList.toggle("salt", !duzenlenir(r));
   if (!editMode) {
     const listeYap = bolum => {
     const kategorili = state.malzemeGorunum !== "normal";
@@ -1880,11 +2168,12 @@ function renderRecipeDetail() {
       }
       const fp = state.prices[ing.name];
       if (cost > 0) subParts.push(fmtTL(cost));
-      if (!state.hesapDetay) subParts.splice(0, subParts.length - (cost > 0 ? 1 : 0)); // yalnız tutar
+      else if (ozelBirim(ing.unit)) subParts.push("maliyete dahil değil");
+      if (!state.hesapDetay) subParts.splice(0, subParts.length - (cost > 0 || ozelBirim(ing.unit) ? 1 : 0)); // yalnız tutar
       else if (cost > 0 && fp && !limonSuyuMu(ing.name)) subParts.push(kiloYazi(ing.name, fp));
       return baslik + `<li class="ing-scale-item ${isMain ? "is-main" : ""}">
         <div class="ing-left">
-          <div class="ing-name"><a href="#" class="urun-link" onclick="event.preventDefault();urunAc(this.textContent)">${ing.name}</a></div>
+          <div class="ing-name"><a href="#" class="urun-link" onclick="event.preventDefault();urunAc(this.textContent)">${ing.name}</a>${ing.hazirlik ? ` <span style="color:var(--accent);">(${tirnaksiz(ing.hazirlik)})</span>` : ""}</div>
           ${subParts.length ? `<div class="ing-sub">${subParts.join(" · ")}</div>` : ""}
         </div>
         <div class="ing-right">
@@ -1896,6 +2185,15 @@ function renderRecipeDetail() {
     return ingHtml;
     };
     const ingHtml = listeYap("");
+    const bolumGoster = b => {
+        const adimlar = parseStepsToList(b.steps);
+        const tutar = r.ingredients.filter(i => i.bolum === b.ad).reduce((t, i) => t + getIngredientCost(i, activeScale), 0);
+        return `<h3 style="margin:22px 0 8px;">${b.once ? "⏱️ Önce:" : "🥣"} ${b.ad} <span class="muted" style="font-size:0.85rem;">${fmtTL(tutar)}</span></h3>
+        <div class="recipe-layout">
+          <div class="recipe-section-card malzeme-kart"><h3><span>Malzemeler</span></h3>${listeYap(b.ad)}</div>
+          ${adimlar.length ? `<div class="recipe-section-card adim-kart"><h3><span>Tarif</span></h3><ol style="line-height:1.7;">${adimlar.map(x => `<li>${tarifLinkle(x, r.id)}</li>`).join("")}</ol></div>` : ""}
+        </div>`;
+      };
 
     const stepsArr = parseStepsToList(r.steps);
     const stepsHtml = stepsArr.length
@@ -1919,15 +2217,16 @@ function renderRecipeDetail() {
 
     panel.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-        <button class="back-btn" style="margin:0;" onclick="showTab('recipes')">← Tariflere Dön</button>
+        <span style="display:flex;gap:6px;flex-wrap:wrap;"><button class="back-btn" style="margin:0;" onclick="showTab('recipes')">← Tariflere Dön</button>
+        <button type="button" class="back-btn" style="margin:0;" title="Önceki tarif" onclick="komsuTarif(-1)">‹ Önceki</button>
+        <button type="button" class="back-btn" style="margin:0;" title="Sonraki tarif" onclick="komsuTarif(1)">Sonraki ›</button></span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <input type="file" id="photoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
-          <button class="btn btn-sm" onclick="editMode=true;renderRecipeDetail();">Düzenle</button><button class="btn btn-outline btn-sm" onclick="document.getElementById('belgeInput').click()">📎 Belge Ekle${(r.belgeler || []).length ? " (" + r.belgeler.length + ")" : ""}</button>
+          ${duzenlenir(r) ? `<button class="btn btn-sm" onclick="editMode=true;renderRecipeDetail();">Düzenle</button>` : ""}
           <button class="btn btn-olive btn-sm" onclick="toggleInMenu('${r.id}')">${state.menu[r.id] ? "Menüde ✓" : "+ Menüye Ekle"}</button>
         </div>
       </div>
 
-      ${(r.belgeler || []).length ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">${r.belgeler.map((b, i) => `<button type="button" class="btn btn-outline btn-sm" onclick="belgeAc(${i})">📄 ${belgeAdi(b.ad)} — Aç</button>`).join("")}</div>` : ""}
       <div class="recipe-hero has-photo">
         ${heroMediaHtml}
         <div class="recipe-hero-info">
@@ -1953,6 +2252,8 @@ function renderRecipeDetail() {
         </div>
       </div>
 
+      ${(r.uyari || "").trim() ? `<div class="note-box" style="margin:0 0 14px;border-left-color:#c62828;background:#ffdede;"><strong>Uyarı / Not</strong>${maddeler(r.uyari, "⚠️", r.id)}</div>` : ""}
+      ${(r.bolumler || []).some(b => b.once) ? (r.bolumler || []).filter(b => b.once).map(bolumGoster).join("") + `<h3 style="margin:22px 0 8px;">🍽️ Sonra: ${r.name}</h3>` : ""}
       <div class="recipe-layout">
         <div class="recipe-section-card malzeme-kart">
           <h3><span>Malzemeler</span><span class="muted" style="font-weight:600;font-size:0.78rem;">${scaleLabel}</span></h3>
@@ -1963,19 +2264,11 @@ function renderRecipeDetail() {
         </div>
         ${stepsArr.length || susler.length || puf ? `<div class="recipe-section-card adim-kart">
           ${stepsArr.length ? `<h3><span>Tarif</span><span class="muted" style="font-weight:600;font-size:0.78rem;">Üzerine tıkla &amp; işaretle</span></h3>${stepsHtml}` : ""}
-          ${susler.length ? `<div class="note-box" style="margin-top:16px;border-left-color:var(--accent);background:#fbefe8;"><strong>🌿 Süsleme:</strong>${susler.map(x => `<div>${tarifLinkle(x, r.id)}</div>`).join("")}</div>` : ""}
-          ${puf ? `<div class="note-box" style="margin-top:16px;white-space:pre-line;"><strong>💡 Püf Noktası:</strong> ${tarifLinkle(puf, r.id)}</div>` : ""}
+          ${susler.length ? `<div class="note-box" style="margin-top:16px;border-left-color:var(--accent);background:#fbefe8;"><strong>🌿 Süsleme</strong>${maddeler(susler.join("\n"), "🔸", r.id)}</div>` : ""}
+          ${puf ? `<div class="note-box" style="margin-top:16px;"><strong>💡 Püf Noktası</strong>${maddeler(puf, "✔️", r.id)}</div>` : ""}
         </div>` : ""}
       </div>
-      ${(r.bolumler || []).map(b => {
-        const adimlar = parseStepsToList(b.steps);
-        const tutar = r.ingredients.filter(i => i.bolum === b.ad).reduce((t, i) => t + getIngredientCost(i, activeScale), 0);
-        return `<h3 style="margin:22px 0 8px;">🥣 ${b.ad} <span class="muted" style="font-size:0.85rem;">${fmtTL(tutar)}</span></h3>
-        <div class="recipe-layout">
-          <div class="recipe-section-card malzeme-kart"><h3><span>Malzemeler</span></h3>${listeYap(b.ad)}</div>
-          ${adimlar.length ? `<div class="recipe-section-card adim-kart"><h3><span>Tarif</span></h3><ol style="line-height:1.7;">${adimlar.map(x => `<li>${tarifLinkle(x, r.id)}</li>`).join("")}</ol></div>` : ""}
-        </div>`;
-      }).join("")}
+      ${(r.bolumler || []).filter(b => !b.once).map(bolumGoster).join("")}
       ${belgeKutusu(r)}`;
   } else {
     panel.innerHTML = `
@@ -1983,7 +2276,7 @@ function renderRecipeDetail() {
       <div class="toolbar">
         <h2 style="margin:0;">Düzenle: ${r.name}</h2>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="btn btn-outline btn-sm" onclick="editMode=false;renderRecipeDetail();">İptal</button>
+          <button class="btn btn-outline btn-sm" onclick="duzenIptal()">İptal</button>
           <button class="btn btn-sm" onclick="saveRecipeEdit()">Kaydet</button>
         </div>
       </div>
@@ -1998,6 +2291,7 @@ function renderRecipeDetail() {
         <input id="editName" class="ing-row-input" value="${r.name}" placeholder="Tarif Adı">
         <input id="editCat" class="ing-row-input" value="${r.category}" placeholder="Kategori">
       </div>
+      <h3>⚠️ Uyarı / Not <span class="muted" style="font-weight:500;font-size:0.8rem;">(tarifin en üstünde görünür)</span></h3><textarea id="editUyari" class="edit-area" style="min-height:50px;">${r.uyari || ""}</textarea>
       <h3>Malzemeler <span class="muted" style="font-weight:500;font-size:0.8rem;">(1. satır ana malzeme olarak vurgulanır)</span></h3>
       <div id="editGorunum">${gorunumDugme("editGorunumSec")}</div>
       <div id="editIngRows"></div>
@@ -2007,7 +2301,13 @@ function renderRecipeDetail() {
       <button class="btn btn-olive btn-sm" onclick="bolumEkle()">+ Sos / Ek Tarif Ekle</button>
       <h3>Tarif <span class="muted" style="font-weight:500;font-size:0.8rem;">(Her satır bir adım)</span></h3><textarea id="editSteps" class="edit-area">${r.steps || ""}</textarea>
       <h3>Süsleme <span class="muted" style="font-weight:500;font-size:0.8rem;">(Boşsa görünmez)</span></h3><textarea id="editGarnish" class="edit-area" style="min-height:60px;">${r.garnish || ""}</textarea>
-      <h3>Püf Noktası <span class="muted" style="font-weight:500;font-size:0.8rem;">(Boşsa görünmez)</span></h3><textarea id="editNote" class="edit-area" style="min-height:60px;">${r.note || ""}</textarea>`;
+      <h3>Püf Noktası <span class="muted" style="font-weight:500;font-size:0.8rem;">(Boşsa görünmez)</span></h3><textarea id="editNote" class="edit-area" style="min-height:60px;">${r.note || ""}</textarea>
+      <div id="belgeAlani">${belgeKutusu(r, true)}</div>
+      <div style="margin-top:24px;text-align:right;"><button type="button" class="btn btn-outline btn-sm" style="color:#b3261e;border-color:#b3261e;" onclick="tarifSil()">🗑 Tarifi Sil</button></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:16px;">
+        <button class="btn btn-outline" onclick="duzenIptal()">İptal</button>
+        <button class="btn" onclick="saveRecipeEdit()">Kaydet</button>
+      </div>`;
     editSatirCiz(r.ingredients.filter(i => !i.bolum), r.grupSira);
     (r.bolumler || []).forEach(b => bolumEkle(b, r.ingredients.filter(i => i.bolum === b.ad)));
   }
@@ -2101,16 +2401,25 @@ window.editGorunumSec = v => {
   document.getElementById("editGorunum").innerHTML = gorunumDugme("editGorunumSec");
   editSatirCiz(d.ingredients, d.grupSira);
 };
-const okDugme = (fn, yon, ad) => `<button type="button" class="btn btn-outline btn-sm" style="padding:2px 8px;" title="${ad}" aria-label="${ad}" onclick="${fn}(this,${yon})">${yon < 0 ? "↑" : "↓"}</button>`;
+// "Diğer…" seçilince birim kutusu yazı kutusuna döner
+document.addEventListener("change", e => {
+  if (!e.target.matches("select.e-unit") || e.target.value !== "__diger") return;
+  const k = document.createElement("input");
+  k.className = "ing-row-input e-unit"; k.style.width = "150px"; k.placeholder = "Birim yazın (ör. avuç)";
+  e.target.replaceWith(k); k.focus();
+});
+const ozelBirim = u => !!String(u || "").trim() && !BIRIMLER[birimKod(u)];
+const tutamak = ad => `<button type="button" class="tut" title="${ad}" aria-label="${ad} (ok tuşlarıyla da taşınır)">⠿</button>`;
 function satirHtml(ing, i) {
   const kod = birimKod(ing.unit) || "g";
   const sira = birimSirali(state.recipes.flatMap(r => r.ingredients.map(x => x.unit)));
   if (!sira.includes(kod)) sira.push(kod);
   return `<div class="ing-satir" data-i="${i}" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center;">
-    ${okDugme("satirTasi", -1, "Malzemeyi yukarı taşı")}${okDugme("satirTasi", 1, "Malzemeyi aşağı taşı")}
+    ${tutamak("Malzemeyi sürükle")}
     <select class="ing-row-input e-name" style="flex:1 1 160px;width:auto;" onchange="onRecipeIngSelect(this)"><option value="" ${ing.name ? "" : "selected"}>Malzeme seçin…</option>${Object.keys(state.prices).sort((a, b) => a.localeCompare(b, "tr")).map(n => `<option value="${n}" ${n === ing.name ? "selected" : ""}>${n}</option>`).join("")}</select>
     <input class="ing-row-input e-qty" style="width:80px;" type="number" step="any" value="${ing.qty}">
-    <select class="ing-row-input e-unit" style="width:150px;">${sira.map(u => `<option value="${u}" ${u === kod ? "selected" : ""}>${birimAd(u)}</option>`).join("")}</select>
+    <select class="ing-row-input e-unit" style="width:150px;">${sira.map(u => `<option value="${tirnaksiz(u)}" ${u === kod ? "selected" : ""}>${tirnaksiz(birimAd(u))}</option>`).join("")}<option value="__diger">Diğer… (elle yaz)</option></select>
+    <input class="ing-row-input e-not" style="flex:1 1 140px;width:auto;" placeholder="Not: kuşbaşı, sıkılmış…" value="${tirnaksiz(ing.hazirlik)}">
     <button type="button" class="btn btn-outline btn-sm" title="Sil" onclick="this.parentElement.remove()">×</button>
   </div>`;
 }
@@ -2121,13 +2430,13 @@ function editSatirCiz(ings, grupSira) {
   if (c.dataset.mod === "normal") { c.innerHTML = ings.map(satirHtml).join(""); return; }
   const gruplar = ings.map(x => getShopGroup(x.name));
   c.innerHTML = grupSirasi({ grupSira }, gruplar).map(g => `<div class="ing-grup" data-grup="${g}">
-    <div style="display:flex;gap:6px;align-items:center;margin:10px 0 6px;font-weight:700;">${okDugme("grupTasi", -1, "Kategoriyi yukarı taşı")}${okDugme("grupTasi", 1, "Kategoriyi aşağı taşı")}<span>${g}</span></div>
+    <div style="display:flex;gap:6px;align-items:center;margin:10px 0 6px;font-weight:700;">${tutamak("Kategoriyi sürükle")}<span>${g}</span></div>
     ${ings.map((x, i) => gruplar[i] === g ? satirHtml(x, i) : "").join("")}</div>`).join("");
 }
 // Ekrandaki (henüz kaydedilmemiş) satırları okur
 function editOku() {
   const c = document.getElementById("editIngRows");
-  const oku = row => ({ i: +row.dataset.i, name: row.querySelector(".e-name").value.trim(), qty: parseFloat(row.querySelector(".e-qty").value) || 0, unit: row.querySelector(".e-unit").value || "g" });
+  const oku = row => ({ i: +row.dataset.i, name: row.querySelector(".e-name").value.trim(), qty: parseFloat(row.querySelector(".e-qty").value) || 0, unit: row.querySelector(".e-unit").value || "g", hazirlik: row.querySelector(".e-not").value.trim() });
   let liste = [...c.querySelectorAll(".ing-satir")].map(oku);
   let grupSira = JSON.parse(c.dataset.sira || "[]");
   if (c.dataset.mod === "kategori") {
@@ -2137,18 +2446,50 @@ function editOku() {
     liste = [...liste].sort((a, b) => a.i - b.i).map(x => getShopGroup(x.name)).map(g => kuyruk[g].shift());
     grupSira = [...c.querySelectorAll(".ing-grup")].filter(g => g.querySelector(".ing-satir")).map(g => g.dataset.grup);
   }
-  return { ingredients: liste.filter(x => x.name).map(({ name, qty, unit }) => ({ name, qty, unit })), grupSira };
+  return { ingredients: liste.filter(x => x.name).map(({ i, ...x }) => x), grupSira };
 }
-function komsuyaTasi(el, yon, sinif) {
-  let k = yon < 0 ? el.previousElementSibling : el.nextElementSibling;
-  if (k && k.classList.contains(sinif)) el.parentElement.insertBefore(el, yon < 0 ? k : k.nextElementSibling);
+// Tut-sürükle (fare ve dokunmatik); ok tuşları da çalışır
+const tasinan = tut => { const el = tut.closest(".ing-satir") || tut.closest(".ing-grup"), grup = tut.parentElement.parentElement; return tut.parentElement.classList.contains("ing-satir") ? tut.parentElement : grup.classList.contains("ing-grup") ? grup : el; };
+const tasimaSinifi = el => el.classList.contains("ing-satir") ? "ing-satir" : "ing-grup";
+function siraNumarala() {
+  const c = document.getElementById("editIngRows");
+  if (c && c.dataset.mod === "normal") c.querySelectorAll(".ing-satir").forEach((x, i) => x.dataset.i = i);
 }
-window.satirTasi = (btn, yon) => {
-  const row = btn.closest(".ing-satir"), c = document.getElementById("editIngRows");
-  komsuyaTasi(row, yon, "ing-satir");
-  if (c.dataset.mod === "normal") c.querySelectorAll(".ing-satir").forEach((x, i) => x.dataset.i = i);
-};
-window.grupTasi = (btn, yon) => komsuyaTasi(btn.closest(".ing-grup"), yon, "ing-grup");
+let suruklenen = null;
+document.addEventListener("pointerdown", e => {
+  const tut = e.target.closest && e.target.closest(".tut");
+  if (!tut || e.button > 0) return;
+  e.preventDefault();
+  suruklenen = tasinan(tut); suruklenen.classList.add("suruklenen");
+});
+document.addEventListener("pointermove", e => {
+  if (!suruklenen) return;
+  const sinif = tasimaSinifi(suruklenen), kap = suruklenen.parentElement;
+  const sonraki = [...kap.children].filter(x => x !== suruklenen && x.classList.contains(sinif))
+    .find(x => { const k = x.getBoundingClientRect(); return e.clientY < k.top + k.height / 2; });
+  if (sonraki) { if (suruklenen.nextElementSibling !== sonraki) kap.insertBefore(suruklenen, sonraki); }
+  else if (kap.lastElementChild !== suruklenen) kap.appendChild(suruklenen);
+  if (e.clientY < 60) window.scrollBy(0, -12); else if (e.clientY > innerHeight - 60) window.scrollBy(0, 12);
+});
+const surukleBitir = () => { if (!suruklenen) return; suruklenen.classList.remove("suruklenen"); suruklenen = null; siraNumarala(); };
+document.addEventListener("pointerup", surukleBitir);
+document.addEventListener("pointercancel", surukleBitir);
+document.addEventListener("keydown", e => {
+  const tut = e.target.closest && e.target.closest(".tut");
+  if (!tut || !["ArrowUp", "ArrowDown"].includes(e.key)) return;
+  e.preventDefault();
+  const el = tasinan(tut), k = e.key === "ArrowUp" ? el.previousElementSibling : el.nextElementSibling;
+  if (k && k.classList.contains(tasimaSinifi(el))) el.parentElement.insertBefore(el, e.key === "ArrowUp" ? k : k.nextElementSibling);
+  siraNumarala(); tut.focus();
+});
+// 7) seçili malzeme kutusunda fare tekerleği ile ürünler arasında gezinme
+document.addEventListener("wheel", e => {
+  const sec = e.target.closest && e.target.closest("select.e-name");
+  if (!sec || document.activeElement !== sec || !e.deltaY) return;
+  e.preventDefault();
+  const yeni = Math.min(sec.options.length - 1, Math.max(1, sec.selectedIndex + Math.sign(e.deltaY)));
+  if (yeni !== sec.selectedIndex) { sec.selectedIndex = yeni; onRecipeIngSelect(sec); }
+}, { passive: false });
 window.onRecipeIngSelect = function(sel) {
   const p = state.prices[sel.value];
   if (!p) return;
@@ -2161,13 +2502,22 @@ window.addEditIngRow = function() {
   c.insertAdjacentHTML("beforeend", satirHtml({ name: "", qty: 1, unit: "g" }, 1000000 + c.querySelectorAll(".ing-satir").length));
   c.lastElementChild.querySelector(".e-name").focus();
 };
+window.tarifSil = () => {
+  const r = state.recipes.find(x => x.id === activeRecipeId);
+  if (!r || !confirm(`"${r.name}" tarifi silinsin mi? Bu işlem geri alınamaz.`)) return;
+  state.recipes = state.recipes.filter(x => x.id !== r.id);
+  delete state.menu[r.id];
+  saveState(); editMode = false; showTab("recipes");
+};
 window.saveRecipeEdit = function() {
+  window.taslak = null;
   const r = state.recipes.find(x => x.id === activeRecipeId); if (!r) return;
   r.name = document.getElementById("editName").value.trim() || r.name;
   r.category = document.getElementById("editCat").value.trim() || r.category;
   r.steps = document.getElementById("editSteps").value;
   r.note = document.getElementById("editNote").value;
   r.garnish = document.getElementById("editGarnish").value;
+  r.uyari = document.getElementById("editUyari").value;
   const okunan = editOku();
   const ekler = bolumOku();
   r.ingredients = okunan.ingredients.concat(ekler.ingredients); r.grupSira = okunan.grupSira; r.bolumler = ekler.bolumler;
@@ -2178,7 +2528,8 @@ window.toggleInMenu = function(id) { if (state.menu[id]) delete state.menu[id]; 
 document.getElementById("btnNewRecipe").addEventListener("click", () => {
   const id = "tarif_" + Date.now();
   state.recipes.unshift({ id, name: "Yeni Tarif", category: "Meze", ingredients: [{ name: "Zeytinyağı", qty: 1, unit: "yemek kaşığı" }], steps: "", garnish: "", note: "" });
-  activeRecipeId = id; editMode = true; syncAllRecipeIngredientsToPrices(); saveState(); renderCatFilters(); renderRecipeDetail(); showTab("detail");
+  if (IZLE) Object.assign(state.recipes[0], { category: "Defterim", defterim: true });
+  activeRecipeId = id; window.taslak = id; editMode = true; syncAllRecipeIngredientsToPrices(); renderCatFilters(); renderRecipeDetail(); showTab("detail");
 });
 document.getElementById("recipeSearch").addEventListener("input", renderCatalog);
 
@@ -2280,10 +2631,14 @@ function buildShoppingAgg() {
     r.ingredients.forEach(ing => {
       const n = limonSuyuMu(ing.name) && state.prices["Limon"] ? limonAdet(ing, mult) : null;
       const ad = n !== null ? "Limon" : ing.name;
-      const g = n !== null ? null : toGrams(ing.name, ing.qty * mult, ing.unit);
-      if (!agg[ad]) agg[ad] = { name: ad, group: getShopGroup(ad), grams: 0, adet: 0, hasGrams: false };
+      const g = n !== null ? null : ["damla", "tutam", "dal", "diş"].includes(birimKod(ing.unit)) ? gramKarsiligi(ing.name, ing.qty * mult, ing.unit) : toGrams(ing.name, ing.qty * mult, ing.unit);
+      // hazırlık notları alışveriş listesine de taşınır
+      if (!agg[ad]) agg[ad] = { name: ad, group: getShopGroup(ad), grams: 0, adet: 0, hasGrams: false, notlar: [] };
+      const hn = tirnaksiz(ing.hazirlik);
+      if (hn && !agg[ad].notlar.includes(hn)) agg[ad].notlar.push(hn);
       agg[ad].tutar = (agg[ad].tutar || 0) + getIngredientCost(ing, mult);
       if (g !== null) { agg[ad].grams += g; agg[ad].hasGrams = true; }
+      else if (n === null && ozelBirim(ing.unit)) agg[ad].notlar.push(`${(ing.qty * mult).toLocaleString("tr-TR")} ${tirnaksiz(ing.unit)}`);
       else { agg[ad].adet += n !== null ? n : ing.qty * mult; }
     });
   });
@@ -2319,7 +2674,7 @@ function renderShopping() {
     const baslik = markete ? "🏪 " + marketAdi(it) : it.group;
     if (baslik !== lastGroup) { lastGroup = baslik; rows.push(`<tr class="group-header-row"><td colspan="7">${baslik}</td></tr>`); }
     const p = state.prices[it.name];
-    const amtText = it.hasGrams ? Math.round(it.grams) + " Gram" : smartRound(it.adet, "adet", it.name) + " Adet";
+    const amtText = !it.hasGrams && !it.adet ? it.notlar.join(", ") : it.hasGrams ? Math.max(1, Math.round(it.grams)) + " Gram" : smartRound(it.adet, "adet", it.name) + " Adet";
     const h = alisMaliyet(it), convNote = h.not;
     const evde = !!(state.evde || {})[it.name];
     const cost = evde ? 0 : h.kullanim, paket = evde ? 0 : h.alim;
@@ -2618,7 +2973,7 @@ window.limonHesap = () => {
 (() => {
   const d = document.createElement("div"); d.id = "limonKutu"; d.style.margin = "12px 0";
   d.innerHTML = `<h3>⚖️ Parça Ağırlıkları</h3>
-    <p class="muted">1 Diş sarımsak = 5 g · 1 Tutam tuz veya şeker = 1 g · 1 Tutam baharat = 0,5 g . 1 Dal: ${Object.entries(DAL_GRAM).map(([k, v]) => k + " " + v.toLocaleString("tr-TR") + " g").join(" · ")} (diğerleri 2 g). Adet ağırlıkları: ${Object.entries(AVG_PIECE_WEIGHTS).map(([k, v]) => k + " " + v.toLocaleString("tr-TR") + " g").join(" · ")}. Bir ürünün adet ağırlığını Fiyatlar sekmesinden değiştirebilirsiniz.</p>
+    <p class="muted">1 Diş sarımsak = 5 g · 1 Tutam tuz veya şeker = 1 g · 1 Tutam baharat = 0,5 g · 1 Damla = 0,05 g . 1 Dal: ${Object.entries(DAL_GRAM).map(([k, v]) => k + " " + v.toLocaleString("tr-TR") + " g").join(" · ")} (diğerleri 2 g). Adet ağırlıkları: ${Object.entries(AVG_PIECE_WEIGHTS).map(([k, v]) => k + " " + v.toLocaleString("tr-TR") + " g").join(" · ")}. Bir ürünün adet ağırlığını Fiyatlar sekmesinden değiştirebilirsiniz.</p>
     <h3>🍋 Limon Suyu</h3>
     <label>1 limon = <input type="number" id="limonVerim" min="1" class="scale-input" style="width:70px" onchange="state.limonMl=parseFloat(this.value)||45;saveState();limonHesap()"> ml</label>
     <label style="margin-left:12px">İstenen <input type="number" id="limonIstek" min="0" class="scale-input" style="width:70px" value="10" oninput="limonHesap()"> ml</label>
@@ -2763,6 +3118,7 @@ const _origSaveState = saveState;
 saveState = function() {
   if (!hazir) return;
   _origSaveState();
+  if (IZLE) return;
   if (IS_LOCAL_SERVER) {
     fetch("/api/veri", { method: "POST", headers: { "Content-Type": "application/json", "X-App": "1" }, body: JSON.stringify(state) }).catch(() => {});
   }
@@ -3093,8 +3449,8 @@ async function checkRemoteVeriJson() {
     const lastSig = localStorage.getItem("sofra_remote_sig_v1");
 
     if (kayitVar && lastSig === remoteSig) return;
-    if (kayitVar && !confirm("veri.json dosyasındaki veriler farklı. Bu cihazdaki değişikliklerin üzerine yazılsın mı?")) {
-      localStorage.setItem("sofra_remote_sig_v1", remoteSig);
+    if (kayitVar && !IZLE && !confirm("veri.json dosyasındaki veriler farklı. Bu cihazdaki değişikliklerin üzerine yazılsın mı?")) {
+      if (!IZLE) localStorage.setItem("sofra_remote_sig_v1", remoteSig);
       return;
     }
 
@@ -3106,7 +3462,7 @@ async function checkRemoteVeriJson() {
     state = remoteData;
     syncAllRecipeIngredientsToPrices();
     _origSaveState();
-    localStorage.setItem("sofra_remote_sig_v1", remoteSig);
+    if (!IZLE) localStorage.setItem("sofra_remote_sig_v1", remoteSig);
     renderCatFilters();
     renderCatalog();
     if (document.getElementById("tab-menu").classList.contains("active")) renderMenu();
@@ -3164,6 +3520,15 @@ function paketDuzelt() {
   state.paketSurum = 1;
 }
 
+function defterYukle() {
+  if (!IZLE) return;
+  try {
+    const d = JSON.parse(localStorage.getItem("sofra_defterim") || "null");
+    if (!d) return;
+    state.prices = Object.assign({}, d.urunler, state.prices);
+    state.recipes = state.recipes.filter(r => !r.defterim).concat(d.tarifler);
+  } catch (e) {}
+}
 function hepsiniCiz() {
   if (hazir) { paketDuzelt(); gremolataAyir(); }
   renderCatFilters(); renderCatalog();
@@ -3186,6 +3551,7 @@ function hepsiniCiz() {
     await checkRemoteVeriJson();
   } finally {
     hazir = true;
+    defterYukle();
     linkleriEkle();
     paketDuzelt();
     gremolataAyir();
@@ -3290,7 +3656,7 @@ window.pdfAktar = async function(tumu) {
   if (!liste.length) return alert("Aktarılacak tarifleri işaretleyin.");
   document.getElementById("yazdir")?.remove();
   const kutu = document.createElement("div"); kutu.id = "yazdir";
-  kutu.innerHTML = liste.map(r => `<div class="sayfa"><h1>${r.name}</h1><p>${r.category}</p>${r.photo ? `<img src="${r.photo}" alt="">` : ""}<h2>Malzemeler</h2><ul>${r.ingredients.filter(i => !i.bolum).map(i => `<li>${i.qty} ${birimAd(i.unit)} ${i.name}</li>`).join("")}</ul>${(r.bolumler || []).map(b => `<h2>${b.ad}</h2><ul>${r.ingredients.filter(i => i.bolum === b.ad).map(i => `<li>${i.qty} ${birimAd(i.unit)} ${i.name}</li>`).join("")}</ul><ol>${parseStepsToList(b.steps).map(a => `<li>${a}</li>`).join("")}</ol>`).join("")}${parseStepsToList(r.steps).length ? `<h2>Tarif</h2><ol>${parseStepsToList(r.steps).map(a => `<li>${a}</li>`).join("")}</ol>` : ""}${parseStepsToList(r.garnish).length ? `<h2>Süsleme</h2><ul>${parseStepsToList(r.garnish).map(a => `<li>${a}</li>`).join("")}</ul>` : ""}${r.note ? `<p><b>Püf Noktası:</b> ${r.note}</p>` : ""}</div>`).join("");
+  kutu.innerHTML = liste.map(r => `<div class="sayfa"><h1>${r.name}</h1><p>${r.category}</p>${r.photo ? `<img src="${r.photo}" alt="">` : ""}${r.uyari ? `<p><b>Uyarı / Not:</b> ${r.uyari}</p>` : ""}${(r.bolumler || []).filter(b => b.once).map(b => `<h2>${b.ad}</h2><ul>${r.ingredients.filter(i => i.bolum === b.ad).map(i => `<li>${i.qty} ${birimAd(i.unit)} ${i.name}${i.hazirlik ? " (" + tirnaksiz(i.hazirlik) + ")" : ""}</li>`).join("")}</ul><ol>${parseStepsToList(b.steps).map(a => `<li>${a}</li>`).join("")}</ol>`).join("")}<h2>Malzemeler</h2><ul>${r.ingredients.filter(i => !i.bolum).map(i => `<li>${i.qty} ${birimAd(i.unit)} ${i.name}${i.hazirlik ? " (" + tirnaksiz(i.hazirlik) + ")" : ""}</li>`).join("")}</ul>${(r.bolumler || []).filter(b => !b.once).map(b => `<h2>${b.ad}</h2><ul>${r.ingredients.filter(i => i.bolum === b.ad).map(i => `<li>${i.qty} ${birimAd(i.unit)} ${i.name}${i.hazirlik ? " (" + tirnaksiz(i.hazirlik) + ")" : ""}</li>`).join("")}</ul><ol>${parseStepsToList(b.steps).map(a => `<li>${a}</li>`).join("")}</ol>`).join("")}${parseStepsToList(r.steps).length ? `<h2>Tarif</h2><ol>${parseStepsToList(r.steps).map(a => `<li>${a}</li>`).join("")}</ol>` : ""}${parseStepsToList(r.garnish).length ? `<h2>Süsleme</h2><ul>${parseStepsToList(r.garnish).map(a => `<li>${a}</li>`).join("")}</ul>` : ""}${r.note ? `<p><b>Püf Noktası:</b> ${r.note}</p>` : ""}</div>`).join("");
   document.body.appendChild(kutu);
   await Promise.all([...kutu.querySelectorAll("img")].map(i => i.decode().catch(() => i.remove())));
   kutu.querySelectorAll(".sayfa").forEach(p => { let f = 14; p.style.fontSize = f + "px"; while (p.scrollHeight > p.clientHeight && f > 6) p.style.fontSize = (f -= 0.5) + "px"; });
@@ -3305,7 +3671,7 @@ window.whatsappListe = function() {
   let grup = "", metin = "*Alışveriş Listesi* (" + state.guestCount + " kişi)";
   items.forEach(it => {
     if (it.group !== grup) { grup = it.group; metin += "\n\n*" + grup + "*"; }
-    metin += "\n• " + it.name + ": " + (it.hasGrams ? Math.round(it.grams) + " Gram" : smartRound(it.adet, "adet", it.name) + " Adet");
+    metin += "\n• " + it.name + ((it.notlar || []).length ? " (" + it.notlar.join(", ") + ")" : "") + ": " + (it.hasGrams ? Math.max(1, Math.round(it.grams)) + " Gram" : it.adet ? smartRound(it.adet, "adet", it.name) + " Adet" : "");
   });
   window.open("https://wa.me/?text=" + encodeURIComponent(metin), "_blank");
 };
