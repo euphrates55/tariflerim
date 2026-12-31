@@ -885,9 +885,11 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
   .suruklenen { opacity: 0.55; outline: 2px dashed var(--accent); }
   header .marka img { cursor: zoom-in; }
   .madde { display: flex; gap: 8px; margin-top: 4px; }
-  body.izle [data-tab="prices"], body.izle [data-tab="backup"] { display: none !important; }
+  #defterSecici { display: flex; gap: 8px; margin: 10px 0; }
+  #defterSecici button { flex: 1; font-size: 1rem; }
+  .secilenler { border: 2px solid var(--olive); border-radius: 12px; padding: 0 10px 10px; background: var(--olive-soft); }
+  .secilenler .secim { background: #fff; }
   body.izle.salt #tab-detail .ing-qty-input, body.izle.salt #tab-detail .recipe-hero-photo, body.izle.salt #tab-detail .recipe-hero-placeholder { pointer-events: none; }
-  body.izle #tab-detail .ing-name a { pointer-events: none; }
   #bilgiKarti { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; padding: 12px; background: #fff; border: 1px solid var(--border); border-radius: 14px; }
   #bilgiKarti label { display: flex; flex-direction: column; font-size: .75rem; font-weight: 700; color: #6b625b; }
   #bilgiKarti input { min-width: 0; padding: 6px; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
@@ -918,6 +920,44 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
 .kalem label{font-size:.8rem}.kalem label input{width:80px;padding:6px}
 .kalem>strong{margin-left:auto}
 .secim:not(.secili) .secim-alt{display:none}
+  #tab-menu .menu-ozet { grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)) !important; gap: 6px; }
+  #tab-menu .menu-ozet > div { padding: 6px 4px; }
+  #tab-menu .menu-bolum { margin-top: 10px; padding: 8px 10px; }
+  #tab-menu .menu-bolum h3 { margin: 0 0 6px; font-size: 1.02rem; }
+  #tab-menu .menu-bolum h4 { margin: 6px 0 4px; }
+  #secimOzeti { columns: 320px; column-gap: 14px; }
+  .ozet-grup { break-inside: avoid; border: 2px solid var(--renk); border-radius: 12px; margin-bottom: 14px; background: var(--zemin); overflow: hidden; }
+  .ozet-bas { display: flex; justify-content: space-between; gap: 8px; padding: 9px 12px; background: var(--renk); color: #2b2521; font-weight: 800; font-size: 1rem; }
+  .ozet-satir { display: flex; align-items: center; gap: 10px; padding: 9px 8px 9px 12px; border-top: 1px solid var(--renk); font-size: .95rem; line-height: 1.35; }
+  .ozet-satir > span:first-child { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .ozet-satir a { color: inherit; text-decoration: none; font-weight: 700; }
+  .ozet-satir input { width: 56px; padding: 4px; border: 1px solid var(--border); border-radius: 8px; text-align: center; font: inherit; }
+  .ozet-satir b { white-space: nowrap; }
+  .ozet-sil { border: 0; background: #fff; border-radius: 8px; color: #a12a1a; cursor: pointer; font-size: 1rem; padding: 5px 9px; }
+  @media (min-width: 700px) { #tab-menu .menu-ozet { grid-template-columns: repeat(5, 1fr) !important; } }
+  .r-yemek { --renk: #f3c99b; --zemin: #fdf0e2; }
+  .r-tatli { --renk: #f4b6c9; --zemin: #fdeaf0; }
+  .r-peynir { --renk: #f5da6b; --zemin: #fdf6d6; }
+  .r-meyve { --renk: #b9d98b; --zemin: #eef7e0; }
+  .r-kuruyemis { --renk: #d8b794; --zemin: #f5ebe0; }
+  .r-diger { --renk: #cfcac4; --zemin: #f1efec; }
+  .r-alkolsuz { --renk: #a6d3ee; --zemin: #e6f3fc; }
+  .r-alkollu { --renk: #d5aede; --zemin: #f4e8f7; }
+  #tab-menu .menu-bolum[class*="r-"] { background: var(--zemin); border: 2px solid var(--renk); }
+  #tab-menu .menu-ozet > div[class*="r-"] { background: var(--zemin); border: 2px solid var(--renk); }
+  #tab-menu .menu-bolum .kalem { background: #fff; }
+  #tab-menu .menu-bolum .hazirlar .btn-outline { background: #fff; }
+  .kat-satir { display: grid; grid-template-columns: 112px 1fr; gap: 6px; align-items: start; padding: 4px 0; border-top: 1px solid var(--border); }
+  .kat-satir:first-child { border-top: 0; }
+  .kat-satir > b { font-size: .84rem; padding-top: 3px; }
+  .cipler { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cip { border: 1px solid var(--border); border-radius: 14px; background: #fff; padding: 3px 9px; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; color: inherit; }
+  .cip:hover { border-color: var(--olive); background: var(--olive-soft); }
+  #tab-menu .hazirlar { gap: 4px; margin-bottom: 4px; }
+  #tab-menu .kalem { margin: 4px 0; padding: 4px 6px; gap: 5px; }
+  #tab-menu .kalem > input, #tab-menu .kalem > select { padding: 3px 5px; }
+  #tab-menu .kalem label input { padding: 3px 4px; width: 68px; }
+  @media (max-width: 500px) { .kat-satir { grid-template-columns: 1fr; gap: 2px; } }
 </style>
 </head>
 <body>
@@ -978,8 +1018,14 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
         <label>Tarif kaç kişilik<input type="number" id="tarifKisi" value="6" min="1" inputmode="numeric"></label>
       </div>
       <div class="menu-ozet">
-        <div><span>🍽️ Yemek + ikram</span><b id="kpiYemek">0,00 ₺</b></div>
-        <div><span>🥂 İçecek</span><b id="kpiIcecek">0,00 ₺</b></div>
+        <div class="r-yemek"><span>🍽️ Yemekler</span><b id="kpiYemek">0,00 ₺</b></div>
+        <div class="r-tatli"><span>🍰 Tatlılar</span><b id="kpiTatli">0,00 ₺</b></div>
+        <div class="r-peynir"><span>🧀 Peynir</span><b id="kpiPeynir">0,00 ₺</b></div>
+        <div class="r-meyve"><span>🍇 Meyve</span><b id="kpiMeyve">0,00 ₺</b></div>
+        <div class="r-kuruyemis"><span>🥜 Kuruyemiş</span><b id="kpiKuruyemis">0,00 ₺</b></div>
+        <div class="r-diger"><span>🍴 Diğer ikram</span><b id="kpiDiger">0,00 ₺</b></div>
+        <div class="r-alkolsuz"><span>🥤 Alkolsüz</span><b id="kpiAlkolsuz">0,00 ₺</b></div>
+        <div class="r-alkollu"><span>🍷 Alkollü</span><b id="kpiAlkollu">0,00 ₺</b></div>
         <div class="genel"><span>Genel toplam</span><b id="kpiMenuTotal">0,00 ₺</b></div>
         <div class="genel"><span>Kişi başı</span><b id="kpiMenuPerGuest">0,00 ₺</b></div>
       </div>
@@ -989,9 +1035,12 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
         <button class="btn btn-olive btn-sm" onclick="showTab('shopping')">Alışveriş listesi</button>
         <button class="btn btn-outline btn-sm" onclick="showTab('timeline')">Zamanlama</button>
       </div>
-      <div class="menu-bolum"><h3>🍽️ Yemekler <small id="kpiMenuCount">0</small></h3><div id="menuKartlar"></div></div>
-      <div class="menu-bolum" id="ikramKutu"></div>
-      <div class="menu-bolum" id="icecekKutu"></div>
+      <div class="menu-bolum"><h3>✅ Seçtiklerim <small id="kpiMenuCount"></small></h3><div id="secimOzeti"></div></div>
+      <div class="menu-bolum r-yemek"><h3>🍽️ Yemekler</h3><div id="menuKartlar"></div></div>
+      <div class="menu-bolum r-tatli"><h3>🍰 Tatlılar</h3><div id="tatliKartlar"></div><div id="tatliKutu"></div></div>
+      <div id="ikramKutu"></div>
+      <div class="menu-bolum r-alkolsuz" id="alkolsuzKutu"></div>
+      <div class="menu-bolum r-alkollu" id="icecekKutu"></div>
     </div>
   </section>
 
@@ -1062,6 +1111,7 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
           <button class="btn btn-olive btn-sm" id="btnUpdateAllProducts" onclick="updateAllProducts()">↻ Tüm Ürünleri Güncelle</button>
           <button class="btn btn-outline btn-sm" id="btnFetchAllLinks" onclick="fetchAllLinkedPrices()">Linklerden Çek</button>
           <button class="btn btn-outline btn-sm" id="btnFilterFailed" style="display:none;border-color:#e6b0aa;color:#922b21;" onclick="toggleOnlyFailedFilter()">Sadece Güncellenmeyenler</button>
+          <button type="button" class="btn btn-sm" id="btnSifir" onclick="sifirSuz()">0 ₺ Olanlar</button>
         </div>
       </div>
       <div id="updateProgressBar" class="update-progress-bar"></div>
@@ -1109,7 +1159,7 @@ header .marka img{width:120px;height:120px;border-radius:50%;object-fit:cover;ba
     <div class="panel">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
         <h2 style="margin:0;">💾 Yedekle/Paylaş</h2>
-        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-019 · Yapım 29.12.2026 · Son değişiklik 31.12.2026</span>
+        <span style="background:var(--accent-soft);color:var(--accent);border:1px solid #e4c6ba;padding:3px 10px;border-radius:14px;font-size:0.78rem;font-weight:800;">Sürüm V.Cl-025 · Yapım 29.12.2026 · Son değişiklik 31.12.2026</span>
       </div>
       <p class="muted">Tüm tarifleriniz, fotoğraflarınız, davet menünüz, fiyat deponuz ve hazırlık zamanlamanız tarayıcınızda saklanır.</p>
       <div class="backup-card" style="margin-bottom:12px;">
@@ -1253,7 +1303,7 @@ function getShopGroup(name) {
   if (!(p && p.grup)) {
     if (!/salça|suyu|turşu|közlen|karamelize/.test(n)) {
       if (/^tuz$|deniz tuzu|karabiber|kimyon|kekik|pul biber|toz biber|sumak|zerdeçal|köri|defne|karbonat|vanil|^biberiye|tarçın/.test(n)) return "🌿 Baharat";
-      if (/nohut|barbunya|bakla|mercimek|fasulye|pirinç|bulgur/.test(n)) return "🫘 Bakliyat";
+      if (/nohut|barbunya|bakla(?!va)|mercimek|fasulye|pirinç|bulgur/.test(n)) return "🫘 Bakliyat";
       if (/^un$|galeta|nişasta|ekme|makarna|irmik/.test(n)) return "🌾 Un & Unlu Mamul";
       if (/sosis|salam(?!ura)|pastırma|sucuk|jambon/.test(n)) return "🥓 Şarküteri";
     }
@@ -1275,7 +1325,7 @@ function eskiGrup(name) {
   if (/ciğer|incik|kuyruk|kıyma|antrikot|pastırma|sosis|dana|kuzu|biftek|bonfile|pirzola|kavurma|tavuk/.test(n)) return "🥩 Kasap";
   if (/ceviz|fıstık|badem|fındık|kaju|leblebi|çekirdek|kuruyemiş/.test(n)) return "🥜 Kuruyemiş";
   if (/yoğurt|peynir|tereyağ|krema|yumurta|süt|labne|parmesan|rokfor|kaşar|ezine|tulum|lor|kaymak|salam/.test(n)) return "🧀 Şarküteri & Süt Ürünleri";
-  if (/nohut|barbunya|bakla|mercimek|fasulye|pirinç|bulgur|un\b|galeta|nişasta|şeker/.test(n)) return "🫘 Bakliyat & Un";
+  if (/nohut|barbunya|bakla(?!va)|mercimek|fasulye|pirinç|bulgur|un\b|galeta|nişasta|şeker/.test(n)) return "🫘 Bakliyat & Un";
   if (/yağ|tahin|nar ekşisi|kimyon|tuz|hardal|ketçap|mayonez|pekmez|sirke|buz|baharat|karabiber|pul biber|toz biber|kekik|sumak|soya/.test(n)) return "🫒 Yağ, Sos & Baharat";
   if (/soğan|sarımsak|patlıcan|biber|domates|havuç|kereviz|limon|mandalina|portakal|maydanoz|dereotu|fesleğen|nane|roka|patates|marul|salatalık|kabak|ıspanak|lahana|mantar/.test(n)) return "🥬 Manav";
   return "🛒 Diğer";
@@ -1575,6 +1625,28 @@ async function idbLoad() {
   }
 }
 
+const KISISEL = ["menu", "ikramlar", "icecekler", "evde", "timeline", "guestCount", "tarifKisi", "eventDate", "alkolFiyat", "gruplar"];
+let ziyaretciTaban = null;
+function ziyaretciKaydet() {
+  if (!ziyaretciTaban) return;
+  const v = { prices: {} };
+  KISISEL.forEach(k => { if (JSON.stringify(state[k]) !== ziyaretciTaban.kisisel[k]) v[k] = state[k]; });
+  Object.entries(state.prices).forEach(([k, p]) => { if (JSON.stringify(p) !== ziyaretciTaban.prices[k]) v.prices[k] = p; });
+  try { localStorage.setItem("sofra_ziyaretci", JSON.stringify(v)); } catch (e) {}
+}
+function ziyaretciYukle() {
+  if (!IZLE) return;
+  const taban = { kisisel: {}, prices: {} };
+  KISISEL.forEach(k => taban.kisisel[k] = JSON.stringify(state[k]));
+  Object.entries(state.prices).forEach(([k, p]) => taban.prices[k] = JSON.stringify(p));
+  ziyaretciTaban = taban;
+  try {
+    const v = JSON.parse(localStorage.getItem("sofra_ziyaretci") || "null");
+    if (!v) return;
+    KISISEL.forEach(k => { if (v[k] !== undefined) state[k] = v[k]; });
+    Object.assign(state.prices, v.prices);
+  } catch (e) {}
+}
 function saveState() {
   if (!hazir) return;
   const veri = window.taslak ? Object.assign({}, state, { recipes: state.recipes.filter(r => r.id !== window.taslak) }) : state; // veriler yüklenmeden üzerine yazma
@@ -1584,6 +1656,7 @@ function saveState() {
     tarifler.forEach(r => r.ingredients.forEach(i => { if (state.prices[i.name]) urunler[i.name] = state.prices[i.name]; }));
     try { localStorage.setItem("sofra_defterim", JSON.stringify({ tarifler, urunler })); }
     catch (e) { alert("Defterim kaydedilemedi: tarayıcı depolaması dolu."); }
+    ziyaretciKaydet();
     return;
   }
   // 1) Öncelikli olarak geniş kapasiteli IndexedDB'ye kaydet
@@ -1702,7 +1775,6 @@ function getRecipeCost(r, mult = 1) {
 
 let listeKonum = 0;
 function showTab(tabName) {
-  if (IZLE && (tabName === "prices" || tabName === "backup")) return;
   if (tabName === "recipes") taslakSil();
   if (document.getElementById("tab-recipes")?.classList.contains("active")) listeKonum = window.scrollY;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tabName));
@@ -2143,6 +2215,7 @@ window.linkPaylas = () => {
 // Ana Sayfa her zaman tüm tarifleri gösterir
 document.querySelector('[data-tab="recipes"]').addEventListener("click", () => { window.defterAcik = false; activeCategory = "Tümü"; renderCatFilters(); renderCatalog(); });
 // Ziyaretçi için görünür Defterim
+window.defterGoster = d => { window.defterAcik = d; activeCategory = "Tümü"; renderCatFilters(); renderCatalog(); };
 if (IZLE) {
   const d = document.createElement("button"); d.type = "button"; d.id = "navDefter"; d.textContent = "📒 Defterim";
   d.onclick = () => { window.defterAcik = true; activeCategory = "Tümü"; showTab("recipes"); renderCatFilters(); renderCatalog(); document.getElementById("tarifEkle").scrollIntoView(); };
@@ -2569,24 +2642,54 @@ function renderMenu() {
   document.getElementById("guestCount").value = state.guestCount;
   document.getElementById("tarifKisi").value = state.tarifKisi || 6;
   document.getElementById("eventDate").value = state.eventDate;
-  let count = 0, total = 0;
   const gruplar = {};
-  state.recipes.forEach(r => (gruplar[r.category] = gruplar[r.category] || []).push(r));
-  document.getElementById("menuKartlar").innerHTML = Object.entries(gruplar).map(([kat, liste]) => `<h4>${getCatEmoji(kat)} ${kat}</h4><div class="secim-izgara">` + liste.map(r => {
-    const mult = state.menu[r.id] || 0, cost = mult ? getRecipeCost(r, mult) : 0;
-    if (mult) { count++; total += cost; }
-    return `<div class="secim ${mult ? "secili" : ""}">
-      <label><input type="checkbox" ${mult ? "checked" : ""} onchange="setMenuItem('${r.id}', this.checked ? 1 : 0)"><span>${r.name}</span></label>
-      <div class="secim-alt"><a href="#" onclick="event.preventDefault();openRecipe('${r.id}')">Tarife git</a>${mult ? `<span>× <input type="number" step="0.5" min="0.5" class="scale-input" value="${mult}" onchange="setMenuItem('${r.id}', parseFloat(this.value)||1)"></span><b>${fmtTL(cost)}</b>` : ""}</div>
-    </div>`;
-  }).join("") + `</div>`).join("");
-  const yemek = total + ikramCiz(), icecek = icecekCiz();
-  total = yemek + icecek;
-  document.getElementById("kpiMenuCount").textContent = count + " tarif seçili";
-  document.getElementById("kpiYemek").textContent = fmtTL(yemek);
-  document.getElementById("kpiIcecek").textContent = fmtTL(icecek);
-  document.getElementById("kpiMenuTotal").textContent = fmtTL(total);
-  document.getElementById("kpiMenuPerGuest").textContent = fmtTL(total / Math.max(1, state.guestCount));
+  state.recipes.filter(r => !state.menu[r.id]).forEach(r => (gruplar[r.category] = gruplar[r.category] || []).push(r));
+  const cipler = liste => `<div class="cipler">${liste.map(r => `<button type="button" class="cip" data-id="${r.id}" onclick="setMenuItem('${r.id}', 1)">+ ${r.name}</button>`).join("")}</div>`;
+  document.getElementById("menuKartlar").innerHTML = Object.keys(gruplar).filter(k => k !== "Tatlı").sort((a, b) => katSira(a) - katSira(b))
+    .map(k => `<div class="kat-satir"><b>${getCatEmoji(k)} ${k}</b>${cipler(gruplar[k])}</div>`).join("") || '<p class="muted">Tüm yemekler seçildi.</p>';
+  document.getElementById("tatliKartlar").innerHTML = cipler(gruplar["Tatlı"] || []);
+  ikramCiz(); icecekCiz();
+  ozetCiz();
+}
+const katSira = k => { const i = CAT_ORDER.indexOf(k); return i < 0 ? 99 : i; };
+function ozetCiz() {
+  const grup = new Map(), toplam = { yemek: 0, tatli: 0, peynir: 0, meyve: 0, kuruyemis: 0, diger: 0, alkollu: 0, alkolsuz: 0 };
+  const ekle = (baslik, sira, kalem, tutar, satir) => {
+    toplam[kalem] += tutar;
+    if (!grup.has(baslik)) grup.set(baslik, { sira, renk: kalem, tutar: 0, satirlar: [] });
+    const g = grup.get(baslik); g.tutar += tutar; g.satirlar.push(satir);
+  };
+  const satir = (ad, ek, tutar, sil, id) => `<div class="ozet-satir"${id ? ` data-id="${id}"` : ""}><span>${ad}</span>${ek}<b>${fmtTL(tutar)}</b><button type="button" class="ozet-sil" title="Menüden çıkar" aria-label="Menüden çıkar" onclick="${sil}">✕</button></div>`;
+  let tarifSayisi = 0;
+  state.recipes.forEach(r => {
+    const m = state.menu[r.id]; if (!m) return;
+    tarifSayisi++;
+    const tutar = getRecipeCost(r, m), icecek = /içecek/i.test(r.category);
+    const kalem = r.category === "Tatlı" ? "tatli" : !icecek ? "yemek" : /alkolsüz/i.test(r.category) ? "alkolsuz" : "alkollu";
+    const baslik = kalem === "tatli" ? "🍰 Tatlılar" : kalem === "alkollu" ? "🍷 Alkollü İçecekler" : kalem === "alkolsuz" ? "🥤 Alkolsüz İçecekler" : getCatEmoji(r.category) + " " + r.category;
+    const sira = { tatli: 100, alkollu: 120, alkolsuz: 130 }[kalem] || katSira(r.category);
+    ekle(baslik, sira, kalem, tutar, satir(`<a href="#" onclick="event.preventDefault();openRecipe('${r.id}')">${r.name}</a>`,
+      `<input type="number" step="0.5" min="0.5" value="${m}" title="Kat sayısı" aria-label="Kat sayısı" onchange="setMenuItem('${r.id}', parseFloat(this.value)||1)">`, tutar, `setMenuItem('${r.id}', 0)`, r.id));
+  });
+  (state.ikramlar || []).forEach((x, i) => {
+    if (!x.ad) return;
+    const t = ikramTur(x), baslik = t === "tatli" ? "🍰 Tatlılar" : IKRAM_BOLUM[t];
+    const sira = { tatli: 100, peynir: 105, meyve: 106, kuruyemis: 107, diger: 108 }[t];
+    ekle(baslik, sira, t, ikramTutar(x), satir(temiz(x.ad), `<span class="muted">${ikramMiktar(x)} ${temiz(x.birim)}</span>`, ikramTutar(x), `ikramSil(${i})`));
+  });
+  (state.icecekler || []).forEach((x, i) => {
+    if (!x.ad) return;
+    const a = x.tur === "Alkollü";
+    ekle(a ? "🍷 Alkollü İçecekler" : "🥤 Alkolsüz İçecekler", a ? 120 : 130, a ? "alkollu" : "alkolsuz", x.adet * x.fiyat, satir(temiz(x.ad), `<span class="muted">${x.adet} adet</span>`, x.adet * x.fiyat, `icecekSil(${i})`));
+  });
+  document.getElementById("secimOzeti").innerHTML = [...grup].sort((a, b) => a[1].sira - b[1].sira)
+    .map(([ad, g]) => `<div class="ozet-grup r-${g.renk}"><div class="ozet-bas"><span>${ad}</span><span>${fmtTL(g.tutar)}</span></div>${g.satirlar.join("")}</div>`).join("")
+    || '<p class="muted" style="margin:0;">Henüz seçim yok. Aşağıdan ekleyin.</p>';
+  const genel = Object.values(toplam).reduce((a, v) => a + v, 0);
+  const yaz = (id, v) => document.getElementById(id).textContent = fmtTL(v);
+  yaz("kpiYemek", toplam.yemek); yaz("kpiTatli", toplam.tatli); yaz("kpiPeynir", toplam.peynir); yaz("kpiMeyve", toplam.meyve); yaz("kpiKuruyemis", toplam.kuruyemis); yaz("kpiDiger", toplam.diger); yaz("kpiAlkollu", toplam.alkollu); yaz("kpiAlkolsuz", toplam.alkolsuz);
+  yaz("kpiMenuTotal", genel); yaz("kpiMenuPerGuest", genel / Math.max(1, state.guestCount));
+  document.getElementById("kpiMenuCount").textContent = tarifSayisi ? tarifSayisi + " tarif" : "";
 }
 window.setMenuItem = function(id, mult) { if (mult <= 0) delete state.menu[id]; else state.menu[id] = mult; saveState(); renderMenu(); };
 document.getElementById("guestCount").addEventListener("change", e => { state.guestCount = Math.max(1, parseInt(e.target.value) || 1); saveState(); renderMenu(); });
@@ -2641,19 +2744,27 @@ function icecekCiz() {
   const toplam = t => liste.filter(x => x.tur === t).reduce((a, x) => a + x.adet * x.fiyat, 0);
   const urunler = Object.keys(state.prices).filter(k => /İçecek/.test(getShopGroup(k)));
   const alkollu = [...new Set([...Object.keys(alkolListe()), ...urunler.filter(alkolMu)])], alkolsuz = urunler.filter(k => !alkolMu(k));
-  kutu.innerHTML = `<h3>🥂 İçecekler</h3>` +
-    liste.map((x, i) => `<div class="kalem">
-      <select onchange="icecekDegistir(${i},'tur',this.value)">${ICECEK_TUR.map(t => `<option ${t === x.tur ? "selected" : ""}>${t}</option>`).join("")}</select>
+  document.getElementById("alkolsuzKutu").innerHTML = `<h3>🥤 Alkolsüz İçecekler</h3>
+    <div class="hazirlar">${ALKOLSUZ_HAZIR.map((ad, n) => `<button type="button" class="btn btn-outline btn-sm" onclick="alkolsuzHazir(${n})">+ ${ad}</button>`).join("")}<button type="button" class="btn btn-olive btn-sm" onclick="icecekEkle('Alkolsüz')">+ Kendim yazayım</button></div>
+    <datalist id="alkolsuzAdlar">${alkolsuz.map(a => `<option value="${temiz(a)}">`).join("")}</datalist>` +
+    liste.map((x, i) => x.tur === "Alkollü" ? "" : `<div class="kalem">
+      <input list="alkolsuzAdlar" placeholder="İçecek adı yazın" value="${temiz(x.ad)}" oninput="icecekAdYaz(${i},this)" onkeydown="if(event.key==='Enter')icecekAra(${i})">
+      <button type="button" class="btn btn-sm" onclick="icecekAra(${i})">🔍 Ara</button>
+      <label>Adet <input type="number" min="0" step="1" value="${x.adet}" onchange="icecekDegistir(${i},'adet',this.value)"></label>
+      <label>Birim fiyat <input type="number" min="0" step="any" class="icecek-fiyat" value="${x.fiyat}" onchange="icecekDegistir(${i},'fiyat',this.value)"></label>
+      <strong>${fmtTL(x.adet * x.fiyat)}</strong>
+      <button type="button" class="btn btn-outline btn-sm" onclick="icecekSil(${i})">Sil</button></div>`).join("");
+  kutu.innerHTML = `<h3>🍷 Alkollü İçecekler</h3>` +
+    liste.map((x, i) => x.tur !== "Alkollü" ? "" : `<div class="kalem">
       <select style="max-width:100%;" onchange="icecekAdSec(${i}, this.value)">
         <option value="">İçecek seçin</option>
-        ${[...new Set([...(x.ad ? [x.ad] : []), ...(x.tur === "Alkollü" ? alkollu : alkolsuz)])].map(a => `<option value="${temiz(a)}" ${temiz(a) === temiz(x.ad) ? "selected" : ""}>${temiz(a)}</option>`).join("")}
+        ${[...new Set([...(x.ad ? [x.ad] : []), ...alkollu])].map(a => `<option value="${temiz(a)}" ${temiz(a) === temiz(x.ad) ? "selected" : ""}>${temiz(a)}</option>`).join("")}
         <option value="+">+ Başka…</option></select>
-      <label>Adet <input type="number" min="0" step="1" style="width:70px" value="${x.adet}" onchange="icecekDegistir(${i},'adet',this.value)"></label>
-      <label>Birim fiyat <input type="number" min="0" step="any" style="width:90px" value="${x.fiyat}" onchange="icecekDegistir(${i},'fiyat',this.value)"></label>
+      <label>Adet <input type="number" min="0" step="1" value="${x.adet}" onchange="icecekDegistir(${i},'adet',this.value)"></label>
+      <label>Birim fiyat <input type="number" min="0" step="any" value="${x.fiyat}" onchange="icecekDegistir(${i},'fiyat',this.value)"></label>
       <strong>${fmtTL(x.adet * x.fiyat)}</strong>
       <button type="button" class="btn btn-outline btn-sm" onclick="icecekSil(${i})">Sil</button></div>`).join("") +
-    `<button type="button" class="btn btn-olive btn-sm" onclick="icecekEkle()">+ İçecek ekle</button>
-     <p>${ICECEK_TUR.map(t => `${t}: <strong>${fmtTL(toplam(t))}</strong>`).join(" · ")}</p>
+    `<button type="button" class="btn btn-olive btn-sm" onclick="icecekEkle('Alkollü')">+ İçecek ekle</button>
      <p><button type="button" class="btn btn-outline btn-sm" onclick="alkolCek()">🍷 Karekod'dan alkol fiyatlarını al</button></p>
      <details><summary>Alkol fiyat listesi yapıştır</summary>
        <p class="muted"><a href="https://www.birgun.net/haber/raki-fiyatlari-2026-guncel-271590" target="_blank" rel="noopener">BirGün sayfasını</a> açın, fiyat satırlarını kopyalayıp buraya yapıştırın.</p>
@@ -2661,7 +2772,27 @@ function icecekCiz() {
        <button type="button" class="btn btn-outline btn-sm" onclick="alkolYapistir()">Fiyatları al</button></details>`;
   return toplam("Alkolsüz") + toplam("Alkollü");
 }
-window.icecekEkle = () => { (state.icecekler = state.icecekler || []).push({ tur: "Alkolsüz", ad: "", adet: 1, fiyat: 0 }); saveState(); renderMenu(); };
+window.icecekEkle = (tur, ad) => {
+  const p = ad && state.prices[ad];
+  (state.icecekler = state.icecekler || []).push({ tur: tur || "Alkolsüz", ad: ad || "", adet: 1, fiyat: p ? p.price || 0 : 0 }); saveState(); renderMenu();
+};
+const ALKOLSUZ_HAZIR = ["Su", "Maden Suyu", "Ayran", "Kola", "Şalgam Suyu", "Meyve Suyu", "Limonata"];
+window.alkolsuzHazir = n => { const ad = ALKOLSUZ_HAZIR[n]; if (!(state.icecekler || []).some(x => x.ad === ad)) icecekEkle("Alkolsüz", ad); };
+window.icecekAdYaz = (i, el) => {
+  const x = state.icecekler[i]; x.ad = temiz(el.value).trim();
+  const p = state.prices[x.ad];
+  if (p && p.price) { x.fiyat = p.price; const k = el.closest(".kalem"); k.querySelector(".icecek-fiyat").value = p.price; k.querySelector("strong").textContent = fmtTL(x.adet * x.fiyat); }
+  saveState(); ozetCiz();
+};
+window.icecekAra = i => {
+  const x = state.icecekler[i];
+  if (!x.ad) return alert("Önce aranacak içeceğin adını yazın.");
+  const yeni = !state.prices[x.ad];
+  if (yeni) state.prices[x.ad] = { price: 0, unit: "adet", brand: "" };
+  if (!/Alkolsüz/.test(getShopGroup(x.ad))) state.prices[x.ad].grup = "🥤 Alkolsüz İçecek";
+  ikramBekle = { x, yeni, icecek: true };
+  openMarketSearchModal(x.ad);
+};
 window.icecekAdSec = (i, v) => {
   if (v === "+") v = (prompt("İçecek adı:") || "").trim();
   if (v) icecekDegistir(i, "ad", v); else renderMenu();
@@ -2679,42 +2810,74 @@ window.icecekDegistir = (i, alan, v) => {
 };
 
 // Meyve, peynir gibi tarifsiz ikramlar. kb: kişi başı miktar
+const IKRAM_BOLUM = { peynir: "🧀 Peynirler", meyve: "🍇 Meyveler", kuruyemis: "🥜 Kuruyemiş", diger: "🍴 Diğer İkramlar" };
 const IKRAM_HAZIR = {
-  "🍇 Meyve tabağı": [["Üzüm", 100, "g"], ["Elma", 80, "g"], ["Mandalina", 100, "g"]],
-  "🧀 Peynir tabağı": [["Ezine Peyniri", 40, "g"], ["Kaşar Peyniri", 30, "g"], ["Tulum Peyniri", 30, "g"]],
-  "🍈 Kavun + beyaz peynir": [["Kavun", 150, "g"], ["Ezine Peyniri", 50, "g"]],
-  "🥜 Kuruyemiş": [["Karışık Kuruyemiş", 30, "g"]],
-  "🥖 Ekmek": [["Ekmek", 0.34, "adet"]],
-  "🧊 Buz": [["Buz", 300, "g"]]
+  peynir: { "Peynir tabağı": [["Ezine Peyniri", 40, "g"], ["Kaşar Peyniri", 30, "g"], ["Tulum Peyniri", 30, "g"]], "Beyaz peynir": [["Ezine Peyniri", 50, "g"]] },
+  meyve: { "Meyve tabağı": [["Üzüm", 100, "g"], ["Elma", 80, "g"], ["Mandalina", 100, "g"]], "Kavun": [["Kavun", 150, "g"]] },
+  kuruyemis: { "Karışık kuruyemiş": [["Karışık Kuruyemiş", 30, "g"]] },
+  diger: {}
+};
+// eski kayıtlarda bölüm yazmaz: addan bulunur
+function ikramTur(x) {
+  if (x.tur && x.tur !== "ikram") return x.tur;
+  const n = String(x.ad || "").toLocaleLowerCase("tr-TR");
+  return /peynir|kaşar|tulum|labne|lor\b|rokfor|parmesan/.test(n) ? "peynir" : /üzüm|elma|mandalina|kavun|karpuz|armut|muz|çilek|kiraz|incir|portakal|ananas|meyve/.test(n) ? "meyve"
+    : /kuruyemiş|fıstık|fındık|ceviz|badem|leblebi|kaju/.test(n) ? "kuruyemis" : "diger";
+}
+const TATLI_HAZIR = {
+  "Baklava": [["Baklava", 100, "g"]], "Dondurma": [["Dondurma", 100, "g"]],
+  "Lokum": [["Lokum", 30, "g"]], "Helva": [["Tahin Helvası", 60, "g"]]
 };
 const ikramMiktar = x => x.kb ? (x.birim === "g" ? Math.round(x.kb * state.guestCount) : Math.ceil(x.kb * state.guestCount)) : x.miktar;
 const ikramTutar = x => ikramMiktar(x) * x.fiyat / (x.birim === "g" ? 1000 : 1);
 function ikramFiyat(ad, birim) {
   const p = state.prices[ad]; if (!p || !p.price) return 0;
   const u = (p.unit || "kg").toLowerCase(), ic = parseFloat(p.packQty) || 0;
-  if (birim === "g" || birim === "kg") return u === "kg" ? (ic ? p.price / ic * 1000 : p.price) : 0;
+  if (birim === "g" || birim === "kg") return u === "kg" || u === "l" ? (ic ? p.price / ic * 1000 : p.price) : 0;
   return u === "adet" || u === "paket" ? p.price : 0;
 }
 function ikramCiz() {
-  const liste = state.ikramlar || [];
-  document.getElementById("ikramKutu").innerHTML = `<h3>🧀 Meyve, peynir ve ikramlar</h3>
-    <div class="hazirlar">${Object.keys(IKRAM_HAZIR).map((k, n) => `<button type="button" class="btn btn-outline btn-sm" onclick="ikramHazir(${n})">+ ${k}</button>`).join("")}<button type="button" class="btn btn-olive btn-sm" onclick="ikramEkle()">+ Kendim yazayım</button></div>
-    <datalist id="ikramAdlar">${Object.keys(state.prices).map(a => `<option value="${temiz(a)}">`).join("")}</datalist>` +
-    liste.map((x, i) => `<div class="kalem">
-      <input list="ikramAdlar" placeholder="Örn. Ezine peyniri" value="${temiz(x.ad)}" onchange="ikramDegistir(${i},'ad',this.value)">
+  const tum = state.ikramlar || [];
+  const hazir_ = (liste, fn) => Object.keys(liste).map((k, n) => `<button type="button" class="btn btn-outline btn-sm" onclick="${fn(n)}">+ ${k}</button>`).join("");
+  const satirlar = tur => tum.map((x, i) => ikramTur(x) !== tur ? "" : `<div class="kalem">
+      <input list="ikramAdlar" placeholder="${tur === "tatli" ? "Tatlı adı yazın" : "Örn. Ezine peyniri"}" value="${temiz(x.ad)}" oninput="ikramAdYaz(${i},this)" onkeydown="if(event.key==='Enter')ikramAra(${i})">
+      <button type="button" class="btn btn-sm" onclick="ikramAra(${i})">🔍 Ara</button>
       <label>Miktar <input type="number" min="0" step="any" value="${ikramMiktar(x)}" onchange="ikramDegistir(${i},'miktar',this.value)"></label>
       <select onchange="ikramDegistir(${i},'birim',this.value)">${["g", "kg", "adet", "paket"].map(b => `<option ${b === x.birim ? "selected" : ""}>${b}</option>`).join("")}</select>
-      <label>₺ / ${x.birim === "g" ? "kg" : x.birim} <input type="number" min="0" step="any" value="${x.fiyat}" onchange="ikramDegistir(${i},'fiyat',this.value)"></label>
+      <label>₺ / ${x.birim === "g" ? "kg" : x.birim} <input type="number" min="0" step="any" class="ikram-fiyat" value="${x.fiyat}" onchange="ikramDegistir(${i},'fiyat',this.value)"></label>
       <strong>${fmtTL(ikramTutar(x))}</strong>
       <button type="button" class="btn btn-outline btn-sm" onclick="ikramSil(${i})">Sil</button></div>`).join("");
-  return liste.reduce((a, x) => a + ikramTutar(x), 0);
+  document.getElementById("tatliKutu").innerHTML = `<h4>Hazır alınacaklar</h4><div class="hazirlar">${hazir_(TATLI_HAZIR, n => `tatliHazir(${n})`)}<button type="button" class="btn btn-olive btn-sm" onclick="ikramEkle('tatli')">+ Kendim yazayım</button></div>` + satirlar("tatli");
+  document.getElementById("ikramKutu").innerHTML = `<datalist id="ikramAdlar">${Object.keys(state.prices).map(a => `<option value="${temiz(a)}">`).join("")}</datalist>` +
+    Object.entries(IKRAM_BOLUM).map(([tur, ad]) => `<div class="menu-bolum r-${tur}"><h3>${ad}</h3>
+      <div class="hazirlar">${hazir_(IKRAM_HAZIR[tur], n => `ikramHazir('${tur}',${n})`)}<button type="button" class="btn btn-olive btn-sm" onclick="ikramEkle('${tur}')">+ Kendim yazayım</button></div>${satirlar(tur)}</div>`).join("");
+  return tum.reduce((a, x) => a + ikramTutar(x), 0);
 }
 const ikramKaydet = () => { saveState(); renderMenu(); };
-window.ikramEkle = () => { (state.ikramlar = state.ikramlar || []).push({ ad: "", miktar: 1, birim: "adet", fiyat: 0 }); ikramKaydet(); };
-window.ikramHazir = n => {
+window.ikramEkle = tur => { (state.ikramlar = state.ikramlar || []).push({ ad: "", miktar: 1, birim: "adet", fiyat: 0, tur: tur || "diger" }); ikramKaydet(); };
+function hazirEkle(secim, tur) {
   const l = (state.ikramlar = state.ikramlar || []);
-  Object.values(IKRAM_HAZIR)[n].forEach(([ad, kb, birim]) => { if (!l.some(x => x.ad === ad)) l.push({ ad, kb, birim, miktar: 0, fiyat: ikramFiyat(ad, birim) }); });
+  secim.forEach(([ad, kb, birim]) => { if (!l.some(x => x.ad === ad)) l.push({ ad, kb, birim, tur, miktar: 0, fiyat: ikramFiyat(ad, birim) }); });
   ikramKaydet();
+}
+window.ikramHazir = (tur, n) => hazirEkle(Object.values(IKRAM_HAZIR[tur])[n], tur);
+window.tatliHazir = n => hazirEkle(Object.values(TATLI_HAZIR)[n], "tatli");
+// yazarken yeniden çizme: yoksa Ara düğmesine ilk tıklama kaybolur
+window.ikramAdYaz = (i, el) => {
+  const x = state.ikramlar[i]; x.ad = temiz(el.value).trim();
+  const f = ikramFiyat(x.ad, x.birim);
+  if (f) { x.fiyat = f; const k = el.closest(".kalem"); k.querySelector(".ikram-fiyat").value = f; k.querySelector("strong").textContent = fmtTL(ikramTutar(x)); }
+  saveState();
+  ozetCiz();
+};
+let ikramBekle = null;
+window.ikramAra = i => {
+  const x = state.ikramlar[i];
+  if (!x.ad) return alert("Önce aranacak ürünün adını yazın.");
+  const yeni = !state.prices[x.ad];
+  if (yeni) state.prices[x.ad] = { price: 0, unit: "kg", brand: "" };
+  ikramBekle = { x, yeni };
+  openMarketSearchModal(x.ad);
 };
 window.ikramSil = i => { state.ikramlar.splice(i, 1); ikramKaydet(); };
 window.ikramDegistir = (i, alan, v) => {
@@ -2953,6 +3116,15 @@ window.renamePriceItem = function(oldKey, newKeyRaw) {
 };
 
 let onlyFailedFilter = false;
+let sifirFiltre = false;
+window.sifirSuz = () => {
+  sifirFiltre = !sifirFiltre;
+  if (sifirFiltre) { // hemen yazılabilsin; arama ve diğer süzgeç listeyi daraltmasın
+    fiyatDuzen = true; clearSearchInput("priceSearch", "clearPriceSearch", () => {});
+    if (onlyFailedFilter) toggleOnlyFailedFilter();
+  }
+  renderPrices();
+};
 window.toggleOnlyFailedFilter = function() {
   onlyFailedFilter = !onlyFailedFilter;
   const btn = document.getElementById("btnFilterFailed");
@@ -2995,6 +3167,7 @@ function renderPrices() {
   const q = document.getElementById("priceSearch").value.trim().toLocaleLowerCase("tr-TR");
   const keys = Object.keys(state.prices).filter(k => {
     const p = state.prices[k];
+    if (sifirFiltre && p.price > 0) return false;
     if (onlyFailedFilter && p._updStatus !== "fail" && p._updStatus !== "skip") return false;
     if (!q) return true;
     return k.toLocaleLowerCase("tr-TR").includes(q) || (p.brand || "").toLocaleLowerCase("tr-TR").includes(q) ||
@@ -3005,6 +3178,10 @@ function renderPrices() {
     return ga !== gb ? ga - gb : a.localeCompare(b, "tr");
   });
   document.getElementById("priceCount").textContent = keys.length;
+  const sifir = Object.values(state.prices).filter(p => !(p.price > 0)).length, sd = document.getElementById("btnSifir");
+  sd.textContent = sifirFiltre ? "← Tüm ürünler" : `⚠️ 0 ₺ Olanlar (${sifir})`;
+  sd.style.background = sifirFiltre || !sifir ? "" : "#c62828";
+  sd.style.display = sifir || sifirFiltre ? "" : "none";
   const fiyatBirim = ["kg", "g", "L", "ml", "adet", "dizi", "demet", "bağ", "paket", "kavanoz"];
   const unitOptions = birimSirali(Object.values(state.prices).map(p => p.unit || "kg")).filter(u => fiyatBirim.includes(u));
   let sonGrup = "", sira = 0;
@@ -3175,7 +3352,7 @@ function uygunluk(q, r) {
   const ad = ayir(r.urun), kelimeler = [...ayir(r.marka), ...ad];
   const tutar = w => (ESANLAM[w] || [w, w.replace(/k$/, "g")]).some(a => kelimeler.some(k => k === a || (k.startsWith(a) && /^(i|u|si|su|gi|yi)$/.test(k.slice(a.length)))));
   if (!soru.every(tutar) || (soru.includes("et") && kelimeler[0] === "eti")) return 9;
-  if (ad.some(k => ISLENMIS.some(x => k.startsWith(x) && !soru.some(w => w.startsWith(x))))) return 9;
+  if (!/Alkolsüz/.test(getShopGroup(q)) && ad.some(k => ISLENMIS.some(x => k.startsWith(x) && !soru.some(w => w.startsWith(x))))) return 9;
   const fazla = ad.filter(k => !/^(\d.*|kg|g|gr|ml|lt|l|adet|demet|paket|file|taze)$/.test(k) && !soru.some(w => k.startsWith(w)));
   return fazla.length > 1 ? 1 : 0;
 }
@@ -3261,6 +3438,12 @@ window.openMarketSearchModal = function(key) {
 };
 window.closeMarketSearchModal = function() { document.getElementById("marketSearchModal").classList.remove("open"); };
 
+const _pencereKapat = window.closeMarketSearchModal;
+window.closeMarketSearchModal = function() {
+  _pencereKapat();
+  const b = ikramBekle; ikramBekle = null;
+  if (b && b.yeni && state.prices[activeMarketSearchKey] && !state.prices[activeMarketSearchKey].price) { delete state.prices[activeMarketSearchKey]; saveState(); }
+};
 window.runMarketPriceSearch = async function() {
   const q = document.getElementById("marketSearchInput").value.trim();
   const statusEl = document.getElementById("marketSearchStatus");
@@ -3329,6 +3512,27 @@ window.applyMarketResult = function(price, brand, url, img, market, unit, packQt
   renderPrices();
 };
 
+const _sec = window.applyMarketResult;
+window.applyMarketResult = function() {
+  const b = ikramBekle, ad = activeMarketSearchKey;
+  if (!b || !state.prices[ad]) return _sec.apply(this, arguments);
+  const eski = state.prices[ad];
+  state.prices[ad] = { price: 0, unit: eski.unit || "kg", brand: "", grup: eski.grup };
+  _sec.apply(this, arguments);
+  const urun = state.prices[ad], yeniAd = temiz(urun.kaynak && urun.kaynak.urun).trim() || ad;
+  if (yeniAd !== ad) {
+    if (b.yeni) delete state.prices[ad]; else state.prices[ad] = eski;
+    state.prices[yeniAd] = urun;
+  }
+  if (!urun.grup) delete urun.grup;
+  b.x.ad = yeniAd;
+  if (b.icecek) b.x.fiyat = urun.price;
+  else {
+    if (!ikramFiyat(yeniAd, b.x.birim)) { b.x.miktar = 1; delete b.x.kb; b.x.birim = "paket"; }
+    b.x.fiyat = ikramFiyat(yeniAd, b.x.birim) || urun.price;
+  }
+  saveState(); renderMenu();
+};
 const _origFetchPriceFromLink = window.fetchPriceFromLink;
 window.fetchPriceFromLink = async function(key, showAlert = true) {
   const item = state.prices[key];
@@ -3672,6 +3876,8 @@ function hepsiniCiz() {
     surum18();
     surum19();
     syncAllRecipeIngredientsToPrices();
+    ziyaretciYukle();
+    if (!state.ekmekBuzSurum) { state.ikramlar = (state.ikramlar || []).filter(x => x.ad !== "Ekmek" && x.ad !== "Buz"); state.ekmekBuzSurum = 1; }
     saveState();
     hepsiniCiz();
   }
@@ -3695,10 +3901,11 @@ window.menuKarti = function() {
   if (!secili.length) return alert("Önce menüye tarif seçin.");
   const gruplar = {};
   secili.forEach(r => (gruplar[r.category] = gruplar[r.category] || []).push(r.name));
-  const ikramAd = (state.ikramlar || []).map(x => x.ad).filter(Boolean);
-  if (ikramAd.length) gruplar["İkramlar"] = ikramAd;
+  const adlar = tur => (state.ikramlar || []).filter(x => ikramTur(x) === tur).map(x => x.ad).filter(Boolean);
+  if (adlar("tatli").length) gruplar["Tatlı"] = (gruplar["Tatlı"] || []).concat(adlar("tatli"));
+  Object.entries(IKRAM_BOLUM).forEach(([tur, ad]) => { if (adlar(tur).length) gruplar[ad.replace(/^\S+ /, "")] = adlar(tur); });
   const c = document.createElement("canvas"), G = 1080;
-  c.width = G; c.height = Math.max(1350, 420 + Object.keys(gruplar).length * 110 + (secili.length + ikramAd.length) * 70);
+  c.width = G; c.height = Math.max(1350, 420 + Object.keys(gruplar).length * 110 + Object.values(gruplar).flat().length * 70);
   const x = c.getContext("2d");
   x.fillStyle = "#fbf7f0"; x.fillRect(0, 0, G, c.height);
   x.strokeStyle = "#9c4a2f"; x.lineWidth = 6; x.strokeRect(40, 40, G - 80, c.height - 80);
@@ -3760,7 +3967,7 @@ window.elleGuncelle = function(ad, deger) {
 window.kategoriEkle = function() {
   const g = (prompt("Yeni kategori adı:") || "").replace(/[<>"&]/g, "").trim();
   if (!g || SHOP_GROUP_ORDER.includes(g)) return;
-  (state.gruplar = state.gruplar || []).push(g); SHOP_GROUP_ORDER.push(g); saveState(); renderPrices();
+  (state.gruplar = state.gruplar || []).push(g); SHOP_GROUP_ORDER.push(g); surum18(); saveState(); renderPrices();
 };
 window.alisCiz = function(e, ad) {
   if (e.target.closest("button, select, a, img")) return;
@@ -3849,6 +4056,7 @@ const _fiyat = renderPrices; renderPrices = function() {
     const ad = tr.children[1]?.querySelector("input")?.value, p = state.prices[ad]; if (!p) return;
     const kg = p.price && /^(kg|l)$/i.test(p.unit || "kg") ? p.price / ((p.packQty > 50 ? p.packQty : 1000) / 1000) : 0;
     const u = !p.price ? "fiyat yok" : p.uyari || (kg > 3000 ? "kg fiyatı çok yüksek, kontrol edin" : "");
+    if (!(p.price > 0)) [...tr.children].forEach(td => td.style.background = "#ffdede");
     tr.children[1].insertAdjacentHTML("beforeend", `<div class="muted">Güncelleme: ${p.tarih || "-"}</div>` + (u ? `<div class="olagan">⚠️ ${u}</div>` : ""));
   });
 };
@@ -3861,7 +4069,7 @@ function surum19() {
 function surum18() {
   // yeni kategorilere simge
   (state.gruplar || []).forEach((g, i) => {
-    const e = /^meze/i.test(g) ? "🫙 " : /^pasta/i.test(g) ? "🧁 " : "";
+    const e = /^meze/i.test(g) ? "🫙 " : /^pasta/i.test(g) ? "🧁 " : /^aktar/i.test(g) ? "🌿 " : "";
     if (!e) return;
     state.gruplar[i] = e + g; Object.values(state.prices).forEach(p => { if (p.grup === g) p.grup = e + g; });
   });
@@ -3946,6 +4154,26 @@ window.gorevTarih = (i, v) => {
   state.timeline[i].offsetDays = Math.round((new Date(v) - taban) / 86400000);
   saveState(); renderTimeline();
 };
+// Seçilen / bırakılan tarif kartı yeni yerine süzülerek gider
+const _menuSec = window.setMenuItem;
+window.setMenuItem = function(id, mult) {
+  if (!!state.menu[id] === mult > 0) return _menuSec(id, mult);
+  const kartlar = () => [...document.querySelectorAll("#tab-menu [data-id]")];
+  const eski = new Map(kartlar().map(k => [k.dataset.id, k.getBoundingClientRect()]));
+  const alan = () => document.getElementById("menuKartlar").getBoundingClientRect().top;
+  const once = alan();
+  _menuSec(id, mult);
+  if (mult > 0) window.scrollBy({ top: alan() - once, behavior: "instant" }); // seçerken ekran zıplamasın
+  const yeni = kartlar();
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  yeni.forEach(k => {
+    const a = eski.get(k.dataset.id); if (!a) return;
+    const b = k.getBoundingClientRect(), dx = a.left - b.left, dy = a.top - b.top, bu = k.dataset.id === String(id);
+    if (!dx && !dy) return;
+    k.animate([{ transform: `translate(${dx}px,${dy}px)${bu ? " scale(1.04)" : ""}`, zIndex: 5, position: "relative" }, { transform: "none", zIndex: 5, position: "relative" }],
+      { duration: bu ? 700 : 400, easing: "cubic-bezier(.3,.8,.3,1)" });
+  });
+};
 // Ziyaretçi: kendi tarifleri yalnız Defterim'de görünür
 if (IZLE) {
   const katalog = renderCatalog;
@@ -3953,11 +4181,10 @@ if (IZLE) {
     katalog.apply(this, arguments);
     document.getElementById("tarifEkle").style.display = window.defterAcik ? "" : "none";
     document.querySelectorAll('#catFilters [data-cat="Defterim"]').forEach(b => b.remove());
-  };
-  const menu = renderMenu;
-  renderMenu = function () {
-    const tum = state.recipes; state.recipes = tum.filter(r => !r.defterim);
-    try { menu.apply(this, arguments); } finally { state.recipes = tum; }
+    let sec = document.getElementById("defterSecici");
+    if (!sec) { sec = document.createElement("div"); sec.id = "defterSecici"; document.getElementById("recipeSearch").parentElement.before(sec); }
+    const sayi = d => state.recipes.filter(r => !!r.defterim === d).length;
+    sec.innerHTML = [[false, "📖 Tarifler"], [true, "📒 Defterim"]].map(([d, ad]) => `<button type="button" class="btn ${!!window.defterAcik === d ? "" : "btn-outline"}" onclick="defterGoster(${d})">${ad} (${sayi(d)})</button>`).join("");
   };
   renderCatalog();
 }
